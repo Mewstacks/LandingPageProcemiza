@@ -367,7 +367,8 @@ button { cursor: pointer; }
 .clients-title { grid-column: 1 / span 3; }
 .clients-logos { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
 /* só o logo: células de mesma altura, marcas centradas na linha, qualquer que seja a altura de cada uma */
-.client-mark { display: flex; align-items: center; justify-content: flex-start; height: 4.25rem; }
+/* cada marca no meio da sua célula: as de cima e as de baixo ficam no mesmo eixo, estreitas ou largas */
+.client-mark { display: flex; align-items: center; justify-content: center; height: 4.25rem; }
 /* um só tom de tinta para todas as marcas (as com fundo transparente viram silhueta; o selo redondo, que tem fundo, fica em cinza) */
 .client-mark img { display: block; width: auto; height: var(--mark-h); filter: brightness(0); opacity: 0.86; }
 .client-mark--di-bracco img { border-radius: 50%; filter: grayscale(1) contrast(1.5) brightness(0.7); opacity: 0.92; }
@@ -383,7 +384,8 @@ button { cursor: pointer; }
 .cta-title { margin: 0; font-family: var(--font-display); font-weight: 340; font-size: var(--fs-poster); line-height: 0.95; letter-spacing: -0.03em; }
 /* cada frase numa linha */
 .cta-title span { display: block; }
-.cta-action { display: grid; justify-items: start; gap: 1rem; padding-bottom: 0.5rem; }
+/* o convite, o botão e o link num eixo só: tudo centrado */
+.cta-action { display: grid; justify-items: center; gap: 1rem; padding-bottom: 0.5rem; text-align: center; }
 .cta-lead { margin: 0; max-width: 18ch; color: var(--text); font-size: var(--fs-lead); line-height: 1.3; }
 .cta--compact { padding-block: calc(var(--section-y) * 0.8); }
 .cta--compact .cta-grid { align-items: center; }
@@ -391,16 +393,23 @@ button { cursor: pointer; }
 
 /* --------------------------------- rodapé --------------------------------- */
 
-.site-footer { background: var(--surface-sunken); padding-top: 2.5rem; }
-.footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2.5rem; padding-bottom: 0.5rem; }
+.site-footer { background: var(--surface-sunken); padding-block: 2.5rem 1.25rem; }
+/* Uma grade só: à esquerda a marca, os setores e os dados da empresa; à direita, numa coluna da
+   largura do menu, o menu, o contato e o e-mail, cada linha centrada sob a de cima. */
+.footer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2.5rem; }
+.footer-brand, .footer-sectors, .footer-legal { grid-column: 1; justify-self: start; }
+.footer-nav, .footer-contact, .footer-email { grid-column: 2; justify-self: center; }
 .footer-brand img { width: 10.5rem; height: auto; }
 .footer-main nav ul, .footer-contact { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
+.footer-contact li:empty { display: none; }
 .footer-main a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-mist); font-size: var(--fs-body); }
 @media (hover: hover) and (pointer: fine) {
   .footer-main a:hover { color: var(--color-paper); }
 }
-.footer-bottom { padding-block: 0.5rem 1.75rem; }
-.footer-bottom p { margin: 0; color: var(--color-dim); font-size: var(--fs-small); }
+.footer-legal, .footer-email { margin: 0; padding-top: 0.75rem; }
+.footer-legal { color: var(--color-dim); font-size: var(--fs-small); }
+/* quebra entre os dados, nunca no meio de um, e o separador fica no fim da linha */
+.footer-detail { white-space: nowrap; }
 
 /* ------------------------------- responsivo ------------------------------- */
 
@@ -434,6 +443,18 @@ button { cursor: pointer; }
   .clients-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
   .client-mark { height: 3.75rem; }
   .client-mark img { height: var(--mark-h-sm); }
+  /* rodapé em colunas: páginas e contato à esquerda, setores à direita, cada item numa linha */
+  .footer-main { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 2.5rem; }
+  .footer-main > * { justify-self: start; }
+  .footer-brand { grid-column: 1 / -1; margin-bottom: 1rem; }
+  .footer-nav { grid-column: 1; grid-row: 2; }
+  .footer-contact { grid-column: 1; grid-row: 3; }
+  .footer-sectors { grid-column: 2; grid-row: 2 / span 2; }
+  .footer-legal, .footer-email { grid-column: 1 / -1; }
+  .footer-legal { padding-top: 1.25rem; }
+  .footer-email { padding-top: 0; }
+  .footer-main nav ul, .footer-contact { flex-direction: column; flex-wrap: nowrap; }
+  .footer-main a { min-height: 2.5rem; }
 }
 /* pilha estreita (cena < 600px): 340 × 600 de projeto; com 38rem a escala fica ~1,0 e sobra margem para o 3D */
 @media (max-width: 599px) {

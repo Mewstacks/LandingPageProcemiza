@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { entity, nav, site } from "@/content/site";
@@ -12,10 +13,10 @@ export function Footer() {
         <div className="footer-brand">
           <Image src="/media/procemiza/brand/logo-header.png" alt="Procemiza" width={2112} height={412} sizes="168px" />
         </div>
-        <nav aria-label="Navegação do rodapé">
+        <nav className="footer-nav" aria-label="Navegação do rodapé">
           <ul>{nav.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
         </nav>
-        <nav aria-label="Setores">
+        <nav className="footer-sectors" aria-label="Setores">
           <ul>{sectorKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}</ul>
         </nav>
         <ul className="footer-contact">
@@ -27,16 +28,21 @@ export function Footer() {
           </li>
           <li><Link href="/privacidade">Privacidade</Link></li>
           <li><CookiePreferences /></li>
-          {entity.email ? <li><a href={`mailto:${entity.email}`}>{entity.email}</a></li> : null}
           {entity.social.map((s) => (
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}<span className="sr-only"> (abre em nova aba)</span></a>
             </li>
           ))}
         </ul>
-      </div>
-      <div className="wrap footer-bottom">
-        <p>© {new Date().getFullYear()} {details.join(" · ")}</p>
+        <p className="footer-legal">
+          {[`© ${new Date().getFullYear()} ${details[0]}`, ...details.slice(1)].map((d, i, all) => (
+            <Fragment key={d}>
+              <span className="footer-detail">{d}{i < all.length - 1 ? " ·" : ""}</span>
+              {i < all.length - 1 ? " " : null}
+            </Fragment>
+          ))}
+        </p>
+        {entity.email ? <p className="footer-email"><a href={`mailto:${entity.email}`}>{entity.email}</a></p> : null}
       </div>
     </footer>
   );

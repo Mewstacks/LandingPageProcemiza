@@ -16,10 +16,10 @@ export type Entity = {
 
 export const entity: Entity = {
   // Razão social e CNPJ conferidos no cadastro da Receita (CNPJ 68.567.123/0001-42, matriz em Caxias do Sul).
-  // O e-mail do cadastro é o do contador: não é contato do site, por isso fica vazio.
+  // O e-mail do cadastro é o do contador; o de contato do site é o da própria Procemiza.
   legalName: "Procemiza Processos Automatizados Ltda",
   cityState: "Caxias do Sul, RS",
-  email: undefined,
+  email: "contato@procemiza.com.br",
   cnpj: "68.567.123/0001-42",
   social: [],
 };

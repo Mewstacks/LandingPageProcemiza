@@ -44,12 +44,12 @@ describe("seo", () => {
     }
   });
 
-  it("organização traz CNPJ e cidade do cadastro e omite o que não tem valor (e-mail, redes)", () => {
+  it("organização traz CNPJ, cidade e e-mail de contato e omite o que não tem valor (redes)", () => {
     const [org] = organizationNodes() as Record<string, unknown>[];
     expect(org.taxID).toBe("68.567.123/0001-42");
     expect(org.legalName).toBe("Procemiza Processos Automatizados Ltda");
     expect(org.address).toMatchObject({ addressLocality: "Caxias do Sul", addressRegion: "RS", addressCountry: "BR" });
-    expect(org).not.toHaveProperty("email");
+    expect(org.email).toBe("contato@procemiza.com.br");
     expect(org).not.toHaveProperty("sameAs");
     expect(org["@id"]).toBe("https://www.procemiza.com.br/#organization");
   });
