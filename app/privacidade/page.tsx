@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero, PageSection } from "@/components/page/parts";
 import { entity, site } from "@/content/site";
@@ -58,6 +59,10 @@ export default function Page() {
             Ao clicar em “Falar no WhatsApp”, abrimos uma conversa com a Procemiza com uma mensagem pronta, que você pode editar
             antes de enviar. O que você enviar passa a ser tratado pelo WhatsApp e pela Procemiza para responder ao seu contato.
             Número de contato: {formatPhone(site.contactUrl)}.
+          </p>
+          <p>
+            Isso vale para o botão deste site. Se a Procemiza ligou o WhatsApp da sua empresa aos seus sistemas, veja{" "}
+            <Link href={pages.whatsappPrivacidade.path}>Privacidade na integração com WhatsApp</Link>.
           </p>
         </PageSection>
         <PageSection id="medicao" title="Medição">

@@ -47,6 +47,12 @@
 .page-section h2 { margin: 0; max-width: 14ch; color: var(--text); font-family: var(--font-display); font-weight: 380; font-size: var(--fs-h3); line-height: 1.12; }
 .page-section-body { display: grid; gap: 1rem; min-width: 0; color: var(--text); font-size: var(--fs-body); line-height: 1.55; }
 .page-section-body p { margin: 0; max-width: 44rem; }
+/* marcador pendurado na margem: o texto da lista fica na mesma borda dos parágrafos */
+.page-section-body ul { display: grid; gap: 0.5rem; max-width: 44rem; margin: 0; padding-left: 0; list-style: disc outside; }
+.page-section-body li::marker { color: var(--accent-text); }
+/* links no texto corrido: mesmo sublinhado de acento dos links de "Veja também" */
+.page-section-body a, .page-answer a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent-text); text-underline-offset: 0.3em; overflow-wrap: anywhere; }
+.page-answer a { text-decoration-color: var(--color-accent); }
 
 @media (max-width: 1099px) {
   .when-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

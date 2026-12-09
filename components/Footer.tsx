@@ -26,13 +26,17 @@ export function Footer() {
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </li>
-          <li><Link href="/privacidade">Privacidade</Link></li>
+          <li><Link href={pages.privacidade.path}>Privacidade</Link></li>
           <li><CookiePreferences /></li>
           {entity.social.map((s) => (
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}<span className="sr-only"> (abre em nova aba)</span></a>
             </li>
           ))}
+        </ul>
+        <ul className="footer-whatsapp" aria-label="Integração com WhatsApp">
+          <li><Link href={pages.whatsappPrivacidade.path}>Privacidade da integração WhatsApp</Link></li>
+          <li><Link href={pages.whatsappTermos.path}>Termos da integração WhatsApp</Link></li>
         </ul>
         <p className="footer-legal">
           {[`© ${new Date().getFullYear()} ${details[0]}`, ...details.slice(1)].map((d, i, all) => (

@@ -13,7 +13,7 @@ export function PageHero({
 }: {
   page: PageKey;
   h1: string;
-  answer: string;
+  answer: React.ReactNode;
   primary?: PageKey | null;
   /** `poster`: título do tamanho do fecho. `title`: tamanho de capítulo (páginas de ferramenta). */
   size?: "poster" | "title";
@@ -49,10 +49,42 @@ export function PageHero({
   );
 }
 
-/** Texto corrido com rótulo à esquerda (privacidade). */
-export function PageSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+/**
+ * O essencial da página em frases curtas, duas por linha, no visual de "Quando faz sentido".
+ * Sem `data-reveal`: o texto aparece sem depender de JS (páginas lidas pelo robô da Meta).
+ */
+export function PageSummary({ id, items }: { id: string; items: readonly string[] }) {
   return (
-    <section className="page-section" aria-labelledby={`${id}-title`}>
+    <section className="page-when page-summary theme-light" aria-labelledby={`${id}-title`}>
+      <div className="wrap">
+        <h2 id={`${id}-title`} className="page-h2">Em resumo</h2>
+        <ul className="when-grid" role="list">
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Texto corrido com rótulo à esquerda (privacidade). `anchor` põe o `id` na seção, para um link
+ * rolar direto até ela (ex.: /whatsapp/privacidade#exclusao).
+ */
+export function PageSection({
+  id,
+  title,
+  anchor = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  anchor?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={anchor ? id : undefined} className="page-section" aria-labelledby={`${id}-title`}>
       <div className="wrap page-section-grid">
         <h2 id={`${id}-title`}>{title}</h2>
         <div className="page-section-body">{children}</div>

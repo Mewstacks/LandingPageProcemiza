@@ -398,10 +398,13 @@ button { cursor: pointer; }
    largura do menu, o menu, o contato e o e-mail, cada linha centrada sob a de cima. */
 .footer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2.5rem; }
 .footer-brand, .footer-sectors, .footer-legal { grid-column: 1; justify-self: start; }
-.footer-nav, .footer-contact, .footer-email { grid-column: 2; justify-self: center; }
+.footer-nav, .footer-contact, .footer-whatsapp, .footer-email { grid-column: 2; justify-self: center; }
 .footer-brand img { width: 10.5rem; height: auto; }
-.footer-main nav ul, .footer-contact { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
+.footer-main nav ul, .footer-contact, .footer-whatsapp { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .footer-contact li:empty { display: none; }
+/* integração com WhatsApp (páginas pedidas pela Meta): logo abaixo do contato, em letra menor, discretas */
+.footer-main .footer-whatsapp { justify-content: center; }
+.footer-main .footer-whatsapp a { font-size: var(--fs-small); }
 .footer-main a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-mist); font-size: var(--fs-body); }
 @media (hover: hover) and (pointer: fine) {
   .footer-main a:hover { color: var(--color-paper); }
@@ -450,7 +453,8 @@ button { cursor: pointer; }
   .footer-nav { grid-column: 1; grid-row: 2; }
   .footer-contact { grid-column: 1; grid-row: 3; }
   .footer-sectors { grid-column: 2; grid-row: 2 / span 2; }
-  .footer-legal, .footer-email { grid-column: 1 / -1; }
+  .footer-whatsapp, .footer-legal, .footer-email { grid-column: 1 / -1; }
+  .footer-main .footer-whatsapp { justify-content: flex-start; margin-top: 0.5rem; }
   .footer-legal { padding-top: 1.25rem; }
   .footer-email { padding-top: 0; }
   .footer-main nav ul, .footer-contact { flex-direction: column; flex-wrap: nowrap; }

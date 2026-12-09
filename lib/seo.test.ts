@@ -36,6 +36,15 @@ describe("seo", () => {
     }
   });
 
+  it("páginas da integração com WhatsApp (Meta) entram no sitemap, sob /whatsapp/, com título próprio", () => {
+    expect(pageList).toContain(pages.whatsappPrivacidade);
+    expect(pageList).toContain(pages.whatsappTermos);
+    expect(pages.whatsappPrivacidade.path).toBe("/whatsapp/privacidade");
+    expect(pages.whatsappTermos.path).toBe("/whatsapp/termos");
+    expect(pages.whatsappPrivacidade.title).toBe("Privacidade na integração com WhatsApp");
+    expect(pages.whatsappTermos.title).toBe("Termos de uso da integração com WhatsApp");
+  });
+
   it("og:image e twitter:image presentes em toda página", () => {
     for (const p of pageList) {
       const m = buildMetadata(p);
