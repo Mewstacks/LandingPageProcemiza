@@ -20,6 +20,7 @@ export function buildMetadata(page: PageMeta): Metadata {
     title: page.path === "/" ? { absolute: page.title } : page.title,
     description: page.description,
     alternates: { canonical: url },
+    ...(page.unlisted ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "website",
       locale: "pt_BR",

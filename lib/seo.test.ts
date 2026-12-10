@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { pages, pageList, sectorKeys } from "@/content/pages";
+import sitemap from "@/app/sitemap";
 import { absoluteUrl, breadcrumbNode, buildMetadata, graph, organizationNodes, serializeJsonLd } from "./seo";
 
 describe("seo", () => {
@@ -36,9 +37,14 @@ describe("seo", () => {
     }
   });
 
-  it("páginas da integração com WhatsApp (Meta) entram no sitemap, sob /whatsapp/, com título próprio", () => {
-    expect(pageList).toContain(pages.whatsappPrivacidade);
-    expect(pageList).toContain(pages.whatsappTermos);
+  it("páginas da integração com WhatsApp (Meta) só pelo link: fora do sitemap e sem índice", () => {
+    const listed = sitemap().map((e) => e.url);
+    for (const p of [pages.whatsappPrivacidade, pages.whatsappTermos]) {
+      expect(listed).not.toContain(absoluteUrl(p.path));
+      expect(buildMetadata(p).robots).toEqual({ index: false, follow: false });
+    }
+    expect(buildMetadata(pages.privacidade).robots).toBeUndefined();
+    expect(listed).toContain(absoluteUrl(pages.privacidade.path));
     expect(pages.whatsappPrivacidade.path).toBe("/whatsapp/privacidade");
     expect(pages.whatsappTermos.path).toBe("/whatsapp/termos");
     expect(pages.whatsappPrivacidade.title).toBe("Privacidade na integração com WhatsApp");

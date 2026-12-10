@@ -10,6 +10,8 @@ export type PageMeta = {
   description: string;
   modified: string;
   priority: number;
+  /** Só abre pelo link direto: fora do sitemap, sem índice no Google e sem link no site. */
+  unlisted?: boolean;
 };
 
 export const pages = {
@@ -112,7 +114,7 @@ export const pages = {
     priority: 0.2,
   },
   // Integração com WhatsApp (WhatsApp Business Platform), pedidas no cadastro de Tech Provider da Meta.
-  // Fora do menu e do cabeçalho: só o rodapé e /privacidade apontam para elas.
+  // Só pelo link direto (o que vai no painel do app na Meta). Precisam ficar no ar enquanto o app existir.
   whatsappPrivacidade: {
     path: "/whatsapp/privacidade",
     name: "Privacidade na integração com WhatsApp",
@@ -121,6 +123,7 @@ export const pages = {
       "Quais dados passam pela integração da Procemiza com o WhatsApp da sua empresa, para quê, com quem e como pedir a exclusão.",
     modified: "2026-12-10",
     priority: 0.2,
+    unlisted: true,
   },
   whatsappTermos: {
     path: "/whatsapp/termos",
@@ -130,6 +133,7 @@ export const pages = {
       "As regras para usar a integração da Procemiza com o WhatsApp da sua empresa: o que cabe a cada lado, custos e como encerrar.",
     modified: "2026-12-10",
     priority: 0.2,
+    unlisted: true,
   },
 } as const satisfies Record<string, PageMeta>;
 
