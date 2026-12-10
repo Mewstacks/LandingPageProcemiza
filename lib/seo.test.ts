@@ -81,7 +81,10 @@ describe("seo", () => {
     expect(cities[0]).toBe("Caxias do Sul");
     expect(cities.length).toBeGreaterThanOrEqual(5);
     expect(org.email).toBe("contato@procemiza.com.br");
-    expect(org.sameAs).toEqual(["https://www.instagram.com/procemiza/"]);
+    expect(org.sameAs).toEqual([
+      "https://www.instagram.com/procemiza/",
+      "https://www.linkedin.com/company/procemiza/",
+    ]);
     expect(org["@id"]).toBe("https://www.procemiza.com.br/#organization");
   });
 
