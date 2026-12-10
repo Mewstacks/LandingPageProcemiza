@@ -23,72 +23,68 @@ export default function Page() {
       <PageHero
         page="whatsappTermos"
         h1="Termos de uso da integração com WhatsApp"
-        answer="As regras para usar a integração da Procemiza com o WhatsApp da sua empresa: o que cabe a cada lado, custos e como encerrar."
+        answer="As regras da integração do WhatsApp da sua empresa com a Procemiza: o que cabe a cada lado, custos e encerramento."
         size="title"
         actions={false}
       />
-      <PageSummary
-        id="resumo"
-        items={[
-          "Sua empresa conecta o número e pode desconectar quando quiser.",
-          "As conversas são cobradas pela Meta, direto da sua empresa.",
-          "Sua empresa segue as regras do WhatsApp Business.",
-          "Se houver contrato assinado, vale o contrato.",
-        ]}
-      />
       <div className="page-body theme-light">
+        <PageSummary
+          items={[
+            "Sua empresa conecta e desconecta o número quando quiser.",
+            "A Meta cobra as conversas direto da sua empresa.",
+            "Sua empresa segue as regras do WhatsApp Business.",
+            "Havendo contrato assinado, vale o contrato.",
+          ]}
+        />
         <PageSection id="objeto" title="O que é">
           <p>
-            A integração liga o número de WhatsApp da sua empresa aos seus sistemas pela API oficial do WhatsApp (WhatsApp Business
-            Platform, da Meta, a empresa dona do WhatsApp), para automações como receber pedidos e responder clientes.
+            A integração liga o WhatsApp da sua empresa aos seus sistemas pela WhatsApp Business Platform, a API oficial da Meta,
+            dona do WhatsApp.
           </p>
           <p>
             Estes termos valem entre a {entity.legalName}
-            {entity.cnpj ? ` (CNPJ ${entity.cnpj})` : ""} e a empresa que usa a integração. Se houver contrato assinado entre as
-            partes, o contrato prevalece.
+            {entity.cnpj ? ` (CNPJ ${entity.cnpj})` : ""} e a empresa que usa a integração. Havendo contrato assinado, ele prevalece.
           </p>
         </PageSection>
         <PageSection id="acesso" title="Acesso">
           <p>
-            Sua empresa conecta o número, num passo guiado pela Meta, e escolhe quem da equipe usa a integração. Cuidar dessas
-            pessoas e das senhas é responsabilidade da sua empresa.
+            Sua empresa conecta o número num passo guiado pela Meta e escolhe quem da equipe usa a integração, cuidando desses
+            acessos e senhas.
           </p>
         </PageSection>
         <PageSection id="regras" title="Regras do WhatsApp">
           <p>
-            Sua empresa segue as Políticas do WhatsApp Business e de Comércio da Meta: só envia mensagens a quem autorizou, não
-            envia spam e não oferece produtos proibidos. Se essas regras forem descumpridas, a Meta pode limitar ou bloquear o número
-            por conta própria.
+            Sua empresa segue as políticas do WhatsApp Business e de Comércio da Meta: só envia mensagens a quem autorizou, sem spam
+            nem produtos proibidos. Se descumprir, a Meta pode limitar ou bloquear o número.
           </p>
         </PageSection>
         <PageSection id="custos" title="Custos">
           <p>
-            As conversas do WhatsApp são cobradas pela Meta direto da sua empresa, no cartão cadastrado na conta do WhatsApp
-            Business. O valor da Procemiza é o da proposta ou do contrato.
+            A Meta cobra as conversas direto da sua empresa, no cartão da conta do WhatsApp Business. O valor da Procemiza é o da
+            proposta ou do contrato.
           </p>
         </PageSection>
         <PageSection id="dados" title="Dados">
           <p>
-            Sobre as conversas, a Procemiza age como operadora, em nome da sua empresa. Os detalhes estão em{" "}
+            A Procemiza trata as conversas como operadora, em nome da sua empresa. Detalhes em{" "}
             <Link href={privacy.path}>Privacidade na integração com WhatsApp</Link>.
           </p>
         </PageSection>
         <PageSection id="disponibilidade" title="Disponibilidade">
           <p>
-            A integração depende dos serviços da Meta. Falhas, mudanças ou interrupções da WhatsApp Business Platform estão fora do
-            controle da Procemiza.
+            A integração depende da Meta. Falhas ou mudanças da WhatsApp Business Platform estão fora do controle da Procemiza.
           </p>
         </PageSection>
         <PageSection id="encerramento" title="Encerramento">
           <p>
-            Sua empresa pode desconectar o número a qualquer momento. Depois disso, apagamos os dados como descrito em{" "}
+            Sua empresa pode desconectar o número quando quiser. Os dados são apagados como descrito em{" "}
             <Link href={`${privacy.path}#${deletionAnchor}`}>Exclusão de dados</Link>.
           </p>
         </PageSection>
         <PageSection id="responsabilidades" title="Responsabilidades">
           <p>
-            A Procemiza responde pelo funcionamento da integração, nos limites do contrato. Sua empresa responde pelo que envia e
-            pelo cumprimento das regras do WhatsApp.
+            A Procemiza responde pelo funcionamento da integração, nos limites do contrato. Sua empresa, pelo que envia e pelas
+            regras do WhatsApp.
           </p>
         </PageSection>
         <PageSection id="foro" title="Foro">

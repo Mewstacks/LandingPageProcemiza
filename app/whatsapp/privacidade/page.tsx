@@ -31,42 +31,40 @@ export default function Page() {
         h1="Privacidade na integração com WhatsApp"
         answer={
           <>
-            Para empresas que ligam o WhatsApp aos seus sistemas com a Procemiza: quais dados passam pela integração, o que
-            fazemos com eles e como apagar. A privacidade de quem só visita o site está na{" "}
-            <Link href={pages.privacidade.path}>Política de privacidade</Link>.
+            Quais dados passam pela integração do WhatsApp da sua empresa, para quê e como apagar. Para quem só visita o site, vale
+            a <Link href={pages.privacidade.path}>Política de privacidade</Link>.
           </>
         }
         size="title"
         actions={false}
       />
-      <PageSummary
-        id="resumo"
-        items={[
-          "As conversas são da sua empresa. Nós só operamos a integração.",
-          "Usamos os dados só para as automações que a sua empresa contratou.",
-          "Não vendemos dados nem usamos para publicidade.",
-          `Fim do contrato: tudo apagado em até ${deletionAfterEndDays} dias.`,
-        ]}
-      />
       <div className="page-body theme-light">
+        <PageSummary
+          items={[
+            "As conversas são da sua empresa.",
+            "Usamos os dados só nas automações contratadas.",
+            "Não vendemos dados nem usamos para publicidade.",
+            `Fim do contrato: tudo apagado em até ${deletionAfterEndDays} dias.`,
+          ]}
+        />
         <PageSection id="funcionamento" title="Como funciona">
           <p>
-            Em automações como o pedido que chega pelo WhatsApp e entra sozinho no sistema, o número de WhatsApp da sua empresa
-            precisa estar <Link href={pages.integracao.path}>ligado aos seus sistemas</Link>. Fazemos essa ligação pela API oficial
-            do WhatsApp, a WhatsApp Business Platform, oferecida pela Meta Platforms, Inc., a empresa dona do WhatsApp.
+            Em automações como o pedido que chega pelo WhatsApp e entra sozinho no sistema, ligamos o número da sua empresa aos{" "}
+            <Link href={pages.integracao.path}>seus sistemas</Link> pela WhatsApp Business Platform, a API oficial da Meta, dona do
+            WhatsApp.
           </p>
           <p>
-            Quem autoriza é a própria empresa. Uma pessoa responsável entra com a conta do Facebook num passo guiado pela Meta,
-            escolhe o número e libera o acesso da Procemiza. Esse acesso pode ser retirado a qualquer momento.
+            Quem autoriza é a sua empresa, entrando com o Facebook num passo guiado pela Meta. O acesso pode ser retirado quando
+            quiser.
           </p>
         </PageSection>
         <PageSection id="papeis" title="Quem responde">
           <ul>
             <li>
-              <strong>Sua empresa</strong> decide para que as conversas são usadas. Pela LGPD, é a controladora.
+              <strong>Sua empresa</strong> decide como as conversas são usadas (controladora, pela LGPD).
             </li>
             <li>
-              <strong>A Procemiza</strong> opera a integração seguindo as instruções da sua empresa. É a operadora: {company}.
+              <strong>A Procemiza</strong> opera a integração conforme essas instruções (operadora): {company}.
             </li>
             <li>
               <strong>A Meta</strong> entrega as mensagens, conforme os termos do WhatsApp Business.
@@ -76,19 +74,18 @@ export default function Page() {
         <PageSection id="dados" title="Dados tratados">
           <ul>
             <li>
-              <strong>Da sua empresa:</strong> nome e e-mail de quem autorizou a conexão, identificador da conta do Facebook usada,
-              portfólio empresarial e conta do WhatsApp Business na Meta, número de telefone e modelos de mensagem.
+              <strong>Da sua empresa:</strong> nome e e-mail de quem autorizou, conta do Facebook usada, contas na Meta e no WhatsApp
+              Business, número e modelos de mensagem.
             </li>
             <li>
-              <strong>De quem conversa com a sua empresa:</strong> número de telefone, nome do perfil no WhatsApp, conteúdo das
-              mensagens (texto, áudio, imagem e documento) e data e hora de cada uma.
+              <strong>De quem conversa com ela:</strong> número, nome do perfil, mensagens (texto, áudio, imagem e documento) e data e
+              hora.
             </li>
           </ul>
         </PageSection>
         <PageSection id="finalidade" title="Para quê">
           <p>
-            Só para fazer funcionar as automações que a sua empresa contratou, dar suporte, manter a integração segura e cumprir a
-            lei. Os dados de cada empresa ficam separados dos das outras. Não vendemos esses dados nem os usamos para publicidade.
+            Só para as automações contratadas, suporte, segurança e obrigações legais. Os dados de cada empresa ficam separados.
           </p>
         </PageSection>
         <PageSection id="compartilhamento" title="Com quem">
@@ -97,41 +94,37 @@ export default function Page() {
               <strong>Meta</strong>, para enviar e receber as mensagens.
             </li>
             <li>
-              <strong>Prestadores de hospedagem e infraestrutura</strong> da integração, que podem operar fora do Brasil.
+              <strong>Hospedagem e infraestrutura</strong>, com prestadores que podem operar fora do Brasil.
             </li>
           </ul>
         </PageSection>
         <PageSection id="guarda" title="Guarda">
           <p>
-            Enquanto o contrato durar. Depois do fim do contrato ou da desconexão do número, apagamos tudo em até{" "}
-            {deletionAfterEndDays} dias, salvo o que a lei obrigar a guardar.
+            Enquanto o contrato durar. Depois do fim ou da desconexão do número, apagamos tudo em até {deletionAfterEndDays} dias,
+            salvo obrigação legal.
           </p>
         </PageSection>
         <PageSection id={deletionAnchor} title="Exclusão de dados" anchor>
-          <p>O caminho depende de quem pede:</p>
+          <p>Depende de quem pede:</p>
           <ul>
             <li>
-              <strong>Sua empresa:</strong> escreva para {deletionMail} com o assunto “{deletionSubject}”. Sem pedido nenhum, também
-              apagamos tudo em até {deletionAfterEndDays} dias depois do fim do contrato ou da desconexão do número.
+              <strong>Sua empresa:</strong> e-mail para {deletionMail} com o assunto “{deletionSubject}”.
             </li>
             <li>
-              <strong>Quem autorizou com o Facebook:</strong> pode retirar o acesso da Procemiza nas configurações do Facebook ou do
-              portfólio empresarial da Meta, e pedir a exclusão pelo mesmo e-mail.
+              <strong>Quem autorizou com o Facebook:</strong> retire o acesso da Procemiza nas configurações do Facebook ou do
+              portfólio da Meta e peça a exclusão pelo mesmo e-mail.
             </li>
             <li>
-              <strong>Quem conversou com a sua empresa:</strong> o pedido vai para a sua empresa, que decide sobre esses dados. Se
-              ele chegar até nós, avisamos a sua empresa e ajudamos a atender.
+              <strong>Clientes da sua empresa:</strong> o pedido vai para a sua empresa, que decide sobre esses dados. Se chegar até
+              nós, repassamos e ajudamos a atender.
             </li>
           </ul>
-          <p>
-            Confirmamos o pedido por e-mail e concluímos a exclusão em até {deletionRequestDays} dias, salvo o que a lei obrigar a
-            guardar.
-          </p>
+          <p>Confirmamos por e-mail e concluímos em até {deletionRequestDays} dias, salvo obrigação legal.</p>
         </PageSection>
         <PageSection id="direitos" title="Seus direitos">
           <p>
-            Pela LGPD (art. 18), dá para pedir confirmação do tratamento, acesso, correção, eliminação, portabilidade e revogação do
-            consentimento. Fale com {mail}.
+            Pela LGPD (art. 18): confirmação, acesso, correção, eliminação, portabilidade e revogação do consentimento. Fale com{" "}
+            {mail}.
           </p>
           <p>
             Veja também os <Link href={pages.whatsappTermos.path}>Termos de uso da integração com WhatsApp</Link>.

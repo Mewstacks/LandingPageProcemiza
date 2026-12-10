@@ -119,7 +119,7 @@ export const pages = {
     title: "Privacidade na integração com WhatsApp",
     description:
       "Quais dados passam pela integração da Procemiza com o WhatsApp da sua empresa, para quê, com quem e como pedir a exclusão.",
-    modified: "2026-12-09",
+    modified: "2026-12-10",
     priority: 0.2,
   },
   whatsappTermos: {
@@ -128,7 +128,7 @@ export const pages = {
     title: "Termos de uso da integração com WhatsApp",
     description:
       "As regras para usar a integração da Procemiza com o WhatsApp da sua empresa: o que cabe a cada lado, custos e como encerrar.",
-    modified: "2026-12-09",
+    modified: "2026-12-10",
     priority: 0.2,
   },
 } as const satisfies Record<string, PageMeta>;

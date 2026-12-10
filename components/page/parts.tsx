@@ -50,15 +50,15 @@ export function PageHero({
 }
 
 /**
- * O essencial da página em frases curtas, duas por linha, no visual de "Quando faz sentido".
- * Sem `data-reveal`: o texto aparece sem depender de JS (páginas lidas pelo robô da Meta).
+ * O essencial da página em frases curtas, na mesma grade das seções (rótulo à esquerda), em letra
+ * um pouco maior que o texto corrido. Sem `data-reveal`: o texto aparece sem depender de JS.
  */
-export function PageSummary({ id, items }: { id: string; items: readonly string[] }) {
+export function PageSummary({ items }: { items: readonly string[] }) {
   return (
-    <section className="page-when page-summary theme-light" aria-labelledby={`${id}-title`}>
-      <div className="wrap">
-        <h2 id={`${id}-title`} className="page-h2">Em resumo</h2>
-        <ul className="when-grid" role="list">
+    <section className="page-section page-summary" aria-labelledby="resumo-title">
+      <div className="wrap page-section-grid">
+        <h2 id="resumo-title">Em resumo</h2>
+        <ul className="summary-list" role="list">
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}
