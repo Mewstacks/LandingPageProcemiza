@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   ...buildMetadata(pages.home),
   title: { default: pages.home.title, template: `%s | ${site.name}` },
   robots: { index: true, follow: true },
+  // Verificação do domínio no portfólio empresarial da Meta (Procemiza). Não remover: a Meta reconfere.
+  verification: { other: { "facebook-domain-verification": "sqmu7y8qtp2q2ihrlmocrp7ee8ck0b" } },
 };
 
 export const viewport: Viewport = {
