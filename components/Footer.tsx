@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { entity, nav, site } from "@/content/site";
+import { formatPhone } from "@/lib/whatsapp";
 import { pages, sectorKeys } from "@/content/pages";
 import { CookiePreferences } from "@/components/consent/Analytics";
 
@@ -14,7 +15,10 @@ export function Footer() {
           <Image src="/media/procemiza/brand/logo-header.png" alt="Procemiza" width={2112} height={412} sizes="168px" />
         </div>
         <nav className="footer-nav" aria-label="Navegação do rodapé">
-          <ul>{nav.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul>
+          <ul>
+            {nav.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
+            <li><Link href={pages.caxias.path}>{pages.caxias.name}</Link></li>
+          </ul>
         </nav>
         <nav className="footer-sectors" aria-label="Setores">
           <ul>{sectorKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}</ul>
@@ -34,6 +38,13 @@ export function Footer() {
             </li>
           ))}
         </ul>
+        {entity.address ? (
+          <address className="footer-address">
+            {[entity.address.street, entity.address.neighborhood, `${entity.address.locality}, ${entity.address.region}`, `CEP ${entity.address.postalCode}`].join(" · ")}
+            {" · "}
+            <a href={`tel:+${site.contactUrl.replace(/\D/g, "")}`}>{formatPhone(site.contactUrl)}</a>
+          </address>
+        ) : null}
         <p className="footer-legal">
           {[`© ${new Date().getFullYear()} ${details[0]}`, ...details.slice(1)].map((d, i, all) => (
             <Fragment key={d}>

@@ -59,14 +59,38 @@ describe("seo", () => {
     }
   });
 
-  it("organização traz CNPJ, cidade e e-mail de contato e omite o que não tem valor (redes)", () => {
+  it("organização é LocalBusiness com NAP, geo, horário e cidades atendidas", () => {
     const [org] = organizationNodes() as Record<string, unknown>[];
+    expect(org["@type"]).toEqual(["LocalBusiness", "ProfessionalService"]);
     expect(org.taxID).toBe("68.567.123/0001-42");
     expect(org.legalName).toBe("Procemiza Processos Automatizados Ltda");
-    expect(org.address).toMatchObject({ addressLocality: "Caxias do Sul", addressRegion: "RS", addressCountry: "BR" });
+    expect(org.name).toBe("Procemiza");
+    expect(org.address).toMatchObject({
+      streetAddress: "Rua Conselheiro Dantas, 1145, sala 201",
+      addressLocality: "Caxias do Sul",
+      addressRegion: "RS",
+      postalCode: "95054-000",
+      addressCountry: "BR",
+    });
+    expect(org.telephone).toBe("+55 54 9489-8181");
+    expect(org.geo).toEqual({ "@type": "GeoCoordinates", latitude: -29.1576908, longitude: -51.1587098 });
+    expect(org.openingHoursSpecification).toEqual([
+      { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "19:00" },
+    ]);
+    const cities = (org.areaServed as { "@type": string; name: string }[]).filter((a) => a["@type"] === "City").map((a) => a.name);
+    expect(cities[0]).toBe("Caxias do Sul");
+    expect(cities.length).toBeGreaterThanOrEqual(5);
     expect(org.email).toBe("contato@procemiza.com.br");
-    expect(org).not.toHaveProperty("sameAs");
+    expect(org.sameAs).toEqual(["https://www.instagram.com/procemiza/"]);
     expect(org["@id"]).toBe("https://www.procemiza.com.br/#organization");
+  });
+
+  it("título, descrição e página local citam Caxias do Sul", () => {
+    for (const p of [pages.home, pages.automacao, pages.integracao, pages.sobMedida, pages.caxias]) {
+      expect(`${p.title} ${p.description}`).toContain("Caxias do Sul");
+    }
+    expect(pages.caxias.path).toBe("/caxias-do-sul");
+    expect(sitemap().map((e) => e.url)).toContain(absoluteUrl("/caxias-do-sul"));
   });
 
   it("breadcrumb: home não tem; subpágina tem Início → página", () => {

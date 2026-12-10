@@ -397,7 +397,7 @@ button { cursor: pointer; }
 /* Uma grade só: à esquerda a marca, os setores e os dados da empresa; à direita, numa coluna da
    largura do menu, o menu, o contato e o e-mail, cada linha centrada sob a de cima. */
 .footer-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2.5rem; }
-.footer-brand, .footer-sectors, .footer-legal { grid-column: 1; justify-self: start; }
+.footer-brand, .footer-sectors, .footer-legal, .footer-address { grid-column: 1; justify-self: start; }
 .footer-nav, .footer-contact, .footer-email { grid-column: 2; justify-self: center; }
 .footer-brand img { width: 10.5rem; height: auto; }
 .footer-main nav ul, .footer-contact { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
@@ -406,7 +406,9 @@ button { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   .footer-main a:hover { color: var(--color-paper); }
 }
-.footer-legal, .footer-email { margin: 0; padding-top: 0.75rem; }
+.footer-legal, .footer-email, .footer-address { margin: 0; padding-top: 0.75rem; }
+.footer-address { color: var(--color-dim); font-size: var(--fs-small); font-style: normal; }
+.footer-address a { min-height: 0; font-size: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 .footer-legal { color: var(--color-dim); font-size: var(--fs-small); }
 /* quebra entre os dados, nunca no meio de um, e o separador fica no fim da linha */
 .footer-detail { white-space: nowrap; }
@@ -450,7 +452,7 @@ button { cursor: pointer; }
   .footer-nav { grid-column: 1; grid-row: 2; }
   .footer-contact { grid-column: 1; grid-row: 3; }
   .footer-sectors { grid-column: 2; grid-row: 2 / span 2; }
-  .footer-legal, .footer-email { grid-column: 1 / -1; }
+  .footer-legal, .footer-email, .footer-address { grid-column: 1 / -1; }
   .footer-legal { padding-top: 1.25rem; }
   .footer-email { padding-top: 0; }
   .footer-main nav ul, .footer-contact { flex-direction: column; flex-wrap: nowrap; }

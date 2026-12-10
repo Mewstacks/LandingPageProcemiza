@@ -163,7 +163,7 @@ renderizado nem vai para o JSON-LD.
 ## SEO e busca por IA
 
 - Canonical único em `www`; `title`/`description`/OG por página (`buildMetadata`).
-- JSON-LD: Organization + ProfessionalService, WebSite, WebPage, BreadcrumbList, Service e
+- JSON-LD: LocalBusiness + ProfessionalService (endereço, geo, telefone, horário e cidades atendidas vêm de `entity` em `content/site.ts`, iguais ao Perfil da Empresa no Google), WebSite, WebPage, BreadcrumbList, Service e
   WebApplication (calculadora).
 - `robots.txt` libera busca, consulta de usuário e treino das IAs (lista em `app/robots.ts`).
 - Todo o conteúdo está no HTML do servidor (robôs de IA em geral não executam JavaScript).

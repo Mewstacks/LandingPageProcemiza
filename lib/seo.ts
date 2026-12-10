@@ -45,21 +45,50 @@ function omitEmpty<T extends Json>(o: T): T {
   ) as T;
 }
 
-/** Organização + site. Campo sem valor confirmado é omitido, nunca inventado. */
+/** Cidades atendidas + país, no formato do schema.org. */
+function areaServedNodes(): Json[] {
+  return [
+    ...entity.areaServed.map((name) => ({ "@type": "City", name })),
+    { "@type": "Country", name: "Brasil" },
+  ];
+}
+
+/**
+ * Organização + site. Campo sem valor confirmado é omitido, nunca inventado.
+ * `LocalBusiness` (subtipo de Organization) é o tipo que o Google usa para empresa com endereço;
+ * `ProfessionalService` fica junto porque não há subtipo específico para software.
+ */
 export function organizationNodes(): Json[] {
+  const addr = entity.address;
   const org = omitEmpty({
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": ORG_ID,
     name: site.name,
     legalName: entity.legalName,
     url: site.domain,
     description: site.description,
     logo: `${site.domain}/media/procemiza/brand/logo-horizontal-color.png`,
-    areaServed: "BR",
+    image: `${site.domain}/media/procemiza/brand/logo-horizontal-color.png`,
+    areaServed: areaServedNodes(),
     taxID: entity.cnpj,
     email: entity.email,
-    address: entity.cityState
-      ? { "@type": "PostalAddress", addressLocality: entity.cityState.split(",")[0]?.trim(), addressRegion: entity.cityState.split(",")[1]?.trim(), addressCountry: "BR" }
+    telephone: formatPhone(site.contactUrl),
+    address: addr
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: addr.street,
+          addressLocality: addr.locality,
+          addressRegion: addr.region,
+          postalCode: addr.postalCode,
+          addressCountry: "BR",
+        }
+      : entity.cityState
+        ? { "@type": "PostalAddress", addressLocality: entity.cityState.split(",")[0]?.trim(), addressRegion: entity.cityState.split(",")[1]?.trim(), addressCountry: "BR" }
+        : undefined,
+    geo: entity.geo ? { "@type": "GeoCoordinates", latitude: entity.geo.lat, longitude: entity.geo.lng } : undefined,
+    hasMap: entity.maps?.place,
+    openingHoursSpecification: entity.hours
+      ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: entity.hours.days, opens: entity.hours.opens, closes: entity.hours.closes }]
       : undefined,
     contactPoint: [
       omitEmpty({
@@ -125,7 +154,7 @@ export function serviceNode(page: PageMeta, serviceType: string): Json {
     serviceType,
     description: page.description,
     provider: { "@id": ORG_ID },
-    areaServed: "BR",
+    areaServed: areaServedNodes(),
     url: absoluteUrl(page.path),
   };
 }

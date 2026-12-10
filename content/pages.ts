@@ -18,10 +18,10 @@ export const pages = {
   home: {
     path: "/",
     name: "Início",
-    title: "Procemiza | Automação, integração e sistemas sob medida",
+    title: "Procemiza | Sistemas sob medida e automação em Caxias do Sul",
     description:
-      "Automatizamos rotinas, integramos sistemas e criamos sistemas sob medida para empresas. Calcule quanto tempo sua rotina devolve.",
-    modified: "2026-11-09",
+      "Empresa de software em Caxias do Sul: automatizamos rotinas, integramos sistemas e criamos sistemas sob medida. Calcule quanto tempo sua rotina devolve.",
+    modified: "2026-12-10",
     priority: 1,
   },
   calculadora: {
@@ -36,29 +36,38 @@ export const pages = {
   automacao: {
     path: "/automacao-de-processos",
     name: "Automação de processos",
-    title: "Automação de processos e rotinas",
+    title: "Automação de processos em Caxias do Sul",
     description:
-      "Transforme tarefas que se repetem em fluxos com critérios claros, do recebimento da informação ao encaminhamento para a pessoa certa.",
-    modified: "2026-10-31",
+      "Transforme tarefas que se repetem em fluxos com critérios claros, do recebimento da informação ao encaminhamento certo. Para empresas de Caxias do Sul e da Serra Gaúcha.",
+    modified: "2026-12-10",
     priority: 0.8,
   },
   integracao: {
     path: "/integracao-de-sistemas",
     name: "Integração de sistemas",
-    title: "Integração de sistemas para empresas",
+    title: "Integração de sistemas em Caxias do Sul",
     description:
-      "Conecte atendimento, operação e gestão para que a informação circule com contexto, sem copiar e colar entre telas.",
-    modified: "2026-10-31",
+      "Conecte atendimento, operação e gestão para que a informação circule com contexto, sem copiar e colar entre telas. Para empresas de Caxias do Sul e região.",
+    modified: "2026-12-10",
     priority: 0.8,
   },
   sobMedida: {
     path: "/sistemas-sob-medida",
     name: "Sistemas sob medida",
-    title: "Sistemas sob medida para a sua operação",
+    title: "Sistemas sob medida em Caxias do Sul",
     description:
-      "Uma ferramenta construída em torno do seu jeito de trabalhar, com as regras, as permissões e as etapas que a operação precisa.",
-    modified: "2026-10-31",
+      "Uma ferramenta construída em torno do seu jeito de trabalhar, com as regras, as permissões e as etapas que a operação precisa. Empresa de software em Caxias do Sul.",
+    modified: "2026-12-10",
     priority: 0.8,
+  },
+  caxias: {
+    path: "/caxias-do-sul",
+    name: "Caxias do Sul",
+    title: "Automação e sistemas sob medida em Caxias do Sul",
+    description:
+      "Empresa de software na Rua Conselheiro Dantas, em Caxias do Sul. Automação de rotinas, integração de sistemas e sistemas sob medida para a Serra Gaúcha.",
+    modified: "2026-12-10",
+    priority: 0.9,
   },
   distribuidoras: {
     path: "/automacao-para-distribuidoras",

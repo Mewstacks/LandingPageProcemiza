@@ -11,6 +11,16 @@ export type Entity = {
   email?: string;
   /** Só dígitos ou formatado; é exibido como vem. */
   cnpj?: string;
+  /** Endereço do escritório, igual ao do Perfil da Empresa no Google (NAP precisa bater em todo lugar). */
+  address?: { street: string; neighborhood: string; locality: string; region: string; postalCode: string };
+  /** Coordenadas do pin no Google Maps. */
+  geo?: { lat: number; lng: number };
+  /** Pin da empresa no Google Maps e rota até ele. */
+  maps?: { place: string; directions: string };
+  /** Dias em inglês do schema.org; horas HH:MM. Igual ao horário do Perfil da Empresa. */
+  hours?: { days: readonly string[]; opens: string; closes: string; label: string };
+  /** Cidades atendidas, da base para fora. */
+  areaServed: readonly string[];
   social: readonly { label: string; url: string }[];
 };
 
@@ -21,7 +31,26 @@ export const entity: Entity = {
   cityState: "Caxias do Sul, RS",
   email: "contato@procemiza.com.br",
   cnpj: "68.567.123/0001-42",
-  social: [],
+  address: {
+    street: "Rua Conselheiro Dantas, 1145, sala 201",
+    neighborhood: "Nossa Senhora de Lourdes",
+    locality: "Caxias do Sul",
+    region: "RS",
+    postalCode: "95054-000",
+  },
+  geo: { lat: -29.1576908, lng: -51.1587098 },
+  maps: {
+    place: "https://maps.google.com/?cid=7895063600486345758",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=-29.1576908,-51.1587098",
+  },
+  hours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "19:00",
+    label: "Segunda a sexta, das 9h às 19h",
+  },
+  areaServed: ["Caxias do Sul", "Farroupilha", "Bento Gonçalves", "Garibaldi", "Flores da Cunha", "Carlos Barbosa"],
+  social: [{ label: "Instagram", url: "https://www.instagram.com/procemiza/" }],
 };
 
 export const site = {
@@ -30,7 +59,7 @@ export const site = {
   domain: "https://www.procemiza.com.br",
   tagline: "Inteligência para a operação. Margem para o negócio.",
   description:
-    "Automatizamos rotinas, integramos sistemas e criamos sistemas sob medida para empresas. Calcule quanto tempo sua rotina devolve.",
+    "Empresa de software em Caxias do Sul: automatizamos rotinas, integramos sistemas e criamos sistemas sob medida. Calcule quanto tempo sua rotina devolve.",
   contactUrl: "https://wa.me/555494898181",
 } as const;
 
