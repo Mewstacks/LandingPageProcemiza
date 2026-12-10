@@ -25,8 +25,11 @@ export const metadata: Metadata = {
   ...buildMetadata(pages.home),
   title: { default: pages.home.title, template: `%s | ${site.name}` },
   robots: { index: true, follow: true },
-  // Verificação do domínio no portfólio empresarial da Meta (Procemiza). Não remover: a Meta reconfere.
-  verification: { other: { "facebook-domain-verification": "sqmu7y8qtp2q2ihrlmocrp7ee8ck0b" } },
+  // Verificação do domínio na Meta (Procemiza) e do site no Google Search Console. Não remover: os dois reconferem.
+  verification: {
+    google: "XR7Ih9BybpLmijQr6mMt5Vchrd4cUXrylUe4iZnLaDo",
+    other: { "facebook-domain-verification": "sqmu7y8qtp2q2ihrlmocrp7ee8ck0b" },
+  },
 };
 
 export const viewport: Viewport = {
