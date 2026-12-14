@@ -49,7 +49,7 @@ export const entity: Entity = {
     closes: "19:00",
     label: "Segunda a sexta, das 9h às 19h",
   },
-  areaServed: ["Caxias do Sul", "Farroupilha", "Bento Gonçalves", "Garibaldi", "Flores da Cunha", "Carlos Barbosa"],
+  areaServed: ["Caxias do Sul", "Farroupilha", "Bento Gonçalves", "Garibaldi", "Flores da Cunha", "Carlos Barbosa", "Porto Alegre", "Canoas", "Novo Hamburgo", "São Leopoldo"],
   social: [
     { label: "Instagram", url: "https://www.instagram.com/procemiza/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/company/procemiza/" },
