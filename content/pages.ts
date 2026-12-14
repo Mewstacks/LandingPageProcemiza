@@ -69,6 +69,15 @@ export const pages = {
     modified: "2026-12-10",
     priority: 0.9,
   },
+  portoAlegre: {
+    path: "/porto-alegre-e-regiao",
+    name: "Porto Alegre e região",
+    title: "Automação e sistemas sob medida em Porto Alegre e região",
+    description:
+      "Atendemos empresas de Porto Alegre, Canoas, Novo Hamburgo e São Leopoldo, online e com visita. Automação de rotinas, integração de sistemas e sistemas sob medida.",
+    modified: "2026-12-14",
+    priority: 0.8,
+  },
   distribuidoras: {
     path: "/automacao-para-distribuidoras",
     name: "Distribuidoras e atacado",

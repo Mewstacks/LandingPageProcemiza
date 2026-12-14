@@ -94,6 +94,7 @@ describe("seo", () => {
     }
     expect(pages.caxias.path).toBe("/caxias-do-sul");
     expect(sitemap().map((e) => e.url)).toContain(absoluteUrl("/caxias-do-sul"));
+    expect(sitemap().map((e) => e.url)).toContain(absoluteUrl("/porto-alegre-e-regiao"));
   });
 
   it("breadcrumb: home não tem; subpágina tem Início → página", () => {

@@ -18,6 +18,7 @@ export function Footer() {
           <ul>
             {nav.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}
             <li><Link href={pages.caxias.path}>{pages.caxias.name}</Link></li>
+            <li><Link href={pages.portoAlegre.path}>{pages.portoAlegre.name}</Link></li>
           </ul>
         </nav>
         <nav className="footer-sectors" aria-label="Setores">
