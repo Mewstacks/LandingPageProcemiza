@@ -20,7 +20,7 @@ export function CalculatorSection({ withTitle = true }: { withTitle?: boolean })
             {calculator.title}
           </h2>
         ) : null}
-        <Calculator titled={withTitle} />
+        <Calculator />
       </div>
     </section>
   );

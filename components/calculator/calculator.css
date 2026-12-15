@@ -1,117 +1,211 @@
 /*
- * Calculadora: rotinas, quem faz e um resultado que só aparece no clique. Só consome tokens
- * semânticos (--surface, --text, --control-border, --focus…): o capítulo é papel, o painel do
- * resultado é tinta (.theme-dark). Desktop: um objeto só, tinta à esquerda e papel à direita, da mesma
- * altura. Celular: os controles primeiro e o cartão de tinta embaixo, com o botão.
+ * Calculadora em barras (v6): uma tela só, um objeto só. Papel à esquerda com a tarefa e as barras de
+ * arrastar; tinta à direita com o ganho vivo, o ano útil em quadrados e o convite ao relatório. No
+ * celular empilha e a faixa `.dock` mostra o número no rodapé enquanto os controles estão na tela.
+ * Só consome tokens semânticos (--surface, --text, --control-border, --focus…).
  */
 
 .calc-section { padding-block: var(--section-y); }
+
 .calc-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); font-family: var(--font-display); font-weight: 350; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
 
-/* um cartão só, no centro, como Wise: etapas no alto, uma coisa por vez, botão embaixo */
-.calc { display: grid; gap: 1.5rem; min-width: 0; max-width: 40rem; margin-inline: auto; padding: 1.5rem 1.25rem; border: 1px solid var(--border); border-radius: 1.75rem; background: var(--surface-raised); }
-.stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.stepper-item { display: grid; gap: 0.5rem; }
-.stepper-bar { height: 0.25rem; border-radius: 999px; background: var(--control-border); }
-.stepper-item[data-state="done"] .stepper-bar, .stepper-item[data-state="now"] .stepper-bar { background: var(--text); }
-.stepper-label { color: var(--text-muted); font-size: var(--fs-small); }
-.stepper-item[data-state="now"] .stepper-label { color: var(--text); font-weight: 600; }
-.step { display: grid; gap: 1.5rem; min-width: 0; }
-.calc-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.calc-nav .btn-primary { min-width: 10rem; }
-.field, .field-group { display: grid; gap: 0.25rem; min-width: 0; margin: 0; padding: 0; border: 0; }
-.field-group { gap: 0.5rem; }
-.field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.field-label { display: block; padding: 0; margin-bottom: 0.75rem; color: var(--text-muted); font-size: var(--fs-small); font-weight: 500; line-height: 1.3; }
-.field-head .field-label { margin-bottom: 0; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 72rem; margin-inline: auto; border: 1px solid var(--border); border-radius: 1.5rem; overflow: clip; background: var(--surface-raised); }
+
+.calc-in { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 2.75rem); }
+
+/* ---------------------------------- campos --------------------------------- */
+
+.field, .bar-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-width: 0; }
+
+.field-label { display: block; color: var(--text-muted); font-size: var(--fs-small); font-weight: 500; line-height: 1.3; }
+
 /* o valor escolhido é o cartaz do campo: serifa, como o título e o número do resultado */
-.field-value { color: var(--text); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 350; font-variant-numeric: lining-nums tabular-nums; line-height: 1; letter-spacing: -0.01em; text-align: right; }
+.field-value { min-width: 0; color: var(--text); font-family: var(--font-display); font-size: clamp(1.375rem, 6vw, 2rem); font-weight: 350; font-variant-numeric: lining-nums tabular-nums; line-height: 1; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
 
-/* rotinas: a aberta mostra os controles; as outras viram uma linha */
-.routines { display: grid; gap: 0.5rem; min-width: 0; }
-.routine--open { display: grid; gap: 0; }
-.routine--open { gap: 1.5rem; }
-.routine--row { display: flex; align-items: center; gap: 0.875rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 0.875rem; border: 1px solid var(--control-border); border-radius: 0.875rem; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; transition: background-color var(--duration-fast) ease; }
-.routine-n { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--text); color: var(--surface-raised); font-size: var(--fs-tiny); font-weight: 600; }
-.routine-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.routine-edit { color: var(--text-muted); font-size: var(--fs-tiny); }
-.routine-add, .text-btn { justify-self: start; }
-.btn-ghost { min-height: 2.75rem; padding-block: 0.5rem; border-color: var(--control-border); background: transparent; color: var(--text); }
-.text-btn { min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (hover: hover) and (pointer: fine) {
-  .routine--row:hover { background: var(--surface-sunken); }
-  .btn-ghost:hover { background: var(--surface-sunken); }
-  .text-btn:hover { color: var(--text); }
-}
-.routine--row:focus-visible, .btn-ghost:focus-visible, .text-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* ---------------------------------- barra ---------------------------------- */
 
-/* quem faz */
-.who { display: grid; gap: 1rem; min-width: 0; }
-/* min-width:0 no .money e width:0 no input: o <input> traz largura intrínseca de ~20 caracteres e,
-   sem isso, empurra a coluna do grid para fora do cartão (a linha vazava na etapa Quem faz) */
-.money { display: flex; align-items: baseline; gap: 0.5rem; min-width: 0; min-height: 3.5rem; padding: 0 0.25rem; border-bottom: 2px solid var(--control-border); }
-.money:focus-within { border-bottom-color: var(--focus); }
-.money[data-invalid] { border-bottom-color: var(--danger-text); }
-.money-unit { color: var(--text-muted); font-size: var(--fs-lead); }
-.money-input { flex: 1 1 0; width: 0; min-width: 0; padding: 0.5rem 0; border: 0; outline: 0; background: transparent; color: var(--text); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 350; font-variant-numeric: lining-nums tabular-nums; }
-
-/* ---------------------------------- slider --------------------------------- */
-
-/* trilho fino cinza (borda de campo, 3,4:1 no papel), parte andada em tinta; o polegar é tinta com anel claro */
-.slider {
-  --thumb: 1.625rem;
-  --track: 0.25rem;
-  --fill: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
-  -webkit-appearance: none;
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  background: transparent;
+/*
+ * Trilho grosso que enche de tinta até o valor. O alvo é a barra inteira (56 px de altura): toque em
+ * qualquer ponto. O range nativo fica por cima, invisível e sem ponteiro, só para teclado e leitor.
+ */
+.bar {
+  --nub: 1.5rem;
+  position: relative;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--control-border);
   cursor: pointer;
-  touch-action: pan-y; /* arrastar de lado mexe no slider; de cima para baixo continua rolando a página */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.slider::-webkit-slider-runnable-track { height: var(--track); border-radius: 999px; background: linear-gradient(to right, var(--text) var(--fill), var(--control-border) var(--fill)); }
-.slider::-moz-range-track { height: var(--track); border-radius: 999px; background: linear-gradient(to right, var(--text) var(--fill), var(--control-border) var(--fill)); }
-.slider::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((var(--track) - var(--thumb)) / 2); box-sizing: border-box; border: 4px solid var(--surface-raised); border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1px var(--text); transition: transform 140ms var(--ease-out); }
-.slider::-moz-range-thumb { width: var(--thumb); height: var(--thumb); box-sizing: border-box; border: 4px solid var(--surface-raised); border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1px var(--text); transition: transform 140ms var(--ease-out); }
-.slider:active::-webkit-slider-thumb { transform: scale(1.14); }
-.slider:active::-moz-range-thumb { transform: scale(1.14); }
-.slider:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 0.5rem; }
 
-/* ---------------------------------- escolhas ------------------------------- */
+.bar-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 
-.choices { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+/* um risco por degrau: a barra anda de degrau em degrau */
+.bar-ticks {
+  position: absolute;
+  inset: 0 calc(var(--nub) / 2);
+  background-image: linear-gradient(to right, var(--control-border) 1px, transparent 1px);
+  background-size: calc((100% - 1px) / var(--steps)) 0.625rem;
+  background-position: left center;
+  background-repeat: repeat-x;
+  opacity: 0.7;
+}
+
+.bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--nub) + (100% - var(--nub)) * var(--p));
+  border-radius: inherit;
+  background: var(--text);
+  transition: width 140ms var(--ease-out);
+}
+
+/* a pega: um risco claro na ponta da tinta */
+.bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.625rem;
+  width: 0.1875rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  translate: 0 -50%;
+  transition: scale 140ms var(--ease-out);
+}
+
+.bar:active .bar-fill::after { scale: 1 1.25; }
+
+.bar:has(.bar-input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bar:hover { box-shadow: inset 0 0 0 1px var(--text); }
+}
+
+/* ---------------------------------- tarefas -------------------------------- */
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
 .choice { position: relative; display: inline-flex; }
+
 /* o rádio nativo cobre o chip inteiro: recebe o toque e o foco, e fica invisível */
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.choice span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border: 1px solid var(--control-border); border-radius: 999px; background: transparent; color: var(--text); font-size: var(--fs-small); font-weight: 500; transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform 160ms var(--ease-out); }
+
+.choice span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--control-border); border-radius: 999px; background: transparent; color: var(--text); font-size: var(--fs-small); font-weight: 500; transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform 160ms var(--ease-out); }
+
+/* a tarefa é a primeira escolha: botões grandes, todos da mesma largura (2 por linha no celular) */
+.task .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.task .choice span { justify-content: center; width: 100%; min-height: 3rem; padding: 0 0.5rem; font-size: var(--fs-small); text-align: center; }
+
+@media (min-width: 480px) {
+  .task .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .task .choice span { font-size: var(--fs-body); }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .choice:hover input:not(:checked) + span { background: var(--surface-sunken); }
 }
+
 /* marcado: tom invertido, para não depender só da cor */
 .choice input:checked + span { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-fg); }
+
 .choice input:active + span { transform: scale(0.97); }
+
 .choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-/* ---------------------------------- painel de tinta ------------------------ */
+/* ---------------------------------- rotinas -------------------------------- */
 
-.live { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; padding: 1.5rem 1.25rem; border-radius: 1.25rem; }
-.live-body { display: grid; gap: 0.5rem; min-width: 0; }
-.live-label { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
-.live-figure { container-type: inline-size; min-width: 0; }
-.live-big { margin: 0; color: var(--text); font-family: var(--font-display); font-weight: 340; font-size: clamp(2.5rem, calc(150cqw / var(--chars, 9)), 8rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-.live-big--empty { font-size: clamp(2.5rem, 12vw, 5rem); color: var(--text-subtle); }
-.live-sub { margin: 0; color: var(--text); font-size: var(--fs-lead); font-variant-numeric: tabular-nums; }
-.live-sub b { font-weight: 600; }
-.live-sources { margin: 0.25rem 0 0; color: var(--text-subtle); font-size: var(--fs-tiny); line-height: 1.5; }
-.live-sticky { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
-.live-actions { display: grid; gap: 0.5rem; }
-.live-action { width: 100%; }
-.live-sub--empty, .live-sub--empty b { color: var(--text-subtle); }
-.live-sent { margin: 0; color: var(--text); font-size: var(--fs-small); overflow-wrap: anywhere; }
-.live .btn-ghost { border-color: var(--control-border); color: var(--text); }
+.routines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+
+.routine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; min-width: 0; }
+
+.routine-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--control-border); border-radius: 1rem; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
+
+.routine-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.routine-edit { flex: none; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+
+.text-btn { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.btn-ghost { min-height: 2.75rem; padding-block: 0.5rem; border-color: var(--control-border); background: transparent; color: var(--text); }
+
+@media (hover: hover) and (pointer: fine) {
+  .routine-row:hover, .btn-ghost:hover { background: var(--surface-sunken); }
+  .text-btn:hover, .more summary:hover { color: var(--text); }
+}
+
+.routine-row:focus-visible, .btn-ghost:focus-visible, .text-btn:focus-visible, .more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------------------------------- quem faz ------------------------------- */
+
+.who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; padding-top: 2rem; border-top: 1px solid var(--border); }
+
+.more summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text-muted); font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
+
+.more summary::-webkit-details-marker { display: none; }
+
+.more-body { display: grid; gap: 1.25rem; padding-top: 0.75rem; }
+
+/* ---------------------------------- resultado ------------------------------ */
+
+.out { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 2.75rem); }
+
+.out-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; min-width: 0; }
+
+.out-label { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+
+.out-big-wrap { container-type: inline-size; min-width: 0; }
+
+.out-big { margin: 0; color: var(--text); font-family: var(--font-display); font-weight: 340; font-size: clamp(1.75rem, calc(150cqw / var(--chars, 9)), 7rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+
+.out-year { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+
+.out-days { margin: 0; color: var(--text-muted); font-size: var(--fs-body); line-height: 1.35; }
+
+.out-days b { color: var(--accent-text); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+
+/* o ano útil: 230 dias em 10 linhas de 23, lido como texto */
+.year { display: grid; grid-template-columns: repeat(23, minmax(0, 1fr)); gap: clamp(2px, 0.4vw, 4px); }
+
+.year-day { aspect-ratio: 1; border-radius: 3px; background: var(--border); transition: background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out); transition-delay: calc(var(--i) * 2ms); }
+
+.year-day[data-s="back"] { background: var(--color-accent); }
+
+.year-day[data-s="kept"] { background: transparent; box-shadow: inset 0 0 0 1px var(--text-subtle); }
+
+.out-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; color: var(--text-muted); font-size: var(--fs-tiny); }
+
+.out-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+.out-key span::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--color-accent); }
+
+.out-key span[data-s="kept"]::before { background: transparent; box-shadow: inset 0 0 0 1px var(--text-subtle); }
+
+.out-math { margin: 0; color: var(--text-subtle); font-size: var(--fs-tiny); font-variant-numeric: tabular-nums; line-height: 1.5; }
+
+.out-report { display: grid; gap: 1.25rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+.out-list { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
+
+/* o valor que só o relatório mostra: um traço no lugar do número */
+.out-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--text); font-size: var(--fs-small); }
+
+.out-list li::after { content: ""; flex: none; width: 4.5rem; height: 0.625rem; border-radius: 999px; background: var(--border-strong); }
+
+.out-sent { margin: 0; color: var(--text); font-size: var(--fs-small); overflow-wrap: anywhere; }
+
+.out-actions { display: grid; gap: 0.5rem; }
+
+.out-action { width: 100%; }
+
+.out .btn-ghost { border-color: var(--control-border); color: var(--text); }
+
+.out-sources { margin: 0; color: var(--text-subtle); font-size: var(--fs-tiny); line-height: 1.5; }
 
 /* odômetro: cada dígito é uma pilha 0-9 no CSS (fora do HTML) deslocada por transform */
 .odo { --lh: 1.12; display: inline-flex; height: calc(var(--lh) * 1em); line-height: var(--lh); font-variant-numeric: tabular-nums lining-nums; white-space: pre; }
@@ -124,16 +218,41 @@
   transition: transform 520ms var(--ease-out);
 }
 .odo-sep { display: block; height: calc(var(--lh) * 1em); }
-/* antes de entrar na tela os dígitos esperam no zero (sem JS, o número já aparece certo) */
-.js .odo[data-armed="false"] .odo-col::before { transition: none; transform: none; }
 
-/* cinza = o tempo de hoje, laranja suave = até o teto, laranja cheio = o prudente (as faixas também estão escritas) */
-.bar { position: relative; height: 1.25rem; margin-top: 0.5rem; overflow: hidden; border-radius: 0.5rem; background: color-mix(in oklab, var(--text) 16%, var(--surface)); }
-.bar > span { position: absolute; inset: 0; transform-origin: left center; transition: transform 520ms var(--ease-out); }
-.bar-high { background: var(--color-accent); transform: scaleX(var(--high)); }
-.bar-low { background: var(--color-accent); transform: scaleX(var(--low)); }
-.bar-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 1rem; margin: 0; color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
-.bar-legend b { color: var(--text); font-weight: 600; }
+/* ---------------------------------- faixa do rodapé (celular) -------------- */
+
+.dock {
+  position: fixed;
+  inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "money go" "sub go";
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 calc(100% + 1.5rem);
+  pointer-events: none;
+  transition: translate 280ms var(--ease-out), opacity 200ms ease;
+}
+
+.dock[data-on] { opacity: 1; translate: 0 0; pointer-events: auto; }
+
+.dock-money { grid-area: money; font-family: var(--font-display); font-size: 1.5rem; font-weight: 350; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+
+.dock-sub { grid-area: sub; color: var(--text-muted); font-size: var(--fs-tiny); }
+
+.dock-go { grid-area: go; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-small); font-weight: 600; }
+
+.dock:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 /* ---------------------------------- diálogo -------------------------------- */
 
@@ -160,16 +279,15 @@
 /* --------------------------------- larguras -------------------------------- */
 
 @media (min-width: 600px) {
-  .calc { padding: 2rem; }
-  .live { padding: 2rem; }
   .sheet-body { padding: 2rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .choice span, .odo-col::before, .slider::-webkit-slider-thumb, .slider::-moz-range-thumb, .bar > span, .routine--row { transition: none; }
+@media (min-width: 960px) {
+  .calc { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); border-radius: 1.75rem; }
+  .dock { display: none; }
 }
 
-/* o valor é o protagonista do passo 2 */
-.who .money { min-height: 5rem; }
-.who .money-unit { font-size: var(--fs-h3); }
-.who .money-input { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+@media (prefers-reduced-motion: reduce) {
+  .choice span, .odo-col::before, .bar-fill, .bar-fill::after, .year-day { transition: none; }
+  .dock { translate: 0 0; transition: opacity 200ms ease; }
+}

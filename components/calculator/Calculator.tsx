@@ -2,28 +2,28 @@
 
 import "./calculator.css";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { hoursBucket, track } from "@/lib/analytics";
-import { BENEFIT_STOPS } from "@/lib/draft";
-import { COST } from "@/lib/cost";
+import { BENEFIT_STOPS, MONTHLY_STOPS, SALARY_STOPS, snap } from "@/lib/draft";
 import { formatBRL } from "@/lib/format";
+import { yearOf } from "@/lib/year";
+import { Bar } from "./Bar";
 import { Choice } from "./Choice";
-import { Money } from "./Money";
-import { Result } from "./Result";
+import { Result, daysText } from "./Result";
 import { ResultDialog } from "./ResultDialog";
 import { Routines } from "./Routines";
 import { useDraft } from "./useDraft";
+import { useInView } from "./useSeen";
 
 const MODE_OPTIONS = [
-  { value: "bruto" as const, label: "Bruto" },
+  { value: "bruto" as const, label: "Salário" },
   { value: "custo" as const, label: "Custo total" },
 ];
 const REGIME_OPTIONS = [
   { value: "simples" as const, label: "Simples" },
   { value: "presumido" as const, label: "Presumido ou real" },
 ];
-const STEPS = ["Rotina", "Quem faz", "Resultado"] as const;
 const BENEFIT_OPTIONS = BENEFIT_STOPS.map((b) => ({ value: b as number, label: b === 0 ? "Sem" : formatBRL(b) }));
 
 function useDebounced<T>(value: T, ms: number): T {
@@ -36,93 +36,102 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 /**
- * Rotinas, quem as faz e, no fim, o resultado resumido (o teto por ano) na tela. O relatório completo
- * só sai por e-mail, a pedido: e-mail e empresa. A conta vive em lib/plan.ts; o servidor recalcula tudo
- * antes de enviar o relatório. Aqui só desenho, foco e estado.
+ * Uma tela só: tarefa, tempo, frequência e salário à esquerda (papel), o ganho vivo à direita
+ * (tinta). Nasce preenchida, então o número já está lá antes do primeiro toque. No celular os dois
+ * empilham e uma faixa fixa no rodapé mostra o número enquanto os controles estão na tela.
+ * A conta vive em lib/plan.ts; o servidor recalcula tudo antes de mandar o relatório.
  */
-export function Calculator({ titled = true }: { titled?: boolean }) {
+export function Calculator() {
   const uid = useId();
-  const { draft, plan, outcome, update } = useDraft();
+  const { draft, plan, outcome, moved, update } = useDraft();
   const [dialog, setDialog] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
-  const title = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    if (step > 0) title.current?.focus({ preventScroll: true });
-  }, [step]);
 
   const change: typeof update = (patch) => {
     setSentTo(null);
     update(patch);
   };
 
-  const final = step === 2 && outcome.status === "ok";
-  const spoken = useDebounced(final ? `Devolve até ${formatBRL(outcome.ceiling.brlYear)} por ano.` : "", 700);
+  const ok = outcome.status === "ok";
+  const year = useMemo(
+    () => yearOf(ok ? { hoursBefore: outcome.hoursBefore, hoursBack: outcome.ceiling.hours } : { hoursBefore: 0, hoursBack: 0 }),
+    [ok, outcome],
+  );
+  const money = ok ? formatBRL(outcome.ceiling.brlYear) : "";
+  const days = ok ? daysText(year, outcome.ceiling.hours * 12) : "";
+  const spoken = useDebounced(moved && ok ? `Ganho até ${money} por ano, ${days} de trabalho.` : "", 700);
 
-  // medição: uma vez por chegada ao resultado, só faixa de horas e quantidade de rotinas
-  const shown = useRef(false);
+  // medição: uma vez, no primeiro ajuste; só faixa de horas e quantidade de rotinas
+  const counted = useRef(false);
   useEffect(() => {
-    if (!final) {
-      shown.current = false;
-      return;
-    }
-    if (shown.current) return;
-    shown.current = true;
+    if (!moved || !ok || counted.current) return;
+    counted.current = true;
     track("number_revealed", { hours_bucket: hoursBucket(outcome.prudent.hours), routines: plan.routines.length });
-  }, [final, outcome, plan.routines.length]);
+  }, [moved, ok, outcome, plan.routines.length]);
 
-  const Heading = titled ? "h3" : "h2";
+  const inputs = useRef<HTMLDivElement>(null);
+  const figure = useRef<HTMLDivElement>(null);
+  const inputsSeen = useInView(inputs, 0);
+  const figureSeen = useInView(figure, 0.6);
+  const dock = ok && inputsSeen && !figureSeen;
+
+  const salary = draft.mode === "bruto";
+  const stops = salary ? SALARY_STOPS : MONTHLY_STOPS;
+  const amount = salary ? draft.salary : draft.monthly;
+  const amountIndex = Math.max(0, (stops as readonly number[]).indexOf(snap(stops, amount) ?? stops[0]));
 
   return (
     <div className="calc">
-      <ol className="stepper" aria-label="Etapas">
-        {STEPS.map((label, i) => (
-          <li key={label} className="stepper-item" data-state={i < step ? "done" : i === step ? "now" : "todo"} aria-current={i === step ? "step" : undefined}>
-            <span className="stepper-bar" />
-            <span className="stepper-label">{i + 1} {label}</span>
-          </li>
-        ))}
-      </ol>
+      <div className="calc-in" ref={inputs}>
+        <Routines routines={draft.routines} onChange={(routines) => change({ routines })} />
 
-      <Heading ref={title} tabIndex={-1} className="sr-only">{STEPS[step]}</Heading>
-
-      {step === 0 ? (
-        <div className="step">
-          <Routines routines={draft.routines} onChange={(routines) => change({ routines })} />
+        <div className="who">
+          <Bar
+            id={`${uid}-salario`}
+            label={salary ? "Salário de quem faz" : "Custo por mês de quem faz"}
+            steps={stops.length}
+            index={amountIndex}
+            shown={formatBRL(amount)}
+            spoken={`${formatBRL(amount)} por mês`}
+            onIndex={(i) => change(salary ? { salary: stops[i] } : { monthly: stops[i] })}
+          />
+          <details className="more">
+            <summary>Detalhes do salário</summary>
+            <div className="more-body">
+              <Choice name={`${uid}-modo`} legend="Valor" options={MODE_OPTIONS} value={draft.mode} onChange={(mode) => change({ mode })} />
+              {salary ? (
+                <>
+                  <Choice name={`${uid}-regime`} legend="Regime" options={REGIME_OPTIONS} value={draft.regime} onChange={(regime) => change({ regime })} />
+                  <Choice name={`${uid}-benef`} legend="Benefícios por mês" options={BENEFIT_OPTIONS} value={draft.benefits} onChange={(benefits) => change({ benefits })} />
+                </>
+              ) : null}
+            </div>
+          </details>
         </div>
-      ) : null}
-
-      {step === 1 ? (
-        <div className="step who">
-          <Choice name={`${uid}-modo`} legend="Valor" options={MODE_OPTIONS} value={draft.mode} onChange={(mode) => change({ mode })} />
-          {draft.mode === "bruto" ? (
-            <Money label="Salário por mês" value={draft.salary} max={COST.MAX_SALARY} onChange={(salary) => change({ salary })} />
-          ) : (
-            <Money label="Custo por mês" value={draft.monthly} max={COST.MAX_MONTHLY_COST} onChange={(monthly) => change({ monthly })} />
-          )}
-          {draft.mode === "bruto" ? (
-            <>
-              <Choice name={`${uid}-regime`} legend="Regime" options={REGIME_OPTIONS} value={draft.regime} onChange={(regime) => change({ regime })} />
-              <Choice name={`${uid}-benef`} legend="Benefícios" options={BENEFIT_OPTIONS} value={draft.benefits} onChange={(benefits) => change({ benefits })} />
-            </>
-          ) : null}
-        </div>
-      ) : null}
-
-      {step === 2 ? (
-        <Result outcome={outcome} sentTo={sentTo} spoken={spoken} whatsappUrl={site.contactUrl} onReport={() => setDialog(true)} />
-      ) : null}
-
-      <div className="calc-nav">
-        {step > 0 ? (
-          <button type="button" className="text-btn" onClick={() => setStep(step - 1)}>Voltar</button>
-        ) : <span />}
-        {step < 2 ? (
-          <button type="button" className="btn btn-primary" disabled={step === 1 && outcome.status !== "ok"} onClick={() => setStep(step + 1)}>
-            Continuar
-          </button>
-        ) : null}
       </div>
+
+      <Result
+        outcome={outcome}
+        year={year}
+        sentTo={sentTo}
+        spoken={spoken}
+        whatsappUrl={site.contactUrl}
+        onReport={() => setDialog(true)}
+        figureRef={figure}
+      />
+
+      <button
+        type="button"
+        className="dock theme-dark"
+        data-on={dock || undefined}
+        tabIndex={dock ? 0 : -1}
+        aria-hidden={!dock}
+        onClick={() => figure.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+      >
+        <span className="dock-money">{money}</span>
+        <span className="dock-sub">por ano · {days}</span>
+        <span className="dock-go">Ver</span>
+      </button>
 
       <ResultDialog
         open={dialog}

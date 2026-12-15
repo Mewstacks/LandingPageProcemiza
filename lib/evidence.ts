@@ -19,18 +19,20 @@ export type Evidence = {
   id: Kind;
   label: string;
   short: string;
+  /** Nome concreto do botão da calculadora (as rotinas do hero estão entre eles). */
+  chip: string;
   prudent: number;
   ceiling: number;
   source: string;
 };
 
 export const KINDS: readonly Evidence[] = [
-  { id: "dados", label: "Copiar ou digitar", short: "Copiar", prudent: 0.6, ceiling: 0.93, source: "MIT SMR 2016 · MGI 2023 · LSE 2015" },
-  { id: "conferir", label: "Conferir com regra", short: "Conferir", prudent: 0.6, ceiling: 0.93, source: "MIT SMR 2016 · MGI 2023 · LSE 2015" },
-  { id: "avisar", label: "Avisar ou enviar", short: "Avisar", prudent: 0.6, ceiling: 0.905, source: "MIT SMR 2016 · MGI 2023" },
-  { id: "buscar", label: "Procurar ou juntar", short: "Procurar", prudent: 0.25, ceiling: 0.79, source: "Dell'Acqua 2026 · MGI 2023" },
-  { id: "decidir", label: "Analisar ou decidir", short: "Analisar", prudent: 0, ceiling: 0.585, source: "MGI 2023" },
-  { id: "pessoas", label: "Falar com gente", short: "Conversar", prudent: 0, ceiling: 0.45, source: "MGI 2023" },
+  { id: "dados", chip: "Digitar dados", label: "Copiar ou digitar", short: "Copiar", prudent: 0.6, ceiling: 0.93, source: "MIT SMR 2016 · MGI 2023 · LSE 2015" },
+  { id: "conferir", chip: "Conferir notas", label: "Conferir com regra", short: "Conferir", prudent: 0.6, ceiling: 0.93, source: "MIT SMR 2016 · MGI 2023 · LSE 2015" },
+  { id: "avisar", chip: "Enviar avisos", label: "Avisar ou enviar", short: "Avisar", prudent: 0.6, ceiling: 0.905, source: "MIT SMR 2016 · MGI 2023" },
+  { id: "buscar", chip: "Montar relatórios", label: "Procurar ou juntar", short: "Procurar", prudent: 0.25, ceiling: 0.79, source: "Dell'Acqua 2026 · MGI 2023" },
+  { id: "decidir", chip: "Analisar casos", label: "Analisar ou decidir", short: "Analisar", prudent: 0, ceiling: 0.585, source: "MGI 2023" },
+  { id: "pessoas", chip: "Atender clientes", label: "Falar com gente", short: "Conversar", prudent: 0, ceiling: 0.45, source: "MGI 2023" },
 ];
 
 export type Source = { name: string; year: number; note: string; url: string };

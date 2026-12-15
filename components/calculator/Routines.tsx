@@ -1,24 +1,22 @@
 "use client";
 
 import { useId, useState } from "react";
-import { MINUTE_STOPS, PERIODS, RUN_STOPS, DEFAULT_ROUTINE, spokenMinutes } from "@/lib/draft";
+import { DEFAULT_ROUTINE, FREQUENCIES, MINUTE_STOPS, frequencyIndex, frequencyText, spokenMinutes } from "@/lib/draft";
 import { KINDS, evidenceOf } from "@/lib/evidence";
 import { formatMinutes } from "@/lib/format";
 import { LIMITS, type Routine } from "@/lib/plan";
+import { Bar } from "./Bar";
 import { Choice } from "./Choice";
-import { Slider } from "./Slider";
 
-const KIND_OPTIONS = KINDS.map((k) => ({ value: k.id, label: k.short }));
-const PERIOD_OPTIONS = PERIODS.map((p) => ({ value: p.id, label: p.label }));
+const KIND_OPTIONS = KINDS.map((k) => ({ value: k.id, label: k.chip }));
 
-const per = (id: Routine["period"]) => PERIODS.find((p) => p.id === id)?.per ?? "";
-const summary = (r: Routine) => `${evidenceOf(r.kind)?.short ?? ""} · ${formatMinutes(r.minutes)} · ${r.runs} ${per(r.period)}`;
+const summary = (r: Routine) => `${evidenceOf(r.kind)?.chip ?? ""} · ${formatMinutes(r.minutes)} · ${frequencyText(r)}`;
 
 type Props = { routines: Routine[]; onChange: (routines: Routine[]) => void };
 
 /**
- * Até 5 rotinas. A que está aberta mostra os três controles; as outras viram uma linha (toque abre).
- * A primeira já vem preenchida, então quem tem uma rotina só nem toca em "Outra rotina".
+ * Até 5 rotinas. A aberta mostra a tarefa e as duas barras; as outras viram uma linha (toque abre).
+ * A primeira já vem preenchida, então quem tem uma rotina só nunca toca em "Somar rotina".
  */
 export function Routines({ routines, onChange }: Props) {
   const uid = useId();
@@ -30,55 +28,65 @@ export function Routines({ routines, onChange }: Props) {
   return (
     <div className="routines">
       {routines.map((r, index) => {
-        const per_ = per(r.period);
-        return index === active ? (
-          <div key={index} className="routine routine--open" role="group" aria-label={`Rotina ${index + 1}`}>
-            <Choice name={`${uid}-tipo-${index}`} legend="Trabalho" options={KIND_OPTIONS} value={r.kind} onChange={(kind) => patch(index, { kind })} />
-            <Slider
+        if (index !== active) {
+          return (
+            <button key={index} type="button" className="routine-row" onClick={() => setOpen(index)}>
+              <span className="routine-text">{summary(r)}</span>
+              <span className="routine-edit">Editar</span>
+            </button>
+          );
+        }
+        const minuteIndex = Math.max(0, MINUTE_STOPS.indexOf(r.minutes as (typeof MINUTE_STOPS)[number]));
+        const freqIndex = frequencyIndex(r);
+        const many = routines.length > 1;
+        return (
+          <div key={index} className="routine" role="group" aria-label={many ? `Rotina ${index + 1}` : undefined}>
+            <div className="task">
+              <Choice name={`${uid}-tipo-${index}`} legend={many ? `Tarefa ${index + 1}` : "Tarefa"} options={KIND_OPTIONS} value={r.kind} onChange={(kind) => patch(index, { kind })} />
+            </div>
+            <Bar
               id={`${uid}-min-${index}`}
-              label="Duração"
-              stops={MINUTE_STOPS}
-              value={r.minutes}
+              label="Tempo de cada vez"
+              steps={MINUTE_STOPS.length}
+              index={minuteIndex}
               shown={formatMinutes(r.minutes)}
               spoken={spokenMinutes(r.minutes)}
-              onChange={(minutes) => patch(index, { minutes })}
+              onIndex={(i) => patch(index, { minutes: MINUTE_STOPS[i] })}
             />
-            <div className="field-group">
-              <Slider
-                id={`${uid}-vezes-${index}`}
-                label="Frequência"
-                stops={RUN_STOPS}
-                value={r.runs}
-                shown={`${r.runs} ${per_}`}
-                spoken={`${r.runs} ${r.runs === 1 ? "vez" : "vezes"} ${per_}`}
-                onChange={(runs) => patch(index, { runs })}
-              />
-              <Choice name={`${uid}-periodo-${index}`} legend="Período" hideLegend options={PERIOD_OPTIONS} value={r.period} onChange={(period) => patch(index, { period })} />
-            </div>
-            {routines.length > 1 ? (
-              <button type="button" className="text-btn" onClick={() => { onChange(routines.filter((_, i) => i !== index)); setOpen(0); }}>
-                Remover rotina {index + 1}
+            <Bar
+              id={`${uid}-freq-${index}`}
+              label="Frequência"
+              steps={FREQUENCIES.length}
+              index={freqIndex}
+              shown={frequencyText(r)}
+              spoken={frequencyText(r)}
+              onIndex={(i) => patch(index, { ...FREQUENCIES[i] })}
+            />
+            {many ? (
+              <button
+                type="button"
+                className="text-btn"
+                onClick={() => {
+                  onChange(routines.filter((_, i) => i !== index));
+                  setOpen(0);
+                }}
+              >
+                Tirar rotina {index + 1}
               </button>
             ) : null}
           </div>
-        ) : (
-          <button key={index} type="button" className="routine routine--row" onClick={() => setOpen(index)}>
-            <span className="routine-n">{index + 1}</span>
-            <span className="routine-text">{summary(r)}</span>
-            <span className="routine-edit">Editar</span>
-          </button>
         );
       })}
       {routines.length < LIMITS.MAX_ROUTINES ? (
         <button
           type="button"
-          className="btn btn-ghost routine-add"
+          className="text-btn routine-add"
           onClick={() => {
             onChange([...routines, { ...DEFAULT_ROUTINE }]);
             setOpen(routines.length);
           }}
         >
-          Outra rotina
+          Somar outra rotina
         </button>
       ) : null}
     </div>

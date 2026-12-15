@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { DEFAULT_DRAFT, sanitize, toPlan, type Draft, type Stored } from "@/lib/draft";
 import { evaluate, type Invalid, type Outcome, type Plan } from "@/lib/plan";
 
-const STORAGE_KEY = "procemiza:rotina:v5";
+const STORAGE_KEY = "procemiza:rotina:v6";
 
 /**
  * O rascunho da calculadora, guardado no `sessionStorage` (a home e /calculadora compartilham). Lê o
@@ -29,7 +29,7 @@ export function useDraft() {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const stored: Stored = { v: 5, draft };
+      const stored: Stored = { v: 6, draft };
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
       /* ignora */
