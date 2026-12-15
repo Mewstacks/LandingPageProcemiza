@@ -8,5 +8,5 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata(pages.contabeis);
 
 export default function Page() {
-  return <IntentPage pageKey="contabeis" content={contabeis} extra={<ChatNota theme="light" />} />;
+  return <IntentPage pageKey="contabeis" content={contabeis} extra={<ChatNota />} />;
 }

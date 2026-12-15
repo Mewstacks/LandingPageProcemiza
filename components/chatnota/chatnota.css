@@ -1,60 +1,99 @@
 /*
- * ChatNota: texto à esquerda (nome em cartaz, uma linha, planos, botão) e a conversa à direita.
- * Só tokens semânticos; a conversa usa os tons do capítulo, sem o verde da marca do produto.
+ * ChatNota como marca endossada: um painel separado com as cores, a fonte (Lexend) e o símbolo do
+ * próprio produto, tirados do chatnota.com.br. A Procemiza fica só na assinatura "Um produto
+ * Procemiza". Cores da marca vivem aqui como tokens locais; fora do painel nada usa esse verde.
  */
 
-.cn { padding-block: var(--section-y); }
+.cn {
+  --cn-escuro: #072a20;
+  --cn-escuro-2: #0d3a2c;
+  --cn-borda: #1d5543;
+  --cn-texto: #eef6f2;
+  --cn-mudo: #b6d6c7;
+  --cn-menta: #6ee7b7;
+  --cn-verde: #047857;
+  --cn-ink: #0c1b15;
+  --cn-chat: #efeae2;
+  --cn-bolha-eu: #d9fdd3;
+  --cn-bolha: #ffffff;
+  --cn-mudo-chat: #5b6b64;
+  padding-block: var(--section-y);
+}
 
-.cn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.cn-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: clamp(1.25rem, 3vw, 2rem);
+  background: var(--cn-escuro);
+  color: var(--cn-texto);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
 
 .cn-text { display: grid; justify-items: start; gap: 1.25rem; min-width: 0; }
 
-.cn-title { display: grid; gap: 0.5rem; margin: 0; font-family: var(--font-display); font-weight: 340; font-size: var(--fs-poster); line-height: 0.95; letter-spacing: -0.03em; }
+.cn-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 0.75rem; margin: 0; }
+.cn-mark { flex: none; display: block; }
+.cn-word { font-family: var(--font-cn), system-ui, sans-serif; font-size: 1.625rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.cn-word b { color: var(--cn-menta); font-weight: 700; }
+.cn-endorse { padding-left: 0.75rem; border-left: 1px solid var(--cn-borda); color: var(--cn-mudo); font-size: var(--fs-small); }
 
-.cn-line { color: var(--accent-text); font-size: var(--fs-h2); font-weight: 350; line-height: 1.1; letter-spacing: -0.015em; }
+.cn-title { margin: 0.5rem 0 0; max-width: 16ch; font-family: var(--font-cn), system-ui, sans-serif; font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.cn-line { margin: 0; max-width: 34rem; color: var(--cn-mudo); font-size: var(--fs-lead); line-height: 1.4; }
 
-.cn-support { margin: 0; max-width: 34rem; color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.4; }
+.cn-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem; width: 100%; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.cn-plan { display: grid; align-content: start; gap: 0.25rem; padding: 1rem 1.125rem; border: 1px solid var(--cn-borda); border-radius: 0.875rem; background: var(--cn-escuro-2); }
+.cn-plan-name { font-family: var(--font-cn), system-ui, sans-serif; font-weight: 500; font-size: 1.0625rem; }
+.cn-plan-detail { color: var(--cn-mudo); font-size: var(--fs-small); line-height: 1.35; }
+.cn-plan-price { margin-top: 0.5rem; font-family: var(--font-cn), system-ui, sans-serif; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.cn-plan-price small { margin-left: 0.125rem; color: var(--cn-mudo); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; }
 
-.cn-plans { display: grid; width: 100%; max-width: 34rem; margin: 0.25rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.cn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.cn-cta { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; border-radius: 0.625rem; background: var(--cn-menta); color: var(--cn-escuro); font-family: var(--font-cn), system-ui, sans-serif; font-weight: 700; text-decoration: none; transition: background-color var(--duration-fast) ease, transform 160ms var(--ease-out); }
+.cn-cta:active { transform: scale(0.97); }
+.cn-cta:focus-visible { outline: 2px solid var(--cn-texto); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .cn-cta:hover { background: #a7f3d0; } }
+.cn-facts { margin: 0; color: var(--cn-mudo); font-size: var(--fs-small); }
 
-.cn-plans li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
+/* o celular: fundo de conversa do WhatsApp, cabeçalho verde do produto */
+.cn-phone { display: grid; min-width: 0; width: 100%; max-width: 26rem; justify-self: center; margin: 0; border: 8px solid #031a13; border-radius: 2rem; background: var(--cn-chat); color: var(--cn-ink); overflow: hidden; }
+.cn-phone-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 1rem; background: var(--cn-verde); color: #ffffff; }
+.cn-phone-head .cn-mark rect { fill: #ffffff; }
+.cn-phone-head .cn-mark path:nth-of-type(1) { fill: #d1fae5; }
+.cn-phone-head span { display: grid; line-height: 1.2; }
+.cn-phone-head small { opacity: 0.85; font-size: var(--fs-tiny); }
 
-.cn-plan { min-width: 0; color: var(--text-muted); font-size: var(--fs-small); }
+.cn-msgs { display: grid; gap: 0.5rem; margin: 0; padding: 1rem 0.875rem 0.5rem; list-style: none; }
+.cn-msg { position: relative; display: grid; gap: 0.125rem; max-width: 86%; padding: 0.5rem 0.75rem 1.25rem; border-radius: 0.75rem 0.75rem 0.75rem 0.25rem; background: var(--cn-bolha); font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.cn-msg[data-from="you"] { justify-self: end; border-radius: 0.75rem 0.75rem 0.25rem 0.75rem; background: var(--cn-bolha-eu); }
+.cn-msg-title { font-weight: 700; }
+.cn-msg-line { color: var(--cn-ink); }
+.cn-msg-line:last-of-type { margin-bottom: 0.375rem; }
+.cn-time { position: absolute; right: 0.625rem; bottom: 0.25rem; color: var(--cn-mudo-chat); font-size: 0.6875rem; }
+.cn-file { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.5rem; background: #f3f4f1; font-weight: 600; }
+.cn-file-tag { padding: 0.25rem 0.375rem; border-radius: 0.25rem; background: #b42318; color: #ffffff; font-size: 0.6875rem; font-weight: 700; }
+.cn-note { padding: 0 1rem 0.875rem; color: var(--cn-mudo-chat); font-size: var(--fs-tiny); text-align: center; }
 
-.cn-plan b { display: block; color: var(--text); font-size: var(--fs-body); font-weight: 600; }
-
-.cn-price { flex: none; color: var(--text); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 350; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-
-.cn-cta { margin-top: 0.5rem; }
-
-/* a conversa: um cartão, pedidos à direita em papel, respostas à esquerda no tom do cartão */
-.cn-chat { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: clamp(1rem, 2.4vw, 1.5rem); border: 1px solid var(--border); border-radius: 1.5rem; background: var(--surface-raised); }
-
-.cn-chat-head { display: flex; align-items: baseline; gap: 0.625rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-
-.cn-chat-name { font-weight: 600; }
-
-.cn-chat-sub { color: var(--text-subtle); font-size: var(--fs-tiny); }
-
-.cn-msgs { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
-
-.cn-msg { max-width: 85%; padding: 0.625rem 0.875rem; border-radius: 1rem 1rem 1rem 0.25rem; background: var(--surface-sunken); color: var(--text); font-size: var(--fs-small); line-height: 1.45; overflow-wrap: anywhere; }
-
-.cn-msg[data-from="you"] { justify-self: end; border-radius: 1rem 1rem 0.25rem 1rem; background: var(--btn-bg); color: var(--btn-fg); }
-
-.cn-msg:last-child { font-weight: 600; }
-
-.cn-note { color: var(--text-subtle); font-size: var(--fs-tiny); }
-
-@media (min-width: 900px) {
-  .cn-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (min-width: 960px) {
+  .cn-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
+
+/* as bolhas chegam uma a uma quando o painel entra na tela */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cn-msg { animation: cn-pop linear both; animation-timeline: view(); animation-range: entry calc(10% + var(--i) * 12%) entry calc(30% + var(--i) * 12%); }
+  }
+}
+@keyframes cn-pop { from { opacity: 0; transform: translateY(0.75rem) scale(0.96); } }
 
 /* ---------------------------------- selo no hero --------------------------- */
 
-.hero-news { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.25rem 1rem 0.25rem 0.3125rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-muted); font-size: var(--fs-small); text-decoration: none; transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease; }
+.hero-news { --cn-menta: #6ee7b7; --cn-escuro: #072a20; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.25rem 1rem 0.25rem 0.3125rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-muted); font-size: var(--fs-small); text-decoration: none; transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease; }
 
-.hero-news-tag { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.75rem; border-radius: 999px; background: var(--color-accent); color: var(--color-ink-950); font-size: var(--fs-tiny); font-weight: 700; }
+.hero-news-tag { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 0.75rem; border-radius: 999px; background: var(--cn-menta); color: var(--cn-escuro); font-size: var(--fs-tiny); font-weight: 700; }
 
 .hero-news b { color: var(--text); font-weight: 600; }
 
@@ -68,4 +107,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-news { animation: none; }
+}
+
+@media (max-width: 479px) {
+  .cn-endorse { flex-basis: 100%; padding-left: 0; border-left: 0; }
 }

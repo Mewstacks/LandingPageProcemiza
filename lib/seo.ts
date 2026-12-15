@@ -175,7 +175,7 @@ export function chatnotaNode(): Json {
     "@id": `${chatnota.url}/#app`,
     name: chatnota.name,
     url: chatnota.url,
-    description: `${chatnota.line} ${chatnota.support}`,
+    description: `${chatnota.title} ${chatnota.line}`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "WhatsApp, Web",
     inLanguage: "pt-BR",
