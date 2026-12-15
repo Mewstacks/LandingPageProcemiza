@@ -2,15 +2,14 @@
 
 import "./calculator.css";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { hoursBucket, track } from "@/lib/analytics";
 import { BENEFIT_STOPS, MONTHLY_STOPS, SALARY_STOPS, snap } from "@/lib/draft";
 import { formatBRL } from "@/lib/format";
-import { yearOf } from "@/lib/year";
 import { Bar } from "./Bar";
 import { Choice } from "./Choice";
-import { Result, daysText } from "./Result";
+import { Result, rangeText, salariesText } from "./Result";
 import { ResultDialog } from "./ResultDialog";
 import { Routines } from "./Routines";
 import { useDraft } from "./useDraft";
@@ -53,13 +52,9 @@ export function Calculator() {
   };
 
   const ok = outcome.status === "ok";
-  const year = useMemo(
-    () => yearOf(ok ? { hoursBefore: outcome.hoursBefore, hoursBack: outcome.ceiling.hours } : { hoursBefore: 0, hoursBack: 0 }),
-    [ok, outcome],
-  );
-  const money = ok ? formatBRL(outcome.ceiling.brlYear) : "";
-  const days = ok ? daysText(year, outcome.ceiling.hours * 12) : "";
-  const spoken = useDebounced(moved && ok ? `Ganho até ${money} por ano, ${days} de trabalho.` : "", 700);
+  const money = ok ? rangeText(outcome) : "";
+  const salaries = ok ? salariesText(outcome, draft.mode) : "";
+  const spoken = useDebounced(moved && ok ? `Ganho de ${money} por ano, o mesmo que ${salaries}.` : "", 700);
 
   // medição: uma vez, no primeiro ajuste; só faixa de horas e quantidade de rotinas
   const counted = useRef(false);
@@ -112,7 +107,7 @@ export function Calculator() {
 
       <Result
         outcome={outcome}
-        year={year}
+        mode={draft.mode}
         sentTo={sentTo}
         spoken={spoken}
         whatsappUrl={site.contactUrl}
@@ -129,7 +124,7 @@ export function Calculator() {
         onClick={() => figure.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
       >
         <span className="dock-money">{money}</span>
-        <span className="dock-sub">por ano · {days}</span>
+        <span className="dock-sub">por ano</span>
         <span className="dock-go">Ver</span>
       </button>
 

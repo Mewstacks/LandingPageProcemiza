@@ -161,32 +161,24 @@
 
 .out-big-wrap { container-type: inline-size; min-width: 0; }
 
+.out-big-line { display: block; }
+
+.out-big-a { color: var(--text-muted); font-size: 0.5em; letter-spacing: 0; vertical-align: 0.35em; }
+
 .out-big { margin: 0; color: var(--text); font-family: var(--font-display); font-weight: 340; font-size: clamp(1.75rem, calc(150cqw / var(--chars, 9)), 7rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
 
-.out-year { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.out-salaries { margin: 0.75rem 0 0; color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.3; }
 
-.out-days { margin: 0; color: var(--text-muted); font-size: var(--fs-body); line-height: 1.35; }
+.out-salaries b { display: block; color: var(--accent-text); font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
 
-.out-days b { color: var(--accent-text); font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 400; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+/* de onde vem: duas linhas de recibo, rótulo à esquerda e valor à direita */
+.out-facts { display: grid; margin: 0; border-top: 1px solid var(--border); }
 
-/* o ano útil: 230 dias em 10 linhas de 23, lido como texto */
-.year { display: grid; grid-template-columns: repeat(23, minmax(0, 1fr)); gap: clamp(2px, 0.4vw, 4px); }
+.out-facts div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
 
-.year-day { aspect-ratio: 1; border-radius: 3px; background: var(--border); transition: background-color 260ms var(--ease-out), box-shadow 260ms var(--ease-out); transition-delay: calc(var(--i) * 2ms); }
+.out-facts dt { color: var(--text-muted); font-size: var(--fs-body); }
 
-.year-day[data-s="back"] { background: var(--color-accent); }
-
-.year-day[data-s="kept"] { background: transparent; box-shadow: inset 0 0 0 1px var(--text-subtle); }
-
-.out-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; color: var(--text-muted); font-size: var(--fs-tiny); }
-
-.out-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
-
-.out-key span::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--color-accent); }
-
-.out-key span[data-s="kept"]::before { background: transparent; box-shadow: inset 0 0 0 1px var(--text-subtle); }
-
-.out-math { margin: 0; color: var(--text-subtle); font-size: var(--fs-tiny); font-variant-numeric: tabular-nums; line-height: 1.5; }
+.out-facts dd { margin: 0; color: var(--text); font-size: var(--fs-body); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .out-report { display: grid; gap: 1.25rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 
@@ -205,7 +197,6 @@
 
 .out .btn-ghost { border-color: var(--control-border); color: var(--text); }
 
-.out-sources { margin: 0; color: var(--text-subtle); font-size: var(--fs-tiny); line-height: 1.5; }
 
 /* odômetro: cada dígito é uma pilha 0-9 no CSS (fora do HTML) deslocada por transform */
 .odo { --lh: 1.12; display: inline-flex; height: calc(var(--lh) * 1em); line-height: var(--lh); font-variant-numeric: tabular-nums lining-nums; white-space: pre; }

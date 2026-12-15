@@ -64,3 +64,25 @@ describe("formatação", () => {
     expect(formatPercent(0)).toBe("0%");
   });
 });
+
+import { formatBRLRange, formatBRLShort, formatCountRange } from "./format";
+
+describe("números de manchete", () => {
+  it.each([
+    [847, "R$ 850"],
+    [8_460, "R$ 8,5 mil"],
+    [21_400, "R$ 21 mil"],
+    [1_240_000, "R$ 1,2 milhão"],
+    [3_000_000, "R$ 3 milhões"],
+    [-5, "R$ 0"],
+  ])("%d → %s", (n, s) => expect(formatBRLShort(n)).toBe(s));
+  it("faixa e ponta repetida", () => {
+    expect(formatBRLRange(21_000, 31_000)).toBe("R$ 21 mil a R$ 31 mil");
+    expect(formatBRLRange(21_100, 20_900)).toBe("R$ 21 mil");
+  });
+  it("salários: arredonda para baixo, singular abaixo de 2", () => {
+    expect(formatCountRange(7.8, 10.2, "salário", "salários")).toBe("7 a 10 salários");
+    expect(formatCountRange(0.46, 0.89, "salário", "salários")).toBe("0,4 a 0,8 salário");
+    expect(formatCountRange(1.5, 2.4, "salário", "salários")).toBe("1,5 a 2 salários");
+  });
+});

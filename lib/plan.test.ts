@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Pay } from "./cost";
 import { KINDS } from "./evidence";
-import { evaluate, LIMITS, runsPerMonth, type Plan, type Routine } from "./plan";
+import { ERROR_RATE, evaluate, LIMITS, RISK, runsPerMonth, type Plan, type Routine } from "./plan";
 
 const pay: Pay = { mode: "bruto", salary: 5000, regime: "presumido", benefits: 0 };
 const copiar: Routine = { kind: "dados", minutes: 30, runs: 5, period: "semana" };
@@ -16,12 +16,12 @@ describe("execuções por mês", () => {
 
 describe("uma rotina", () => {
   const out = evaluate({ routines: [copiar], pay });
-  it("30 min, 5 por semana: 10,83 h hoje e 60% a 93% voltam", () => {
+  it("30 min, 5 por semana: 10,83 h hoje; baixa 60% × 0,8 + 1% de erro, alta 93% × 0,9 + 4%", () => {
     if (out.status !== "ok") throw new Error("esperava ok");
     expect(out.hoursBefore).toBeCloseTo(10.833, 2);
-    expect(out.prudent.hours).toBeCloseTo(6.5, 2);
-    expect(out.ceiling.hours).toBeCloseTo(10.075, 2);
-    expect(out.prudent.share).toBeCloseTo(0.6, 5);
+    expect(out.prudent.hours).toBeCloseTo(10.8333 * 0.6 * 0.8 * 1.01, 4);
+    expect(out.ceiling.hours).toBeCloseTo(10.8333 * 0.93 * 0.9 * 1.04, 4);
+    expect(out.prudent.share).toBeCloseTo(0.6 * 0.8 * 1.01, 5);
   });
   it("reais = horas × custo da hora × 12 por ano", () => {
     if (out.status !== "ok") throw new Error("esperava ok");
@@ -97,5 +97,39 @@ describe("entrada inválida", () => {
     const out = evaluate(plan as Plan);
     expect(out.status).toBe("invalid");
     if (out.status === "invalid") expect(out.field).toBe(field);
+  });
+});
+
+describe("volume por mês, faixa, erro e salários (spec calculadora-volume)", () => {
+  const notas: Routine = { kind: "conferir", minutes: 5, runs: 300, period: "mes" };
+  const simples: Pay = { mode: "bruto", salary: 2300, regime: "simples", benefits: 0 };
+  const out = evaluate({ routines: [notas], pay: simples });
+
+  it("300 notas × 5 min = 25 h por mês hoje", () => {
+    if (out.status !== "ok") throw new Error("esperava ok");
+    expect(out.hoursBefore).toBeCloseTo(25, 9);
+  });
+  it("pontas seguem a fórmula da spec", () => {
+    if (out.status !== "ok") throw new Error("esperava ok");
+    expect(out.prudent.hours).toBeCloseTo(25 * 0.6 * RISK.low * (1 + ERROR_RATE.low), 9);
+    expect(out.ceiling.hours).toBeCloseTo(25 * 0.93 * RISK.high * (1 + ERROR_RATE.high), 9);
+    expect(out.ceiling.brlYear).toBeCloseTo(out.ceiling.hours * out.hourly * 12, 6);
+  });
+  it("parte do erro = refazer 1% ou 4% dos itens, já dentro do total", () => {
+    if (out.status !== "ok") throw new Error("esperava ok");
+    expect(out.prudent.errorBrlYear).toBeCloseTo(25 * ERROR_RATE.low * 0.6 * RISK.low * out.hourly * 12, 6);
+    expect(out.ceiling.errorBrlYear).toBeLessThan(out.ceiling.brlYear);
+  });
+  it("salários = ganho por ano ÷ salário mensal, baixa < alta", () => {
+    if (out.status !== "ok") throw new Error("esperava ok");
+    expect(out.salaries.low).toBeCloseTo(out.prudent.brlYear / 2300, 9);
+    expect(out.salaries.high).toBeCloseTo(out.ceiling.brlYear / 2300, 9);
+    expect(out.salaries.low).toBeGreaterThan(0);
+    expect(out.salaries.low).toBeLessThan(out.salaries.high);
+  });
+  it("no modo custo, divide pelo custo mensal", () => {
+    const o = evaluate({ routines: [notas], pay: { mode: "custo", monthly: 4000 } });
+    if (o.status !== "ok") throw new Error("esperava ok");
+    expect(o.salaries.high).toBeCloseTo(o.ceiling.brlYear / 4000, 9);
   });
 });

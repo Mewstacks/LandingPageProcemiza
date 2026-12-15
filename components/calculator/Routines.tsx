@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { DEFAULT_ROUTINE, FREQUENCIES, MINUTE_STOPS, frequencyIndex, frequencyText, spokenMinutes } from "@/lib/draft";
+import { DEFAULT_ROUTINE, MINUTE_STOPS, VOLUME_STOPS, routineOf, snap, spokenMinutes, volumeText } from "@/lib/draft";
 import { KINDS, evidenceOf } from "@/lib/evidence";
 import { formatMinutes } from "@/lib/format";
 import { LIMITS, type Routine } from "@/lib/plan";
@@ -10,12 +10,14 @@ import { Choice } from "./Choice";
 
 const KIND_OPTIONS = KINDS.map((k) => ({ value: k.id, label: k.chip }));
 
-const summary = (r: Routine) => `${evidenceOf(r.kind)?.chip ?? ""} · ${formatMinutes(r.minutes)} · ${frequencyText(r)}`;
+const unitOf = (r: Routine) => evidenceOf(r.kind)?.unit ?? { one: "item", many: "itens" };
+
+const summary = (r: Routine) => `${evidenceOf(r.kind)?.chip ?? ""} · ${volumeText(r.runs, unitOf(r))} · ${formatMinutes(r.minutes)} cada`;
 
 type Props = { routines: Routine[]; onChange: (routines: Routine[]) => void };
 
 /**
- * Até 5 rotinas. A aberta mostra a tarefa e as duas barras; as outras viram uma linha (toque abre).
+ * Até 5 rotinas. A aberta mostra a tarefa, quantos itens por mês e quanto tempo cada um leva; as outras viram uma linha (toque abre).
  * A primeira já vem preenchida, então quem tem uma rotina só nunca toca em "Somar rotina".
  */
 export function Routines({ routines, onChange }: Props) {
@@ -37,30 +39,31 @@ export function Routines({ routines, onChange }: Props) {
           );
         }
         const minuteIndex = Math.max(0, MINUTE_STOPS.indexOf(r.minutes as (typeof MINUTE_STOPS)[number]));
-        const freqIndex = frequencyIndex(r);
+        const volumeIndex = Math.max(0, VOLUME_STOPS.indexOf((snap(VOLUME_STOPS, r.runs) ?? VOLUME_STOPS[0]) as (typeof VOLUME_STOPS)[number]));
+        const unit = unitOf(r);
         const many = routines.length > 1;
         return (
           <div key={index} className="routine" role="group" aria-label={many ? `Rotina ${index + 1}` : undefined}>
             <div className="task">
-              <Choice name={`${uid}-tipo-${index}`} legend={many ? `Tarefa ${index + 1}` : "Tarefa"} options={KIND_OPTIONS} value={r.kind} onChange={(kind) => patch(index, { kind })} />
+              <Choice name={`${uid}-tipo-${index}`} legend={many ? `Tarefa ${index + 1}` : "Tarefa"} options={KIND_OPTIONS} value={r.kind} onChange={(kind) => patch(index, routineOf(kind))} />
             </div>
             <Bar
+              id={`${uid}-vol-${index}`}
+              label="Quantos por mês"
+              steps={VOLUME_STOPS.length}
+              index={volumeIndex}
+              shown={volumeText(r.runs, unit)}
+              spoken={`${volumeText(r.runs, unit)} por mês`}
+              onIndex={(i) => patch(index, { runs: VOLUME_STOPS[i], period: "mes" })}
+            />
+            <Bar
               id={`${uid}-min-${index}`}
-              label="Tempo de cada vez"
+              label={`Tempo por ${unit.one}`}
               steps={MINUTE_STOPS.length}
               index={minuteIndex}
               shown={formatMinutes(r.minutes)}
               spoken={spokenMinutes(r.minutes)}
               onIndex={(i) => patch(index, { minutes: MINUTE_STOPS[i] })}
-            />
-            <Bar
-              id={`${uid}-freq-${index}`}
-              label="Frequência"
-              steps={FREQUENCIES.length}
-              index={freqIndex}
-              shown={frequencyText(r)}
-              spoken={frequencyText(r)}
-              onIndex={(i) => patch(index, { ...FREQUENCIES[i] })}
             />
             {many ? (
               <button

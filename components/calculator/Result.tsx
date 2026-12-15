@@ -1,13 +1,12 @@
 import type { CSSProperties, Ref } from "react";
-import { formatBRL, formatBRL2, formatDays, formatFixed, formatHours, formatPercent } from "@/lib/format";
+import { formatBRLRange, formatBRLShort, formatCountRange, formatHours } from "@/lib/format";
 import type { Invalid, Outcome } from "@/lib/plan";
-import type { Year } from "@/lib/year";
 import { Odometer } from "./Odometer";
-import { YearGrid } from "./YearGrid";
 
 type Props = {
   outcome: Outcome | Invalid;
-  year: Year;
+  /** "bruto": divide pelo salário; "custo": pelo custo mensal digitado. */
+  mode: "bruto" | "custo";
   /** E-mail para onde o relatório foi, quando foi. */
   sentTo: string | null;
   spoken: string;
@@ -16,59 +15,68 @@ type Props = {
   figureRef?: Ref<HTMLDivElement>;
 };
 
-const SOURCES = "MIT SMR 2016 · LSE 2015 · MGI 2023";
-
 /** O que só o relatório traz: a tela mostra que existe, o e-mail mostra o valor. */
 const IN_REPORT = ["Conta de cada rotina", "Teto de investimento", "Premissas e fontes"];
 
-/** "13 dias", "2,5 dias" ou, abaixo de um dia, "6 horas". */
-export function daysText(year: Year, hoursYear: number): string {
-  if (year.daysBack >= 1) return `${formatDays(year.daysBack >= 10 ? Math.round(year.daysBack) : year.daysBack)} ${year.daysBack < 2 ? "dia" : "dias"}`;
-  const h = Math.max(1, Math.round(hoursYear));
-  return `${h} ${h === 1 ? "hora" : "horas"}`;
+/** "R$ 21 mil a R$ 31 mil"; também usado pela faixa fixa do celular. */
+export function rangeText(outcome: Outcome): string {
+  return formatBRLRange(outcome.prudent.brlYear, outcome.ceiling.brlYear);
+}
+
+/** "7 a 10 salários dessa pessoa". */
+export function salariesText(outcome: Outcome, mode: "bruto" | "custo"): string {
+  const [one, many] = mode === "bruto" ? ["salário", "salários"] : ["mês de custo", "meses de custo"];
+  return `${formatCountRange(outcome.salaries.low, outcome.salaries.high, one, many)} dessa pessoa`;
 }
 
 /**
- * O painel de tinta: o teto por ano em dígitos que rolam, o ano útil em quadrados, a conta numa
- * linha e o que só o relatório completo traz. Os dígitos e o quadro são desenho (`aria-hidden`):
+ * O painel de tinta: a faixa por ano em dígitos que rolam, a mesma faixa em salários de quem faz, e
+ * duas linhas de onde vem (tempo hoje, retrabalho por erro). Os dígitos são desenho (`aria-hidden`):
  * quem fala é `spoken`, numa região educada.
  */
-export function Result({ outcome, year, sentTo, spoken, whatsappUrl, onReport, figureRef }: Props) {
+export function Result({ outcome, mode, sentTo, spoken, whatsappUrl, onReport, figureRef }: Props) {
   if (outcome.status !== "ok") return null;
 
-  const text = formatBRL(outcome.ceiling.brlYear);
-  const days = daysText(year, outcome.ceiling.hours * 12);
+  const text = rangeText(outcome);
+  const low = formatBRLShort(outcome.prudent.brlYear);
+  const high = formatBRLShort(outcome.ceiling.brlYear);
+  const same = low === high;
+  const chars = Math.max(low.length, high.length + 2);
   return (
     <section className="out theme-dark" aria-label="Resultado" data-ui>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{spoken}</p>
 
       <div className="out-figure" ref={figureRef}>
-        <p className="out-label">Ganho por ano, até</p>
-        <div className="out-big-wrap" style={{ "--chars": text.length } as CSSProperties} aria-hidden="true">
-          <p className="out-big"><Odometer text={text} /></p>
+        <p className="out-label">Ganho por ano</p>
+        <div className="out-big-wrap" style={{ "--chars": chars } as CSSProperties} aria-hidden="true">
+          <p className="out-big">
+            {same ? null : (
+              <span className="out-big-line">
+                <Odometer text={low} />
+              </span>
+            )}
+            <span className="out-big-line">
+              {same ? null : <span className="out-big-a">a </span>}
+              <Odometer text={high} />
+            </span>
+          </p>
         </div>
         <p className="sr-only">{`${text} por ano`}</p>
-      </div>
-
-      <div className="out-year">
-        <p className="out-days">
-          <b>{days}</b>{" "}
-          {year.full
-            ? `de trabalho voltam por ano: ${formatFixed(year.people)} ${year.people < 2 ? "pessoa" : "pessoas"} em tempo integral`
-            : "de trabalho voltam por ano"}
+        <p className="out-salaries">
+          o mesmo que <b>{salariesText(outcome, mode)}</b>
         </p>
-        <YearGrid year={year} />
-        {year.cellsKept > 0 ? (
-          <p className="out-key" aria-hidden="true">
-            <span>voltam</span>
-            <span data-s="kept">ficam manuais</span>
-          </p>
-        ) : null}
       </div>
 
-      <p className="out-math">
-        {formatHours(outcome.hoursBefore)} h por mês × {formatBRL2(outcome.hourly)} a hora × {formatPercent(outcome.ceiling.share)} × 12 meses
-      </p>
+      <dl className="out-facts">
+        <div>
+          <dt>Tempo hoje</dt>
+          <dd>{formatHours(outcome.hoursBefore)} h por mês</dd>
+        </div>
+        <div>
+          <dt>Retrabalho por erro</dt>
+          <dd>{formatBRLRange(outcome.prudent.errorBrlYear, outcome.ceiling.errorBrlYear)} por ano</dd>
+        </div>
+      </dl>
 
       <div className="out-report">
         {sentTo ? (
@@ -91,8 +99,6 @@ export function Result({ outcome, year, sentTo, spoken, whatsappUrl, onReport, f
           </a>
         </div>
       </div>
-
-      <p className="out-sources">{SOURCES}</p>
     </section>
   );
 }

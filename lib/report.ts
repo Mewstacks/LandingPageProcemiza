@@ -1,6 +1,7 @@
 import { COST, multiplier, productiveHoursYear } from "./cost";
 import { evidenceOf, SOURCES, type Source } from "./evidence";
-import { formatBRL, formatBRL2, formatFixed, formatHours, formatMinutes, formatPercent } from "./format";
+import { formatBRL, formatBRL2, formatCountRange, formatFixed, formatHours, formatMinutes, formatPercent } from "./format";
+import { ERROR_RATE, RISK } from "./plan";
 import { evaluate, type Outcome, type Plan } from "./plan";
 import { encodePlan } from "./share";
 
@@ -17,7 +18,8 @@ export type ReportModel = {
   dateLabel: string;
   subject: string;
   preheader: string;
-  headline: { ceiling: string; hoursBack: string; people: string; share: string; threeYears: string };
+  /** Toda faixa vai da ponta baixa (caso medido, −20%) à alta (potencial técnico, −10%). */
+  headline: { ceiling: string; salaries: string; hoursBack: string; people: string; share: string; threeYears: string; error: string };
   /** Só para a equipe e o CRMew: nunca vai ao relatório do lead. */
   internal: { prudent: string };
   rows: ReportRow[];
@@ -35,15 +37,19 @@ export type ReportModel = {
 
 const PERIOD = { dia: "por dia", semana: "por semana", mes: "por mês" } as const;
 
+/** "R$ 21.400 a R$ 31.200": no relatório o número vai inteiro, a tela é que arredonda. */
+const brlRange = (a: number, b: number) => (Math.round(a) === Math.round(b) ? formatBRL(b) : `${formatBRL(a)} a ${formatBRL(b)}`);
+const hoursRange = (a: number, b: number) => `${formatHours(a)} a ${formatHours(b)} h`;
+
 const OUTSIDE = [
-  "Erros e retrabalho que a rotina manual produz hoje",
+  "Erro que passa adiante sem ser visto (multa, nota recusada, cliente cobrado errado)",
   "Prazo: fechamento, resposta ao cliente, conferência",
   "Crescer o volume sem contratar na mesma proporção",
   "Custo de implantar e de manter a automação (entra na conversa, não nesta conta)",
 ];
 
 const LIMITS_TEXT =
-  "Teto, não promessa: é o potencial técnico que a pesquisa descreve como máximo teórico. Não há estudo com PMEs brasileiras. As horas devolvidas só viram dinheiro se forem reaproveitadas.";
+  "Faixa, não promessa: a ponta baixa usa o que já foi medido em empresas, a alta o potencial técnico que a pesquisa descreve como máximo. Não há estudo com PMEs brasileiras. As horas devolvidas só viram dinheiro se forem reaproveitadas.";
 
 function fnv(s: string): number {
   let h = 2166136261;
@@ -68,16 +74,17 @@ export function buildReport(plan: Plan, lead: Lead, now: Date, origin: string, w
 
 function model(plan: Plan, o: Outcome, lead: Lead, now: Date, origin: string, whatsappBase: string): ReportModel {
   const id = reportId(plan, lead.email, now);
-  const ceiling = formatBRL(o.ceiling.brlYear);
+  const ceiling = brlRange(o.prudent.brlYear, o.ceiling.brlYear);
   const prudent = formatBRL(o.prudent.brlYear);
+  const salaryWord = plan.pay.mode === "bruto" ? (["salário", "salários"] as const) : (["mês de custo", "meses de custo"] as const);
 
   const rows: ReportRow[] = o.lines.map((l) => ({
     label: evidenceOf(l.routine.kind)?.label ?? "",
     time: formatMinutes(l.routine.minutes),
     freq: `${l.routine.runs} ${PERIOD[l.routine.period]}`,
     hoursNow: `${formatHours(l.hoursBefore)} h`,
-    hoursBack: `até ${formatHours(l.ceiling.hours)} h`,
-    brlYear: `até ${formatBRL(l.ceiling.brlYear)}`,
+    hoursBack: hoursRange(l.prudent.hours, l.ceiling.hours),
+    brlYear: brlRange(l.prudent.brlYear, l.ceiling.brlYear),
   }));
 
   const how: string[] = [];
@@ -94,33 +101,36 @@ function model(plan: Plan, o: Outcome, lead: Lead, now: Date, origin: string, wh
   );
   const kinds = [...new Set(plan.routines.map((r) => r.kind))].map(evidenceOf).filter((e) => e !== undefined);
   how.push(
-    `Teto da parte do tempo que volta, por tipo de trabalho: ${kinds.map((k) => `${k.short} ${formatPercent(k.ceiling)}`).join(", ")}.`,
+    `Parte do tempo que volta, por tipo de trabalho (medido a potencial técnico): ${kinds.map((k) => `${k.short} ${formatPercent(k.prudent)} a ${formatPercent(k.ceiling)}`).join(", ")}. Corte de risco de ${formatPercent(1 - RISK.low)} na ponta baixa e ${formatPercent(1 - RISK.high)} na alta, como no método Forrester TEI.`,
+    `Retrabalho: ${formatPercent(ERROR_RATE.low)} a ${formatPercent(ERROR_RATE.high)} dos itens refeitos por erro de digitação (Panko, 14 estudos, 1% a 5%), contado como fazer o item de novo.`,
   );
 
-  const text = `Olá! Pedi o relatório ${id} no site: até ${ceiling} por ano devolvidos. Quero conversar sobre automatizar essas rotinas.`;
+  const text = `Olá! Pedi o relatório ${id} no site: ${ceiling} por ano devolvidos. Quero conversar sobre automatizar essas rotinas.`;
 
   return {
     id,
     dateLabel: new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" }).format(now),
-    subject: `Seu relatório: até ${ceiling} por ano devolvidos`,
+    subject: `Seu relatório: ${ceiling} por ano devolvidos`,
     preheader: "Conta por rotina, premissas e fontes. PDF em anexo.",
     headline: {
       ceiling,
-      hoursBack: `até ${formatHours(o.ceiling.hours)} h por mês`,
-      people: `até ${formatFixed(o.ceiling.fte, 1)} pessoa${o.ceiling.fte >= 1.05 ? "s" : ""} em tempo integral`,
-      share: `até ${formatPercent(o.ceiling.share)} do tempo de hoje`,
-      threeYears: `até ${formatBRL(o.threeYears.ceiling)}`,
+      salaries: `o mesmo que ${formatCountRange(o.salaries.low, o.salaries.high, salaryWord[0], salaryWord[1])} de quem faz`,
+      hoursBack: `${hoursRange(o.prudent.hours, o.ceiling.hours)} por mês`,
+      people: `${formatFixed(o.prudent.fte, 1)} a ${formatFixed(o.ceiling.fte, 1)} pessoa${o.ceiling.fte >= 1.05 ? "s" : ""} em tempo integral`,
+      share: `${formatPercent(o.prudent.share)} a ${formatPercent(o.ceiling.share)} do tempo de hoje`,
+      threeYears: brlRange(o.threeYears.prudent, o.threeYears.ceiling),
+      error: `${brlRange(o.prudent.errorBrlYear, o.ceiling.errorBrlYear)} por ano em retrabalho por erro`,
     },
     internal: { prudent },
     rows,
     totals: {
       hoursNow: `${formatHours(o.hoursBefore)} h`,
-      hoursBack: `até ${formatHours(o.ceiling.hours)} h`,
-      brlYear: `até ${formatBRL(o.ceiling.brlYear)}`,
+      hoursBack: hoursRange(o.prudent.hours, o.ceiling.hours),
+      brlYear: brlRange(o.prudent.brlYear, o.ceiling.brlYear),
     },
     how,
-    invest: { m12: formatBRL(o.ceiling.brlYear), m24: formatBRL(o.ceiling.brlYear * 2) },
-    sensitivity: `Se o tempo informado estiver 25% alto, o teto cai para ${formatBRL(o.ceiling.brlYear * 0.75)} por ano.`,
+    invest: { m12: formatBRL(o.invest.m12), m24: formatBRL(o.invest.m24) },
+    sensitivity: `Se o tempo informado estiver 25% alto, a faixa cai para ${brlRange(o.prudent.brlYear * 0.75, o.ceiling.brlYear * 0.75)} por ano.`,
     outside: OUTSIDE,
     sources: SOURCES,
     limits: LIMITS_TEXT,

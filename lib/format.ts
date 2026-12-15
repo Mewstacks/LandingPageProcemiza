@@ -83,3 +83,32 @@ export function parseDecimalPtBR(input: string): number | null {
   const n = Number(normalized);
   return Number.isFinite(n) ? n : null;
 }
+
+/**
+ * Real em número de manchete: "R$ 850", "R$ 8,5 mil", "R$ 21 mil", "R$ 1,2 milhão". Arredonda para
+ * baixo do que se lê, nunca inventa casa.
+ */
+export function formatBRLShort(n: number): string {
+  const v = Math.max(0, n);
+  if (v < 1000) return `R$ ${int.format(Math.round(v / 10) * 10)}`;
+  if (v < 10_000) return `R$ ${dec1loose.format(Math.round(v / 100) / 10)} mil`;
+  if (v < 1_000_000) return `R$ ${int.format(Math.round(v / 1000))} mil`;
+  const m = Math.round(v / 100_000) / 10;
+  return `R$ ${dec1loose.format(m)} ${m < 2 ? "milhão" : "milhões"}`;
+}
+
+/** "R$ 21 mil a R$ 31 mil"; pontas iguais depois de arredondar viram uma só. */
+export function formatBRLRange(low: number, high: number): string {
+  const a = formatBRLShort(low);
+  const b = formatBRLShort(high);
+  return a === b ? b : `${a} a ${b}`;
+}
+
+/** "7 a 10 salários", "0,4 a 0,8 salário": inteiro a partir de 2, uma casa abaixo. */
+export function formatCountRange(low: number, high: number, one: string, many: string): string {
+  const f = (n: number) => (n >= 2 ? int.format(Math.floor(n)) : dec1loose.format(Math.floor(n * 10) / 10));
+  const a = f(low);
+  const b = f(high);
+  const word = high >= 2 ? many : one;
+  return a === b ? `${b} ${word}` : `${a} a ${b} ${word}`;
+}

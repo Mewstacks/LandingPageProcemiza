@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_DRAFT, FREQUENCIES, MINUTE_STOPS, SALARY_STOPS, frequencyIndex, frequencyText, sanitize, snap, spokenMinutes, toPlan } from "./draft";
+import { DEFAULT_DRAFT, MINUTE_STOPS, SALARY_STOPS, VOLUME_STOPS, routineOf, sanitize, snap, spokenMinutes, toPlan, volumeText } from "./draft";
 import { evaluate } from "./plan";
 
 describe("rascunho", () => {
@@ -21,24 +21,24 @@ describe("snap", () => {
 });
 
 describe("sanitize do storage", () => {
-  const good = { v: 6, draft: DEFAULT_DRAFT };
+  const good = { v: 7, draft: DEFAULT_DRAFT };
   it("aceita o que ele mesmo gravou", () => {
     expect(sanitize(JSON.parse(JSON.stringify(good)))).toEqual(DEFAULT_DRAFT);
   });
   it.each([
     [null],
     ["x"],
-    [{ v: 5, draft: DEFAULT_DRAFT }],
-    [{ v: 6 }],
-    [{ v: 6, draft: { ...DEFAULT_DRAFT, routines: [] } }],
-    [{ v: 6, draft: { ...DEFAULT_DRAFT, routines: Array.from({ length: 6 }, () => DEFAULT_DRAFT.routines[0]) } }],
-    [{ v: 6, draft: { ...DEFAULT_DRAFT, routines: [{ kind: "x", minutes: 30, runs: 5, period: "dia" }] } }],
+    [{ v: 6, draft: DEFAULT_DRAFT }],
+    [{ v: 7 }],
+    [{ v: 7, draft: { ...DEFAULT_DRAFT, routines: [] } }],
+    [{ v: 7, draft: { ...DEFAULT_DRAFT, routines: Array.from({ length: 6 }, () => DEFAULT_DRAFT.routines[0]) } }],
+    [{ v: 7, draft: { ...DEFAULT_DRAFT, routines: [{ kind: "x", minutes: 30, runs: 5, period: "dia" }] } }],
   ])("estado quebrado %j volta null", (raw) => {
     expect(sanitize(raw)).toBeNull();
   });
   it("valor fora do formato cai no padrão, nunca em NaN", () => {
-    const back = sanitize({ v: 6, draft: { ...DEFAULT_DRAFT, salary: -3, monthly: "x", benefits: 777, regime: "?", mode: "?" } });
-    expect(back).toMatchObject({ salary: 4500, monthly: 7000, benefits: 0, regime: "simples", mode: "bruto" });
+    const back = sanitize({ v: 7, draft: { ...DEFAULT_DRAFT, salary: -3, monthly: "x", benefits: 777, regime: "?", mode: "?" } });
+    expect(back).toMatchObject({ salary: 2500, monthly: 7000, benefits: 0, regime: "simples", mode: "bruto" });
   });
 });
 
@@ -51,24 +51,24 @@ describe("fala do slider", () => {
   ])("%i min", (n, s) => expect(spokenMinutes(n)).toBe(s));
 });
 
-describe("frequência numa barra só", () => {
-  it("vai de 1 vez por mês a 100 vezes por dia, sempre subindo", () => {
-    expect(FREQUENCIES[0]).toEqual({ runs: 1, period: "mes" });
-    expect(FREQUENCIES.at(-1)).toEqual({ runs: 100, period: "dia" });
-    const perMonth = FREQUENCIES.map((f) => f.runs * (f.period === "dia" ? 21 : f.period === "semana" ? 52 / 12 : 1));
-    perMonth.slice(1).forEach((n, i) => expect(n).toBeGreaterThan(perMonth[i]));
+describe("volume por mês", () => {
+  it("degraus de 5 a 5.000, sempre subindo", () => {
+    expect(VOLUME_STOPS[0]).toBe(5);
+    expect(VOLUME_STOPS.at(-1)).toBe(5000);
+    VOLUME_STOPS.slice(1).forEach((n, i) => expect(n).toBeGreaterThan(VOLUME_STOPS[i]));
   });
-  it("combinação fora da escala cai no degrau mais perto", () => {
-    expect(FREQUENCIES[frequencyIndex({ runs: 5, period: "semana" })]).toEqual({ runs: 1, period: "dia" });
-    expect(FREQUENCIES[frequencyIndex({ runs: 40, period: "mes" })]).toEqual({ runs: 2, period: "dia" });
+  it("rotina nova nasce com o volume e o tempo do tipo, contada por mês", () => {
+    expect(routineOf("conferir")).toEqual({ kind: "conferir", minutes: 5, runs: 500, period: "mes" });
+    expect(routineOf("buscar")).toEqual({ kind: "buscar", minutes: 30, runs: 20, period: "mes" });
   });
-  it("storage com combinação fora da escala volta no degrau", () => {
-    const back = sanitize({ v: 6, draft: { ...DEFAULT_DRAFT, routines: [{ kind: "dados", minutes: 31, runs: 7, period: "dia" }] } });
-    expect(back?.routines[0]).toEqual({ kind: "dados", minutes: 30, runs: 8, period: "dia" });
+  it("storage com volume fora da escala volta no degrau; período antigo é descartado", () => {
+    const back = sanitize({ v: 7, draft: { ...DEFAULT_DRAFT, routines: [{ kind: "dados", minutes: 31, runs: 280, period: "mes" }] } });
+    expect(back?.routines[0]).toEqual({ kind: "dados", minutes: 30, runs: 300, period: "mes" });
+    expect(sanitize({ v: 7, draft: { ...DEFAULT_DRAFT, routines: [{ kind: "dados", minutes: 30, runs: 5, period: "dia" }] } })).toBeNull();
   });
   it.each([
-    [{ runs: 1, period: "dia" as const }, "1 vez por dia"],
-    [{ runs: 20, period: "dia" as const }, "20 vezes por dia"],
-    [{ runs: 2, period: "semana" as const }, "2 vezes por semana"],
-  ])("%j", (f, s) => expect(frequencyText(f)).toBe(s));
+    [1, "1 nota"],
+    [300, "300 notas"],
+    [1500, "1.500 notas"],
+  ])("%i", (n, s) => expect(volumeText(n, { one: "nota", many: "notas" })).toBe(s));
 });
