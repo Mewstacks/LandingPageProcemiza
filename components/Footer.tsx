@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { chatnota, entity, nav, site } from "@/content/site";
+import { entity, nav, site } from "@/content/site";
 import { formatPhone } from "@/lib/whatsapp";
 import { pages, sectorKeys } from "@/content/pages";
 import { CookiePreferences } from "@/components/consent/Analytics";
@@ -31,12 +31,6 @@ export function Footer() {
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </li>
-          <li>
-            <a href={chatnota.url} target="_blank" rel="noopener">
-              {chatnota.name}
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
-          </li>
           <li><Link href="/privacidade">Privacidade</Link></li>
           <li><CookiePreferences /></li>
           {entity.social.map((s) => (
@@ -45,6 +39,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
+        <div className="footer-base">
         {entity.address ? (
           <address className="footer-address">
             {[entity.address.street, entity.address.neighborhood, `${entity.address.locality}, ${entity.address.region}`, `CEP ${entity.address.postalCode}`].join(" · ")}
@@ -61,6 +56,7 @@ export function Footer() {
           ))}
         </p>
         {entity.email ? <p className="footer-email"><a href={`mailto:${entity.email}`}>{entity.email}</a></p> : null}
+        </div>
       </div>
     </footer>
   );

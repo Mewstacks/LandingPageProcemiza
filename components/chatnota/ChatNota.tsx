@@ -56,13 +56,10 @@ export function ChatNota() {
               ))}
             </ul>
 
-            <div className="cn-actions">
-              <a className="cn-cta" href={chatnota.url} target="_blank" rel="noopener">
-                {chatnota.cta}
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-              <p className="cn-facts">{chatnota.facts.join(" · ")}</p>
-            </div>
+            <a className="cn-cta" href={chatnota.url} target="_blank" rel="noopener">
+              {chatnota.cta}
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
           </div>
 
           <figure className="cn-phone">
@@ -100,7 +97,6 @@ export function ChatNota() {
                 </li>
               ))}
             </ol>
-            <figcaption className="cn-note">{chatnota.example}</figcaption>
           </figure>
         </div>
       </div>

@@ -111,7 +111,6 @@ export const chatnota = {
     { name: "Escritório contábil", detail: "Empresas sem limite num só WhatsApp", price: 200 },
     { name: "MEI ou Simples", detail: "Sua própria nota, 1 CNPJ", price: 40 },
   ],
-  facts: ["Padrão NFS-e Nacional", "Preço fixo, sem cobrar por nota", "7 dias de garantia"],
   cta: "Conhecer o ChatNota",
   chat: [
     { from: "you", time: "09:41", text: "nota R$\u00a01.500 para 41.205.013/0001-84 consultoria" },
@@ -119,6 +118,5 @@ export const chatnota = {
     { from: "you", time: "09:42", text: "SIM" },
     { from: "bot", time: "09:43", file: "NFSe-1.pdf", text: "Nota emitida" },
   ],
-  example: "Exemplo com dados fictícios",
   promo: { tag: "Novo", text: "nota fiscal pelo WhatsApp" },
 } as const;
