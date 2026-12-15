@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { entity, site } from "@/content/site";
+import { chatnota, entity, site } from "@/content/site";
 import { pages, type PageMeta } from "@/content/pages";
 import { formatPhone } from "./whatsapp";
 
@@ -36,7 +36,7 @@ export function buildMetadata(page: PageMeta): Metadata {
 
 type Json = Record<string, unknown>;
 
-const ORG_ID = `${site.domain}/#organization`;
+export const ORG_ID = `${site.domain}/#organization`;
 const SITE_ID = `${site.domain}/#website`;
 
 function omitEmpty<T extends Json>(o: T): T {
@@ -166,4 +166,26 @@ export function graph(...nodes: (Json | null)[]): Json {
 /** Escapa `<` para o JSON-LD não fechar o <script> (recomendação da doc do Next). */
 export function serializeJsonLd(data: Json): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** O ChatNota como aplicativo publicado pela Procemiza: liga o produto à empresa no grafo. */
+export function chatnotaNode(): Json {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": `${chatnota.url}/#app`,
+    name: chatnota.name,
+    url: chatnota.url,
+    description: `${chatnota.line} ${chatnota.support}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "WhatsApp, Web",
+    inLanguage: "pt-BR",
+    publisher: { "@id": ORG_ID },
+    offers: chatnota.plans.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: p.price.toFixed(2),
+      priceCurrency: "BRL",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: p.price.toFixed(2), priceCurrency: "BRL", unitCode: "MON" },
+    })),
+  };
 }

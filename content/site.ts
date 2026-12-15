@@ -70,6 +70,7 @@ export const site = {
 export const nav = [
   { label: "Calculadora", href: "/#calculadora" },
   { label: "Soluções", href: "/#solucoes" },
+  { label: "ChatNota", href: "/#chatnota" },
   { label: "Clientes", href: "/#clientes" },
 ] as const;
 
@@ -93,4 +94,28 @@ export const calculator = {
 export const pilot = {
   title: "Menos repetição. Mais margem.",
   lead: "Comece pela rotina que mais custa.",
+} as const;
+
+/**
+ * ChatNota: produto da Procemiza (chatnota.com.br). Textos e preços tirados do site do produto em
+ * 15/12/2026; mudou lá, muda aqui. A conversa é o exemplo do próprio site, com dados fictícios.
+ */
+export const chatnota = {
+  name: "ChatNota",
+  url: "https://chatnota.com.br",
+  line: "Nota fiscal pelo WhatsApp.",
+  support: "Manda o valor, confere o resumo e responde SIM. A NFS-e sai em PDF no mesmo chat.",
+  plans: [
+    { name: "Escritório contábil", detail: "empresas sem limite", price: 200 },
+    { name: "MEI ou Simples", detail: "1 CNPJ", price: 40 },
+  ],
+  cta: "Conhecer o ChatNota",
+  chat: [
+    { from: "you", text: "nota R$\u00a01.500 consultoria para Padaria Pão Quente" },
+    { from: "bot", text: "Padaria Pão Quente Ltda · Consultoria · ISS não retido · R$\u00a01.500,00. Responda SIM para emitir." },
+    { from: "you", text: "SIM" },
+    { from: "bot", text: "Nota emitida · NFSe-1.pdf" },
+  ],
+  example: "Exemplo com dados fictícios",
+  promo: { tag: "Novo", text: "nota fiscal pelo WhatsApp" },
 } as const;

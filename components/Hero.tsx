@@ -1,6 +1,7 @@
+import "@/components/chatnota/chatnota.css";
 import { FlowScene } from "@/components/hero/FlowScene";
 import { flow } from "@/content/flow";
-import { cta, hero, site } from "@/content/site";
+import { chatnota, cta, hero, site } from "@/content/site";
 
 /**
  * Tinta. A frase do dono à esquerda; à direita, quatro rotinas de escritório virando de Manual para
@@ -11,6 +12,10 @@ export function Hero() {
     <section id="topo" className="hero theme-dark" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
+          <a href="#chatnota" className="hero-news">
+            <span className="hero-news-tag">{chatnota.promo.tag}</span>
+            <span><b>{chatnota.name}</b>: {chatnota.promo.text}</span>
+          </a>
           <h1 id="hero-title" className="hero-title">{hero.title}</h1>
           <p className="hero-support">{hero.support}</p>
           <div className="hero-actions">

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { entity, nav, site } from "@/content/site";
+import { chatnota, entity, nav, site } from "@/content/site";
 import { formatPhone } from "@/lib/whatsapp";
 import { pages, sectorKeys } from "@/content/pages";
 import { CookiePreferences } from "@/components/consent/Analytics";
@@ -28,6 +28,12 @@ export function Footer() {
           <li>
             <a href={site.contactUrl} target="_blank" rel="noopener noreferrer">
               WhatsApp
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href={chatnota.url} target="_blank" rel="noopener">
+              {chatnota.name}
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
           </li>

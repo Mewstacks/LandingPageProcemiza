@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { JsonLd } from "@/components/JsonLd";
 import { PilotCTA } from "@/components/PilotCTA";
 import { PageHero, Related } from "@/components/page/parts";
@@ -10,7 +10,7 @@ import { breadcrumbNode, graph, serviceNode, webPageNode } from "@/lib/seo";
  * Página de solução em três capítulos de cor: título em cartaz (tinta), quando faz sentido (papel)
  * e o exemplo com os outros caminhos (laranja), fechando no convite. Só o que ajuda a decidir.
  */
-export function IntentPage({ pageKey, content }: { pageKey: PageKey; content: IntentContent }) {
+export function IntentPage({ pageKey, content, extra }: { pageKey: PageKey; content: IntentContent; extra?: ReactNode }) {
   const page = pages[pageKey];
 
   return (
@@ -41,6 +41,7 @@ export function IntentPage({ pageKey, content }: { pageKey: PageKey; content: In
         </div>
       </section>
 
+      {extra}
       <PilotCTA compact />
     </main>
   );

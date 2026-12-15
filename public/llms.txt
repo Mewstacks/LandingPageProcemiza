@@ -12,6 +12,10 @@
 - [Sistemas sob medida](https://www.procemiza.com.br/sistemas-sob-medida): ferramenta construída em torno do jeito de trabalhar da operação.
 - [Privacidade](https://www.procemiza.com.br/privacidade)
 
+## Produtos
+
+- [ChatNota](https://chatnota.com.br): emissão de NFS-e Nacional pelo WhatsApp. Plano Escritório contábil (empresas sem limite) por R$ 200 por mês e plano MEI ou Simples (1 CNPJ) por R$ 40 por mês.
+
 ## Contato
 
 - Endereço: Rua Conselheiro Dantas, 1145, sala 201, Nossa Senhora de Lourdes, Caxias do Sul, RS, CEP 95054-000
