@@ -288,6 +288,25 @@
 @media (min-width: 960px) {
   .calc { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .dock { display: none; }
+  /* desktop: seção inteira (título + calculadora) cabe numa tela de 1080p (~940 px úteis) sem rolar */
+  .calc-section { padding-block: 1.5rem 2rem; }
+  .calc-title { max-width: none; margin-bottom: 1rem; font-size: clamp(2.5rem, 4.2vw, 4rem); }
+  .calc-in { gap: 1.25rem; padding: clamp(1.25rem, 2vw, 1.75rem); }
+  .routine { gap: 1rem; }
+  .bar { height: 3rem; }
+  .field-value { font-size: 2rem; }
+  .who { padding-top: 0.25rem; }
+  .out { gap: 1rem; padding: clamp(1.25rem, 2vw, 1.75rem); }
+  .out-big { font-size: clamp(2.5rem, calc(170cqw / var(--chars, 9)), 5rem); }
+  .out-block { height: 3rem; }
+  .task .choice span { min-height: 3rem; }
+  .out-facts div { padding: 0.75rem 1rem; }
+  .out-facts dd b { font-size: 1.75rem; }
+}
+/* tela larga: as seis tarefas numa fileira só */
+@media (min-width: 1400px) {
+  .task .choices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .task .choice span { padding: 0 0.75rem; font-size: 1.125rem; }
 }
 
 @media (max-width: 479px) {
