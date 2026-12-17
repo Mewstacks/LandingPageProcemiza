@@ -33,6 +33,7 @@ import {
   type Material,
   type Texture,
   ShadowMaterial,
+  AdditiveBlending,
   ShapeGeometry,
   CircleGeometry,
 } from "three";
@@ -168,10 +169,11 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
   });
 
   // tablet: corpo de alumínio escuro, de canto arredondado, com borda; a tela fica 0,2 para dentro
-  // proporções de um tablet de 11" deitado: borda ~3% da largura, canto largo, corpo de alumínio
-  // grafite com a frente inteira de vidro preto (reflete o estúdio) e a câmera frontal na borda de cima
-  const BEZEL = 0.3;
-  const CORNER = 0.62;
+  // proporções do tablet de 11" atual (corpo 249,7 × 177,5 mm, tela 232,8 × 160,5 mm): borda preta
+  // igual nos quatro lados, ~3,4% da largura; cantos concêntricos (raio da tela + borda); corpo de
+  // alumínio preto fosco; frente inteira de vidro preto; câmera frontal no meio da borda longa
+  const BEZEL = 0.32;
+  const CORNER = 0.45 + BEZEL;
   const outline = new Shape();
   {
     const w = PANEL.w + BEZEL * 2;
@@ -188,19 +190,20 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
     outline.lineTo(x0, y0 + CORNER);
     outline.quadraticCurveTo(x0, y0, x0 + CORNER, y0);
   }
-  const bevel = 0.035;
+  // lados retos e quina fina (o modelo atual é de lado chato): o alumínio aparece só como um fio de luz
+  const bevel = 0.014;
   const bodyGeo = new ExtrudeGeometry(outline, { depth: PANEL.t - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 16 });
   // a forma nasce no plano XY e é extrudada em Z: deitada, o topo fica em y = PANEL.t
   bodyGeo.rotateX(-Math.PI / 2);
   bodyGeo.translate(0, bevel, 0);
   const body = new Mesh(
     bodyGeo,
-    new MeshPhysicalMaterial({ color: new Color("#5a5e66"), roughness: 0.34, metalness: 0.92 }),
+    new MeshPhysicalMaterial({ color: new Color("#1f2124"), roughness: 0.38, metalness: 1, envMapIntensity: 0.7 }),
   );
   // frente de vidro: a mesma forma, um fio para dentro da borda de alumínio
   const glassOutline = new Shape();
   {
-    const inset = 0.03;
+    const inset = 0.012;
     const w = PANEL.w + (BEZEL - inset) * 2;
     const d = PANEL.d + (BEZEL - inset) * 2;
     const r = CORNER - inset;
@@ -220,15 +223,15 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
   glassGeo.rotateX(-Math.PI / 2);
   const glass = new Mesh(
     glassGeo,
-    new MeshPhysicalMaterial({ color: new Color("#07080a"), roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 }),
+    // preto de verdade, sem luz: com reflexo do estúdio a borda virava um degradê cinza (moldura)
+    new MeshBasicMaterial({ color: new Color("#040405") }),
   );
   glass.position.y = PANEL.t + 0.001;
-  glass.receiveShadow = true;
-  // câmera frontal: lente escura com um anel, no meio da borda de cima
-  const lens = new Mesh(new CircleGeometry(0.055, 24), new MeshPhysicalMaterial({ color: new Color("#141822"), roughness: 0.15, clearcoat: 1 }));
+    // câmera frontal: lente escura com um anel, no meio da borda de cima
+  const lens = new Mesh(new CircleGeometry(0.04, 24), new MeshPhysicalMaterial({ color: new Color("#0c0e14"), roughness: 0.2, clearcoat: 1, envMapIntensity: 0.4 }));
   lens.rotation.x = -Math.PI / 2;
   lens.position.set(0, PANEL.t + 0.0025, -(PANEL.d / 2 + BEZEL / 2));
-  const lensCore = new Mesh(new CircleGeometry(0.022, 16), new MeshBasicMaterial({ color: new Color("#2a3550") }));
+  const lensCore = new Mesh(new CircleGeometry(0.016, 16), new MeshBasicMaterial({ color: new Color("#1c2438") }));
   lensCore.rotation.x = -Math.PI / 2;
   lensCore.position.set(0, PANEL.t + 0.003, -(PANEL.d / 2 + BEZEL / 2));
   body.castShadow = true;
@@ -242,7 +245,33 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
   // Sem isso o ordenamento por distância pinta a tela sobre a linha de trás e ela some.
   screen.renderOrder = 1;
   const tablet = new Group();
-  tablet.add(body, glass, lens, lensCore, screen);
+  // reflexo do vidro: uma faixa diagonal larga e fraca, somada à luz da tela (o que denuncia vidro)
+  const sheenCanvas = document.createElement("canvas");
+  sheenCanvas.width = 512;
+  sheenCanvas.height = 338;
+  {
+    const g = sheenCanvas.getContext("2d");
+    if (g) {
+      const grad = g.createLinearGradient(0, 0, 512, 338);
+      grad.addColorStop(0, "rgba(255,255,255,0)");
+      grad.addColorStop(0.36, "rgba(255,255,255,0)");
+      grad.addColorStop(0.43, "rgba(255,255,255,0.055)");
+      grad.addColorStop(0.5, "rgba(255,255,255,0.015)");
+      grad.addColorStop(0.58, "rgba(255,255,255,0)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 512, 338);
+    }
+  }
+  const sheenTex = new CanvasTexture(sheenCanvas);
+  sheenTex.colorSpace = SRGBColorSpace;
+  textures.push(sheenTex);
+  const sheenMat = new MeshBasicMaterial({ map: sheenTex, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false, toneMapped: false });
+  const sheen = new Mesh(new PlaneGeometry(PANEL.w + BEZEL * 1.6, PANEL.d + BEZEL * 1.6), sheenMat);
+  sheen.rotation.x = -Math.PI / 2;
+  sheen.position.y = PANEL.t + 0.02;
+  sheen.renderOrder = 5;
+  tablet.add(body, glass, lens, lensCore, screen, sheen);
   scene.add(tablet);
 
   // linhas do sistema: cartão inteiro (com a miniatura desenhada) e a etiqueta de status por cima
@@ -311,6 +340,7 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
     tablet.visible = s.panel.alpha > 0.001;
     // tela apagada = vidro quase preto; acesa = a textura inteira
     screenMat.color.setScalar(lerp(0.035, 1, s.panel.on));
+    sheenMat.opacity = s.panel.alpha;
     rows.forEach((r, k) => {
       const st = s.rows[k];
       r.rowMat.opacity = st.alpha;

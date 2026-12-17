@@ -318,7 +318,8 @@ export function drawLabel(label: string, family: string): HTMLCanvasElement {
 export const SCREEN_PX = { w: 1100, h: 725 } as const;
 /** px de projeto por unidade de mesa na tela do tablet (SCREEN_PX.w / PANEL.w). */
 const SCREEN_UNIT = 125;
-const SCREEN_RADIUS = 30;
+// canto da tela concêntrico com o do corpo do tablet (0,45 unidade da cena × SCREEN_UNIT)
+const SCREEN_RADIUS = 56;
 
 function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
   ctx.beginPath();
@@ -345,13 +346,51 @@ export function drawScreen(family: string, header: number): HTMLCanvasElement {
   const hh = header * SCREEN_UNIT;
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, w, hh);
-  font(ctx, family, 40, 800, "condensed");
-  text(ctx, desk.sistema.titulo, 40, hh / 2 + 14, "#f3f3f1");
+  // barra de status do sistema (hora e data à esquerda, Wi-Fi e bateria à direita): é ela que faz a
+  // tela ler como tablet ligado, e não como um quadro desenhado
+  const sb = 30;
+  font(ctx, family, 17, 600);
+  text(ctx, "9:41", 40, sb - 6, "#f3f3f1");
+  font(ctx, family, 17, 500);
+  text(ctx, "Ter 17 dez", 86, sb - 6, "#c9cacd");
+  const bx = w - 40 - 34;
+  ctx.strokeStyle = "rgba(243, 243, 241, 0.55)";
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, bx, sb - 19, 30, 14, 4);
+  ctx.stroke();
+  ctx.fillStyle = "#f3f3f1";
+  roundRect(ctx, bx + 2.5, sb - 16.5, 25, 9, 2.5);
+  ctx.fill();
+  ctx.fillRect(bx + 31.5, sb - 14.5, 2, 5);
+  font(ctx, family, 16, 600);
+  text(ctx, "100%", bx - 8, sb - 7, "#f3f3f1", "right");
+  // Wi-Fi: três arcos e o ponto
+  const wx = bx - 66;
+  const wy = sb - 6;
+  ctx.strokeStyle = "#f3f3f1";
+  ctx.lineCap = "round";
+  ctx.lineWidth = 2.2;
+  for (const r of [5.5, 10, 14.5]) {
+    ctx.beginPath();
+    ctx.arc(wx, wy, r, Math.PI * 1.25, Math.PI * 1.75);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(wx, wy, 1.6, 0, Math.PI * 2);
+  ctx.fill();
+  // cabeçalho do app, abaixo da barra de status
+  const ty = sb + (hh - sb) / 2;
+  font(ctx, family, 38, 800, "condensed");
+  text(ctx, desk.sistema.titulo, 40, ty + 13, "#f3f3f1");
   font(ctx, family, 20, 600);
-  text(ctx, "ao vivo", w - 40, hh / 2 + 7, "#c9cacd", "right");
+  text(ctx, "ao vivo", w - 40, ty + 7, "#c9cacd", "right");
   ctx.fillStyle = ORANGE;
   ctx.beginPath();
-  ctx.arc(w - 40 - 86, hh / 2, 7, 0, Math.PI * 2);
+  ctx.arc(w - 40 - 86, ty, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // barra de início do sistema, no pé da tela
+  ctx.fillStyle = "rgba(22, 23, 26, 0.55)";
+  roundRect(ctx, w / 2 - 90, h - 17, 180, 7, 3.5);
   ctx.fill();
   ctx.restore();
   return c;

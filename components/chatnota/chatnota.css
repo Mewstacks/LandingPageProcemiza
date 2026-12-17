@@ -59,23 +59,83 @@ section.cn { background: var(--cn-escuro); }
 .cn-cta:focus-visible { outline: 2px solid var(--cn-texto); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .cn-cta:hover { background: #a7f3d0; } }
 
-/* o celular: fundo de conversa do WhatsApp, cabeçalho verde do produto */
-.cn-phone { display: grid; min-width: 0; width: 100%; max-width: 26rem; justify-self: center; margin: 0; border: 8px solid #031a13; border-radius: 2rem; background: var(--cn-chat); color: var(--cn-ink); overflow: hidden; }
-.cn-phone-head { display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 1rem; background: var(--cn-verde); color: #ffffff; }
-.cn-phone-head .cn-mark rect { fill: #ffffff; }
-.cn-phone-head .cn-mark path:nth-of-type(1) { fill: #d1fae5; }
-.cn-phone-head span { display: grid; line-height: 1.2; }
-.cn-phone-head small { opacity: 0.85; font-size: var(--fs-tiny); }
+/*
+ * O celular: proporção de um Pro Max atual (163 × 78 mm, ~2,09:1), aro de metal fino, borda preta
+ * igual em volta, cantos concêntricos, Ilha Dinâmica e botões laterais. Dentro, o WhatsApp do iPhone:
+ * barra de status, cabeçalho claro, papel de parede bege, bolhas com rabicho, ✓✓ azul e o campo de
+ * mensagem. A conversa fica presa ao pé, como numa conversa de verdade.
+ */
+.cn-phone {
+  --cn-wa-bg: #efe7de;
+  --cn-wa-head: #f6f6f6;
+  --cn-wa-line: #d1d1d6;
+  --cn-wa-icon: #1c1c1e;
+  --cn-wa-check: #53bdeb;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 18.5rem);
+  aspect-ratio: 78 / 163;
+  margin: 0;
+  padding: 0.5rem;
+  border: 3px solid #5d6066;
+  border-radius: 3.1rem;
+  background: #050506;
+  color: var(--cn-ink);
+}
+/* botões: ação e volume à esquerda, lateral à direita (metal do aro) */
+.cn-phone::before, .cn-phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #5d6066; }
+.cn-phone::before { left: -6px; top: 17%; height: 3.25rem; box-shadow: 0 4.25rem 0 #5d6066, 0 8rem 0 #5d6066; } /* taste-skill-ignore: botões do aparelho repetidos, não é sombra */
+.cn-phone::after { right: -6px; top: 26%; height: 5rem; }
 
-.cn-msgs { display: grid; gap: 0.5rem; margin: 0; padding: 1rem 0.875rem; list-style: none; }
-.cn-msg { position: relative; display: grid; gap: 0.125rem; max-width: 86%; padding: 0.5rem 0.75rem 1.25rem; border-radius: 0.75rem 0.75rem 0.75rem 0.25rem; background: var(--cn-bolha); font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
-.cn-msg[data-from="you"] { justify-self: end; border-radius: 0.75rem 0.75rem 0.25rem 0.75rem; background: var(--cn-bolha-eu); }
-.cn-msg-title { font-weight: 700; }
-.cn-msg-line { color: var(--cn-ink); }
-.cn-msg-line:last-of-type { margin-bottom: 0.375rem; }
-.cn-time { position: absolute; right: 0.625rem; bottom: 0.25rem; color: var(--cn-mudo-chat); font-size: 0.6875rem; }
-.cn-file { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; padding: 0.5rem; border-radius: 0.5rem; background: #f3f4f1; font-weight: 600; }
-.cn-file-tag { padding: 0.25rem 0.375rem; border-radius: 0.25rem; background: #b42318; color: #ffffff; font-size: 0.6875rem; font-weight: 700; }
+.cn-screen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  border-radius: 2.6rem;
+  background: var(--cn-wa-bg);
+  overflow: hidden;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+}
+
+.cn-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 2.75rem; padding: 0 1.5rem 0 1.75rem; background: var(--cn-wa-head); color: #000000; }
+.cn-clock { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+.cn-island { position: absolute; left: 50%; top: 0.55rem; width: 5.75rem; height: 1.6rem; translate: -50% 0; border-radius: 1rem; background: #000000; }
+.cn-sys { display: inline-flex; align-items: center; gap: 0.3rem; }
+.cn-sys svg { fill: currentColor; }
+
+.cn-phone-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.875rem 0.5rem 0.625rem; border-bottom: 1px solid var(--cn-wa-line); background: var(--cn-wa-head); color: var(--cn-wa-icon); }
+.cn-phone-head .cn-mark { flex: none; clip-path: circle(50%); }
+.cn-back { flex: none; margin-right: 0.125rem; color: #007aff; }
+.cn-who { display: grid; flex: 1; min-width: 0; line-height: 1.15; }
+.cn-who b { font-size: 0.9375rem; font-weight: 600; }
+.cn-who small { color: #6b6b70; font-size: 0.75rem; }
+.cn-phone-head > svg:not(.cn-back) { flex: none; margin-left: 0.75rem; color: #007aff; }
+
+.cn-chat { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; padding: 0.5rem 0.625rem 0.375rem; overflow: hidden; }
+.cn-day { align-self: center; margin-bottom: 0.5rem; padding: 0.2rem 0.6rem; border-radius: 0.5rem; background: #ffffff; color: #54656f; font-size: 0.6875rem; font-weight: 500; }
+
+.cn-msgs { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
+.cn-msg { position: relative; display: grid; gap: 0.0625rem; max-width: 84%; padding: 0.375rem 0.5rem 1.05rem 0.625rem; border-radius: 0.5rem 0.5rem 0.5rem 0; background: var(--cn-bolha); color: #111b21; font-size: 0.8125rem; line-height: 1.32; overflow-wrap: anywhere; }
+.cn-msg[data-from="you"] { justify-self: end; min-width: 4.5rem; border-radius: 0.5rem 0.5rem 0 0.5rem; background: var(--cn-bolha-eu); }
+/* rabicho da bolha, no canto de baixo do lado de quem fala */
+.cn-msg::after { content: ""; position: absolute; bottom: 0; left: -0.375rem; width: 0.5rem; height: 0.625rem; background: inherit; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.cn-msg[data-from="you"]::after { left: auto; right: -0.375rem; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.cn-msg-title { font-weight: 600; }
+.cn-msg-line { color: #111b21; }
+.cn-msg-line:last-of-type { margin-bottom: 0.25rem; }
+.cn-meta { position: absolute; right: 0.4375rem; bottom: 0.25rem; display: inline-flex; align-items: center; gap: 0.1875rem; color: #667781; font-size: 0.625rem; }
+.cn-ticks { color: var(--cn-wa-check); }
+
+.cn-file { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; padding: 0.5rem; border-radius: 0.375rem; background: #f5f6f6; }
+.cn-file-tag { flex: none; padding: 0.3rem 0.35rem; border-radius: 0.25rem; background: #e03b30; color: #ffffff; font-size: 0.625rem; font-weight: 700; }
+.cn-file-name { display: grid; font-weight: 600; line-height: 1.2; }
+.cn-file-name small { color: #667781; font-size: 0.625rem; font-weight: 400; }
+
+.cn-compose { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.875rem 1.6rem; border-top: 1px solid var(--cn-wa-line); background: var(--cn-wa-head); color: #007aff; }
+.cn-compose svg { flex: none; }
+.cn-field { flex: 1; height: 1.9rem; border: 1px solid var(--cn-wa-line); border-radius: 1rem; background: #ffffff; }
+.cn-home { position: absolute; left: 50%; bottom: 0.45rem; width: 7.5rem; height: 0.3rem; translate: -50% 0; border-radius: 1rem; background: #000000; }
 
 @media (min-width: 960px) {
   .cn-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
