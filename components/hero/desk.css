@@ -56,27 +56,6 @@
 }
 .desk[data-ready] .desk-canvas { opacity: 1; }
 
-/* composição parada (antes do WebGL, sem WebGL, sem JS): três folhas tortas sobre a mesa */
-/* no lado livre do hero: à direita no desktop, embaixo no celular */
-.desk-still { position: absolute; inset: 30% 4% 10% 38%; transition: opacity 400ms var(--ease-out); }
-.desk[data-ready] .desk-still { opacity: 0; }
-.desk-still-sheet {
-  position: absolute;
-  width: 28%;
-  aspect-ratio: 210 / 297;
-  padding: 0.75rem;
-  background: #f6f6f3;
-  color: #16171a;
-  font-family: var(--font-display);
-  font-stretch: var(--display-stretch);
-  font-weight: var(--fw-display);
-  font-size: clamp(0.8125rem, 1.3vw, 1.125rem);
-  line-height: 1.1;
-}
-.desk-still-sheet--nota { left: 6%; top: 14%; rotate: -9deg; }
-.desk-still-sheet--pedido { left: 36%; top: 4%; rotate: 5deg; }
-.desk-still-sheet--planilha { left: 64%; top: 18%; rotate: -3deg; }
-
 /* ------------------------------- selo do ChatNota -------------------------- */
 
 .hero-news { --cn-menta: #6ee7b7; --cn-escuro: #072a20; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.25rem 0.875rem 0.25rem 0.25rem; background: var(--color-ink-800); color: var(--text-muted); font-size: var(--fs-small); text-decoration: none; transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease; }
@@ -104,7 +83,6 @@
   .hero-actions .btn { padding-inline: 0.75rem; }
   .hero-actions .text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 0.75rem; background: var(--color-ink-800); color: var(--text); font-size: var(--fs-small); text-decoration: none; }
   .hero-news { justify-self: start; }
-  .desk-still { inset: 58% 4% 4% 4%; }
 }
 @media (max-width: 899px) and (max-height: 700px) {
   .hero-news { display: none; }
@@ -112,7 +90,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title, .hero-copy { animation: none; }
-  .desk-canvas, .desk-still { transition: none; }
+  .desk-canvas { transition: none; }
 }
 @media print {
   .hero-track { height: auto; }

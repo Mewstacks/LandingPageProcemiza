@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { desk } from "@/content/desk";
 import { LOOP, loopProgress } from "./desk.timeline";
 
 /**
@@ -126,12 +125,8 @@ export function DeskScene() {
   }, []);
 
   return (
-    <div ref={hostRef} className="desk" aria-hidden="true" inert data-ui>
-      <div className="desk-still">
-        <span className="desk-still-sheet desk-still-sheet--nota">DANFE</span>
-        <span className="desk-still-sheet desk-still-sheet--pedido">{desk.pedidos[0].cliente}</span>
-        <span className="desk-still-sheet desk-still-sheet--planilha">{desk.planilhas[0].titulo}</span>
-      </div>
-    </div>
+    // sem composição provisória: até a cena carregar o lado dela fica no fundo da página (folhas em
+    // branco paradas pareciam erro, decisão do dono 17/12/2026)
+    <div ref={hostRef} className="desk" aria-hidden="true" inert data-ui />
   );
 }
