@@ -359,6 +359,18 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
     if (!raf && visible && !disposed) raf = requestAnimationFrame(frame);
   }
 
+  // celular e tablet em pé: a cena ocupa o espaço que sobra entre o fim do texto e a base do hero,
+  // medido de verdade (a altura do texto muda com a largura); sem isso sobra uma faixa preta vazia
+  function belowCopy(h: number) {
+    const copy = host.closest(".hero-stage")?.querySelector(".hero-copy");
+    const hostTop = host.getBoundingClientRect().top;
+    const gap = 24;
+    const top = copy ? (copy.getBoundingClientRect().bottom - hostTop + gap) / h : 0.55;
+    const bottom = 1 - 16 / h;
+    const fh = Math.max(0.3, bottom - Math.min(top, 0.7));
+    return { cx: 0.5, cy: bottom - fh / 2, fw: 0.9, fh, top: bottom - fh };
+  }
+
   function resize() {
     const w = host.clientWidth;
     const h = host.clientHeight;
@@ -368,8 +380,11 @@ export function createDesk(host: HTMLElement, options: { fontFamily: string; low
     // a cena é o fundo do hero inteiro; o conteúdo vai para a área livre do texto:
     // à direita do bloco de texto, na mesma altura dele, no desktop; embaixo no celular. A vista é deslocada (setViewOffset) para centrar o
     // conteúdo nessa área, e a câmera recua até ele caber nela (largura ~1,15 × altura da cena).
-    const area = w >= 900 ? { cx: 0.7, cy: 0.54, fw: 0.56, fh: 0.7 } : { cx: 0.5, cy: 0.77, fw: 0.86, fh: 0.45 };
+    const area: { cx: number; cy: number; fw: number; fh: number; top?: number } =
+      w >= 900 ? { cx: 0.7, cy: 0.54, fw: 0.56, fh: 0.7 } : belowCopy(h);
     fit = Math.max(1 / area.fh, 1.15 / (camera.aspect * area.fw));
+    // o conteúdo ocupa 1/fit da altura: com sobra, ele encosta no topo da área (logo abaixo do texto)
+    if (area.top !== undefined) area.cy = area.top + 0.5 / fit;
     camera.setViewOffset(w, h, (0.5 - area.cx) * w, (0.5 - area.cy) * h, w, h);
     camera.updateProjectionMatrix();
     apply();
