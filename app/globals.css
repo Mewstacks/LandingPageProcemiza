@@ -336,7 +336,7 @@ button { cursor: pointer; }
    e a marca aparece nas cores dela. Roda mesmo com movimento reduzido (decisão do dono, 17/12/2026);
    o ponteiro em cima ou o foco param a faixa. */
 .clients { padding-block: var(--section-y); overflow: clip; }
-.clients-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: 1.05; }
+.clients-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: 1.05; text-align: center; }
 .clients-strip { --tile-gap: 0.75rem; display: grid; gap: var(--tile-gap); overflow: clip; }
 .clients-track { display: flex; width: max-content; animation: clients-run 64s linear infinite; }
 .clients-strip:hover .clients-track, .clients-strip:focus-within .clients-track { animation-play-state: paused; }
