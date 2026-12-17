@@ -12,6 +12,8 @@ type Props = {
   shown: string;
   /** O valor como o leitor de tela lê ("30 minutos"). */
   spoken: string;
+  /** Menor e maior valor da régua, escritos embaixo da barra. */
+  scale?: readonly [string, string];
   onIndex: (index: number) => void;
 };
 
@@ -24,7 +26,7 @@ const SLOP = 6;
  * O range nativo do iPhone só anda pela bolinha (WebKit bug 266283), por isso o ponteiro é tratado
  * aqui. O `<input type="range">` nativo continua por baixo: Tab, setas, Home, End e leitor de tela.
  */
-export function Bar({ id, label, steps, index, shown, spoken, onIndex }: Props) {
+export function Bar({ id, label, steps, index, shown, spoken, scale, onIndex }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const gesture = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
@@ -112,6 +114,12 @@ export function Bar({ id, label, steps, index, shown, spoken, onIndex }: Props) 
         <span className="bar-ticks" aria-hidden="true" />
         <span className="bar-fill" aria-hidden="true" />
       </div>
+      {scale ? (
+        <div className="bar-scale" aria-hidden="true">
+          <span>{scale[0]}</span>
+          <span>{scale[1]}</span>
+        </div>
+      ) : null}
     </div>
   );
 }

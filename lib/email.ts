@@ -4,8 +4,8 @@ import type { Lead, ReportModel } from "./report";
  * E-mail do relatório (para o lead) e aviso para a equipe. HTML em tabelas, 600 px, cores literais
  * (e-mail não tem variável CSS), fonte do sistema com Georgia nos números. Sem imagem, sem rastreio.
  */
-const INK = "#0c0b0a";
-const PAPER = "#f4f3f0";
+const INK = "#0e0f11";
+const PAPER = "#efefed";
 const LINE = "#d9d5cc";
 const MUTED = "#4a463f";
 const ACCENT = "#fc5f02";

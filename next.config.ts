@@ -13,6 +13,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // sem o botão "N" do Next no canto da tela em `next dev` (em produção ele nunca aparece)
+  devIndicators: false,
   // Medir a build de produção sem derrubar o `next dev` que usa .next: NEXT_DIST_DIR=.next-prod
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {

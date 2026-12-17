@@ -18,10 +18,10 @@ export const pages = {
   home: {
     path: "/",
     name: "Início",
-    title: "Procemiza | Sistemas sob medida e automação em Caxias do Sul",
+    title: "Empresa de Tecnologia em Caxias do Sul | Procemiza",
     description:
-      "Empresa de software em Caxias do Sul: automatizamos rotinas, integramos sistemas e criamos sistemas sob medida. Calcule quanto tempo sua rotina devolve.",
-    modified: "2026-12-10",
+      "Empresa de tecnologia em Caxias do Sul: automação de processos, desenvolvimento de software, criação de sites, SEO e marketing digital num time só.",
+    modified: "2026-12-16",
     priority: 1,
   },
   calculadora: {
@@ -36,7 +36,7 @@ export const pages = {
   automacao: {
     path: "/automacao-de-processos",
     name: "Automação de processos",
-    title: "Automação de processos em Caxias do Sul",
+    title: "Automação de processos e WhatsApp para empresas",
     description:
       "Transforme tarefas que se repetem em fluxos com critérios claros, do recebimento da informação ao encaminhamento certo. Para empresas de Caxias do Sul e da Serra Gaúcha.",
     modified: "2026-12-10",
@@ -45,7 +45,7 @@ export const pages = {
   integracao: {
     path: "/integracao-de-sistemas",
     name: "Integração de sistemas",
-    title: "Integração de sistemas em Caxias do Sul",
+    title: "Integração de sistemas e ERP em Caxias do Sul",
     description:
       "Conecte atendimento, operação e gestão para que a informação circule com contexto, sem copiar e colar entre telas. Para empresas de Caxias do Sul e região.",
     modified: "2026-12-10",
@@ -53,29 +53,47 @@ export const pages = {
   },
   sobMedida: {
     path: "/sistemas-sob-medida",
-    name: "Sistemas sob medida",
-    title: "Sistemas sob medida em Caxias do Sul",
+    name: "Desenvolvimento de software",
+    title: "Desenvolvimento de software sob medida em Caxias do Sul",
     description:
       "Uma ferramenta construída em torno do seu jeito de trabalhar, com as regras, as permissões e as etapas que a operação precisa. Empresa de software em Caxias do Sul.",
     modified: "2026-12-10",
     priority: 0.8,
   },
+  sitesSeo: {
+    path: "/criacao-de-sites-e-seo",
+    name: "Sites e SEO",
+    title: "Criação de sites e SEO em Caxias do Sul",
+    description:
+      "Site da empresa feito para aparecer no Google: criação de sites, SEO local e Perfil da Empresa no Google e no Maps, em Caxias do Sul e na Serra Gaúcha.",
+    modified: "2026-12-16",
+    priority: 0.8,
+  },
+  marketing: {
+    path: "/marketing-digital",
+    name: "Marketing digital",
+    title: "Marketing digital e tráfego pago em Caxias do Sul",
+    description:
+      "Campanhas no WhatsApp, e-mail e redes, tráfego pago e CRM para atrair cliente novo e trazer de volta quem já comprou. Caxias do Sul e Serra Gaúcha.",
+    modified: "2026-12-16",
+    priority: 0.8,
+  },
   caxias: {
     path: "/caxias-do-sul",
     name: "Caxias do Sul",
-    title: "Automação e sistemas sob medida em Caxias do Sul",
+    title: "Empresa de tecnologia e software em Caxias do Sul",
     description:
-      "Empresa de software na Rua Conselheiro Dantas, em Caxias do Sul. Automação de rotinas, integração de sistemas e sistemas sob medida para a Serra Gaúcha.",
-    modified: "2026-12-10",
+      "Empresa de tecnologia na Rua Conselheiro Dantas, em Caxias do Sul. Automação, desenvolvimento de software, sites, SEO e marketing digital para a Serra Gaúcha.",
+    modified: "2026-12-16",
     priority: 0.9,
   },
   portoAlegre: {
     path: "/porto-alegre-e-regiao",
     name: "Porto Alegre e região",
-    title: "Automação e sistemas sob medida em Porto Alegre e região",
+    title: "Empresa de tecnologia em Porto Alegre e região",
     description:
-      "Atendemos empresas de Porto Alegre, Canoas, Novo Hamburgo e São Leopoldo, online e com visita. Automação de rotinas, integração de sistemas e sistemas sob medida.",
-    modified: "2026-12-14",
+      "Atendemos empresas de Porto Alegre, Canoas, Novo Hamburgo e São Leopoldo, online e com visita. Automação, desenvolvimento de software, sites, SEO e marketing digital.",
+    modified: "2026-12-16",
     priority: 0.8,
   },
   distribuidoras: {
@@ -159,4 +177,7 @@ export type PageKey = keyof typeof pages;
 export const pageList: readonly PageMeta[] = Object.values(pages);
 
 /** Páginas por setor: uma por tipo de empresa com rotina repetida; alimentam o rodapé e o sitemap. */
+/** As páginas de serviço, na ordem das frentes da home. */
+export const serviceKeys = ["automacao", "integracao", "sobMedida", "sitesSeo", "marketing"] as const satisfies readonly PageKey[];
+
 export const sectorKeys = ["distribuidoras", "transportadoras", "industrias", "clinicas", "contabeis"] as const satisfies readonly PageKey[];

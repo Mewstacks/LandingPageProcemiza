@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cta, site } from "@/content/site";
-import { pages, type PageKey } from "@/content/pages";
+import { pages, serviceKeys, type PageKey } from "@/content/pages";
 import "./page.css";
 
 export function PageHero({
@@ -38,7 +38,8 @@ export function PageHero({
                 {cta.primary}
               </Link>
             ) : null}
-            <a href={site.contactUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+            {/* sem calculadora, o WhatsApp vira a ação cheia */}
+            <a href={site.contactUrl} target="_blank" rel="noopener noreferrer" className={primary ? "text-link" : "btn btn-primary"}>
               {cta.whatsapp}
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
@@ -94,7 +95,7 @@ export function PageSection({
 }
 
 export function Related({ current }: { current: PageKey }) {
-  const keys: PageKey[] = ["calculadora", "automacao", "integracao", "sobMedida"];
+  const keys: PageKey[] = [...serviceKeys, "calculadora"];
   return (
     <nav className="related" aria-label="Veja também">
       <h2 className="related-title">Veja também</h2>

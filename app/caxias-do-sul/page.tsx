@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PilotCTA } from "@/components/PilotCTA";
 import { PageHero, PageSection } from "@/components/page/parts";
 import { entity, site } from "@/content/site";
-import { pages, sectorKeys } from "@/content/pages";
+import { pages, sectorKeys, serviceKeys } from "@/content/pages";
 import { breadcrumbNode, buildMetadata, graph, webPageNode } from "@/lib/seo";
 import { formatPhone } from "@/lib/whatsapp";
 
@@ -23,8 +23,8 @@ export default function Page() {
       <JsonLd data={graph(webPageNode(pages.caxias), breadcrumbNode(pages.caxias))} />
       <PageHero
         page="caxias"
-        h1="Automação e sistemas sob medida em Caxias do Sul"
-        answer="Empresa de software no bairro Nossa Senhora de Lourdes. Automatizamos rotinas, integramos sistemas e criamos sistemas sob medida para empresas da Serra Gaúcha."
+        h1="Empresa de tecnologia em Caxias do Sul"
+        answer="No bairro Nossa Senhora de Lourdes: automação, integração de sistemas, desenvolvimento de software, sites, SEO e marketing digital para empresas da Serra Gaúcha."
       />
       <div className="page-body theme-light">
         {address ? (
@@ -71,11 +71,9 @@ export default function Page() {
             {entity.areaServed.map((city) => <li key={city}>{city}</li>)}
           </ul>
         </PageSection>
-        <PageSection id="solucoes" title="Soluções">
+        <PageSection id="servicos" title="Serviços">
           <ul className="local-links" role="list">
-            {([pages.automacao, pages.integracao, pages.sobMedida] as const).map((p) => (
-              <li key={p.path}><Link href={p.path}>{p.name}</Link></li>
-            ))}
+            {serviceKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}
           </ul>
           <ul className="local-links" role="list" aria-label="Por setor">
             {sectorKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}

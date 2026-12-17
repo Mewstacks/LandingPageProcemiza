@@ -1,34 +1,57 @@
-import { pages } from "./pages";
+import { pages, type PageKey } from "./pages";
 
-export type Solution = {
-  id: "automacao" | "integracao" | "sob-medida";
+/**
+ * As quatro frentes da home, com os nomes que as pessoas buscam (pesquisa de 16/12/2026 em
+ * docs/plano-redesign.md). Cada uma diz o que entrega e leva às páginas de serviço.
+ * As entregas são as confirmadas pelo dono em 16/12/2026: nada aqui é capacidade suposta.
+ */
+export type Front = {
+  id: "automacao" | "software" | "sites" | "marketing";
   title: string;
-  /** Uma linha: é tudo que o cartão da home diz. */
+  /** Uma linha: o que muda para quem contrata. */
   line: string;
-  example: string;
-  href: string;
+  /** Três entregas concretas, sempre três (as colunas ficam do mesmo tamanho). */
+  items: readonly [string, string, string];
+  links: readonly PageKey[];
 };
 
-export const solutions: readonly Solution[] = [
+export const fronts: readonly Front[] = [
   {
     id: "automacao",
-    title: "Automação de processos",
-    line: "A tarefa repetida vira fluxo automático.",
-    example: "Um pedido chega, é conferido e vira tarefa para o responsável.",
-    href: pages.automacao.path,
+    title: "Automação e integração",
+    line: "O trabalho repetido anda sozinho e os sistemas conversam.",
+    items: ["Processos que andam sozinhos", "Pedidos e avisos pelo WhatsApp", "ERP, planilhas e sistemas integrados"],
+    links: ["automacao", "integracao"],
   },
   {
-    id: "integracao",
-    title: "Integração de sistemas",
-    line: "Seus sistemas trocam dados sozinhos.",
-    example: "Atendimento, operação e gestão enxergam o mesmo pedido, sempre atualizado.",
-    href: pages.integracao.path,
+    id: "software",
+    title: "Desenvolvimento de software",
+    line: "O sistema feito para o jeito que sua empresa trabalha.",
+    items: ["Sistemas internos", "Painéis e relatórios", "Aplicativos"],
+    links: ["sobMedida"],
   },
   {
-    id: "sob-medida",
-    title: "Sistemas sob medida",
-    line: "A ferramenta feita para o seu processo.",
-    example: "Uma central reúne pedidos, responsáveis e aprovações que viviam em mensagens e planilhas.",
-    href: pages.sobMedida.path,
+    id: "sites",
+    title: "Sites e SEO",
+    line: "Sua empresa encontrada por quem procura no Google.",
+    items: ["Site da empresa", "SEO local", "Perfil da Empresa no Google e no Maps"],
+    links: ["sitesSeo"],
+  },
+  {
+    id: "marketing",
+    title: "Marketing digital",
+    line: "Cliente novo chegando e quem já comprou voltando.",
+    items: ["Campanhas no WhatsApp, e-mail e redes", "Tráfego pago", "CRM e conteúdo"],
+    links: ["marketing"],
   },
 ];
+
+/** Exemplos usados nas páginas de serviço. */
+export const examples = {
+  automacao: "Um pedido chega, é conferido e vira tarefa para o responsável.",
+  integracao: "Atendimento, operação e gestão enxergam o mesmo pedido, sempre atualizado.",
+  sobMedida: "Uma central reúne pedidos, responsáveis e aprovações que viviam em mensagens e planilhas.",
+} as const;
+
+/** Nome do link para cada página de serviço dentro da frente. */
+export const linkLabel = (key: PageKey) => pages[key].name;

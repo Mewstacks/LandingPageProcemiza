@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "pt-BR",
     start_url: "/",
     display: "browser",
-    background_color: "#0c0b0a",
-    theme_color: "#0c0b0a",
+    background_color: "#0e0f11",
+    theme_color: "#0e0f11",
     icons: [{ src: "/media/procemiza/brand/icon-512.png", sizes: "512x512", type: "image/png" }],
   };
 }

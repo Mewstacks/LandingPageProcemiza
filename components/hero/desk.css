@@ -1,0 +1,121 @@
+/*
+ * Hero: a mesa 3D é o fundo da seção inteira, de borda a borda (sem máscara, sem esmaecer: a borda
+ * da mesa é a borda da seção). O texto fica por cima, à esquerda no desktop e no topo no celular;
+ * a câmera desloca a cena para o lado livre. A animação roda sozinha. Tudo em tokens da tinta.
+ */
+
+.hero { position: relative; }
+.hero-track { position: relative; height: auto; }
+.hero-stage { position: relative; height: 100svh; min-height: 36rem; overflow: clip; }
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  /* texto num bloco só, à esquerda, centrado na altura junto com o tablet (que a câmera centra à direita) */
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 3vw, 3rem);
+  row-gap: clamp(1.25rem, 2.4vh, 2rem);
+  padding-top: 5.5rem;
+  padding-bottom: clamp(1.25rem, 3vh, 2.5rem);
+}
+
+/* cartaz: condensado e pesado, três linhas na coluna da esquerda */
+.hero-title {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--fw-display);
+  font-size: clamp(2.6rem, 5vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.hero-copy { grid-column: 1; grid-row: 3; align-self: start; display: grid; justify-items: start; gap: 1.25rem; min-width: 0; }
+.hero-support { margin: 0; color: var(--accent-text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 2.25rem); line-height: 1.05; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
+
+.hero-visual { position: absolute; inset: 0; z-index: 0; }
+
+/* ------------------------------- a mesa ------------------------------------ */
+
+.desk { position: absolute; inset: 0; }
+.desk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.desk[data-ready] .desk-canvas { opacity: 1; }
+
+/* composição parada (antes do WebGL, sem WebGL, sem JS): três folhas tortas sobre a mesa */
+/* no lado livre do hero: à direita no desktop, embaixo no celular */
+.desk-still { position: absolute; inset: 30% 4% 10% 38%; transition: opacity 400ms var(--ease-out); }
+.desk[data-ready] .desk-still { opacity: 0; }
+.desk-still-sheet {
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 210 / 297;
+  padding: 0.75rem;
+  background: #f6f6f3;
+  color: #16171a;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--fw-display);
+  font-size: clamp(0.8125rem, 1.3vw, 1.125rem);
+  line-height: 1.1;
+}
+.desk-still-sheet--nota { left: 6%; top: 14%; rotate: -9deg; }
+.desk-still-sheet--pedido { left: 36%; top: 4%; rotate: 5deg; }
+.desk-still-sheet--planilha { left: 64%; top: 18%; rotate: -3deg; }
+
+/* ------------------------------- selo do ChatNota -------------------------- */
+
+.hero-news { --cn-menta: #6ee7b7; --cn-escuro: #072a20; display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0.25rem 0.875rem 0.25rem 0.25rem; background: var(--color-ink-800); color: var(--text-muted); font-size: var(--fs-small); text-decoration: none; transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease; }
+.hero-news-tag { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.625rem; background: var(--cn-menta); color: var(--cn-escuro); font-size: var(--fs-tiny); font-weight: 700; }
+.hero-news b { color: var(--text); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-news:hover { background: var(--color-ink-700); color: var(--text); }
+}
+.hero-news:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* entrada: o texto só desloca (a opacidade não mexe, para o LCP não esperar) */
+.hero-title, .hero-copy { animation: rise 640ms var(--ease-out) both; }
+.hero-copy { animation-delay: 90ms; }
+
+/* ------------------------------- larguras ---------------------------------- */
+
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); row-gap: 1rem; padding-top: 5.75rem; padding-bottom: 0; }
+  .hero-title { grid-row: 1; font-size: clamp(2.5rem, 11.6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.015em; }
+  .hero-copy { grid-row: 2; align-self: start; justify-items: stretch; gap: 1.25rem; padding-bottom: 0; }
+  /* frase de apoio em texto corrido: lê melhor que três linhas de cartaz laranja */
+  .hero-support { color: var(--text-muted); font-family: var(--font-sans); font-stretch: normal; font-weight: 400; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+  /* dois botões do mesmo tamanho, lado a lado: o primário cheio, o segundo um degrau de tinta acima */
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .hero-actions .btn { padding-inline: 0.75rem; }
+  .hero-actions .text-link { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 0.75rem; background: var(--color-ink-800); color: var(--text); font-size: var(--fs-small); text-decoration: none; }
+  .hero-news { justify-self: start; }
+  .desk-still { inset: 58% 4% 4% 4%; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .hero-news { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title, .hero-copy { animation: none; }
+  .desk-canvas, .desk-still { transition: none; }
+}
+@media print {
+  .hero-track { height: auto; }
+  .hero-stage { position: static; height: auto; }
+  .hero-visual { display: none; }
+}

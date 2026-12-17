@@ -11,7 +11,9 @@
  * - MGI 2023, Exhibit 10: processar dados 90,5%, coletar 79%, aplicar expertise 58,5%, interagir 45%.
  * - Dell'Acqua et al. 2026: tarefas dentro da fronteira 25,1% mais rápidas; fora dela, pior (base do Prudente de Procurar).
  * Teto = potencial técnico do MGI 2023 (ou 93% do Xchanging para copiar e conferir): máximo teórico, nunca promessa.
- * - Brynjolfsson, Li e Raymond (QJE 2025): atendimento +14% por hora, novatos +34%.
+ * - Brynjolfsson, Li e Raymond (QJE 2025): atendimento +14% por hora, novatos +34%. Base do Prudente
+ *   de Atender: +14% por hora = 1 − 1/1,14 ≈ 12% menos tempo por atendimento.
+ * - Dell'Acqua et al. também é a base do Prudente de Analisar (25,1% mais rápido dentro da fronteira).
  */
 export type Kind = "dados" | "conferir" | "avisar" | "buscar" | "decidir" | "pessoas";
 
@@ -35,8 +37,8 @@ export const KINDS: readonly Evidence[] = [
   { id: "conferir", chip: "Conferir notas", label: "Conferir com regra", short: "Conferir", prudent: 0.6, ceiling: 0.93, source: "MIT SMR 2016 · MGI 2023 · LSE 2015", unit: { one: "nota", many: "notas" }, start: { volume: 500, minutes: 5 } },
   { id: "avisar", chip: "Enviar avisos", label: "Avisar ou enviar", short: "Avisar", prudent: 0.6, ceiling: 0.905, source: "MIT SMR 2016 · MGI 2023", unit: { one: "aviso", many: "avisos" }, start: { volume: 200, minutes: 2 } },
   { id: "buscar", chip: "Montar relatórios", label: "Procurar ou juntar", short: "Procurar", prudent: 0.25, ceiling: 0.79, source: "Dell'Acqua 2026 · MGI 2023", unit: { one: "relatório", many: "relatórios" }, start: { volume: 20, minutes: 30 } },
-  { id: "decidir", chip: "Analisar casos", label: "Analisar ou decidir", short: "Analisar", prudent: 0, ceiling: 0.585, source: "MGI 2023", unit: { one: "caso", many: "casos" }, start: { volume: 50, minutes: 15 } },
-  { id: "pessoas", chip: "Atender clientes", label: "Falar com gente", short: "Conversar", prudent: 0, ceiling: 0.45, source: "MGI 2023", unit: { one: "atendimento", many: "atendimentos" }, start: { volume: 200, minutes: 10 } },
+  { id: "decidir", chip: "Analisar casos", label: "Analisar ou decidir", short: "Analisar", prudent: 0.25, ceiling: 0.585, source: "Dell'Acqua 2026 · MGI 2023", unit: { one: "caso", many: "casos" }, start: { volume: 50, minutes: 15 } },
+  { id: "pessoas", chip: "Atender clientes", label: "Falar com gente", short: "Conversar", prudent: 0.12, ceiling: 0.45, source: "Brynjolfsson 2025 · MGI 2023", unit: { one: "atendimento", many: "atendimentos" }, start: { volume: 200, minutes: 10 } },
 ];
 
 export type Source = { name: string; year: number; note: string; url: string };

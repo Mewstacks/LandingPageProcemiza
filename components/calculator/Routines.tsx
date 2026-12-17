@@ -54,6 +54,7 @@ export function Routines({ routines, onChange }: Props) {
               index={volumeIndex}
               shown={volumeText(r.runs, unit)}
               spoken={`${volumeText(r.runs, unit)} por mês`}
+              scale={[volumeText(VOLUME_STOPS[0], unit), volumeText(VOLUME_STOPS[VOLUME_STOPS.length - 1], unit)]}
               onIndex={(i) => patch(index, { runs: VOLUME_STOPS[i], period: "mes" })}
             />
             <Bar
@@ -63,6 +64,7 @@ export function Routines({ routines, onChange }: Props) {
               index={minuteIndex}
               shown={formatMinutes(r.minutes)}
               spoken={spokenMinutes(r.minutes)}
+              scale={[formatMinutes(MINUTE_STOPS[0]), formatMinutes(MINUTE_STOPS[MINUTE_STOPS.length - 1])]}
               onIndex={(i) => patch(index, { minutes: MINUTE_STOPS[i] })}
             />
             {many ? (

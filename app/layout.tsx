@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Archivo } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { pages } from "@/content/pages";
@@ -9,15 +9,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/consent/Analytics";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  style: ["normal"],
-});
-
+// Uma família só, a da marca industrial: o eixo de largura (wdth 62–125) faz o título condensado e
+// pesado e o texto normal, sem segunda fonte para baixar.
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0b0a",
+  themeColor: "#0e0f11",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -44,8 +41,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`no-js ${fraunces.variable} ${archivo.variable}`}>
-      <body>
+    <html lang="pt-BR" suppressHydrationWarning className={`no-js ${archivo.variable}`}>
+      {/* extensões (Grammarly etc.) escrevem atributos no body antes do React: sem isso o dev acusa hydration */}
+      <body suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.replace('no-js','js');",

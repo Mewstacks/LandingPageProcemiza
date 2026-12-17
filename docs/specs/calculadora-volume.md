@@ -39,7 +39,7 @@ Por rotina, com `volume` itens por mês e `min` minutos por item; `hora` = custo
 - R$ por ano = horas × hora × 12; salários = R$ por ano ÷ salário bruto mensal (ou custo mensal no modo
   custo, dito como "custos mensais")
 
-Rotina com prudente 0 (Analisar, Atender) entra na ponta baixa com 0: a faixa mostra isso.
+Nenhuma rotina tem prudente 0 (16/12/2026: "R$ 0 a R$ 32 mil" foi rejeitado). Analisar usa Dell'Acqua (25,1% mais rápido dentro da fronteira) e Atender usa Brynjolfsson, Li e Raymond (+14% por hora = 12% menos tempo).
 
 ## Tela
 

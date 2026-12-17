@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero, PageSection } from "@/components/page/parts";
 import { entity, site } from "@/content/site";
-import { pages, sectorKeys } from "@/content/pages";
+import { pages, sectorKeys, serviceKeys } from "@/content/pages";
 import { breadcrumbNode, buildMetadata, graph, webPageNode } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata(pages.portoAlegre);
@@ -21,7 +21,7 @@ export default function Page() {
       <JsonLd data={graph(webPageNode(pages.portoAlegre), breadcrumbNode(pages.portoAlegre))} />
       <PageHero
         page="portoAlegre"
-        h1="Automação e sistemas sob medida em Porto Alegre e região"
+        h1="Empresa de tecnologia em Porto Alegre e região"
         answer="Atendemos empresas de Porto Alegre e da Região Metropolitana online, com reunião por vídeo, e visitamos quando o processo pede. A sede fica em Caxias do Sul."
       />
       <div className="page-body theme-light">
@@ -37,11 +37,9 @@ export default function Page() {
             <li>Acompanhamento pelo WhatsApp</li>
           </ul>
         </PageSection>
-        <PageSection id="solucoes" title="Soluções">
+        <PageSection id="servicos" title="Serviços">
           <ul className="local-links" role="list">
-            {([pages.automacao, pages.integracao, pages.sobMedida] as const).map((p) => (
-              <li key={p.path}><Link href={p.path}>{p.name}</Link></li>
-            ))}
+            {serviceKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}
           </ul>
           <ul className="local-links" role="list" aria-label="Por setor">
             {sectorKeys.map((k) => <li key={k}><Link href={pages[k].path}>{pages[k].name}</Link></li>)}

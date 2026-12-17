@@ -88,6 +88,7 @@ export function Calculator() {
             index={amountIndex}
             shown={formatBRL(amount)}
             spoken={`${formatBRL(amount)} por mês`}
+            scale={[formatBRL(stops[0]), formatBRL(stops[stops.length - 1])]}
             onIndex={(i) => change(salary ? { salary: stops[i] } : { monthly: stops[i] })}
           />
           <details className="more">

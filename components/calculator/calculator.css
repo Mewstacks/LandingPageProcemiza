@@ -1,42 +1,40 @@
 /*
- * Calculadora em barras (v6): uma tela só, um objeto só. Papel à esquerda com a tarefa e as barras de
- * arrastar; tinta à direita com o ganho vivo, o ano útil em quadrados e o convite ao relatório. No
- * celular empilha e a faixa `.dock` mostra o número no rodapé enquanto os controles estão na tela.
- * Só consome tokens semânticos (--surface, --text, --control-border, --focus…).
+ * Calculadora: um painel de leitura industrial. Papel à esquerda com os controles (ladrilhos de
+ * tarefa e barras de régua); tinta à direita com a leitura: a faixa por ano em dígitos grandes, os
+ * salários como blocos (um bloco = um salário) e dois blocos de fato (tempo e retrabalho). Cantos
+ * retos, nenhuma linha fina: as superfícies se separam por degrau de tom.
+ * No celular empilha e a faixa `.dock` mostra o número no rodapé enquanto os controles estão na tela.
  */
 
 .calc-section { padding-block: var(--section-y); }
 
-.calc-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); font-family: var(--font-display); font-weight: 350; font-size: var(--fs-display); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.calc-title { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 18ch; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.01em; text-wrap: balance; }
 
-.calc { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 72rem; margin-inline: auto; border: 1px solid var(--border); border-radius: 1.5rem; overflow: clip; background: var(--surface-raised); }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; background: var(--surface-raised); }
 
-.calc-in { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 2.75rem); }
+.calc-in { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2.25rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 3rem); }
 
 /* ---------------------------------- campos --------------------------------- */
 
-.field, .bar-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field, .bar-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.625rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 
 .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-width: 0; }
 
-.field-label { display: block; color: var(--text-muted); font-size: var(--fs-small); font-weight: 500; line-height: 1.3; }
+.field-label { display: block; color: var(--text-muted); font-size: var(--fs-small); font-weight: 600; line-height: 1.3; }
 
-/* o valor escolhido é o cartaz do campo: serifa, como o título e o número do resultado */
-.field-value { min-width: 0; color: var(--text); font-family: var(--font-display); font-size: clamp(1.375rem, 6vw, 2rem); font-weight: 350; font-variant-numeric: lining-nums tabular-nums; line-height: 1; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
+/* o valor escolhido é o mostrador do campo: condensado e grande */
+.field-value { min-width: 0; color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: clamp(1.75rem, 7vw, 2.5rem); font-variant-numeric: lining-nums tabular-nums; line-height: 0.9; letter-spacing: -0.01em; text-align: right; white-space: nowrap; }
 
 /* ---------------------------------- barra ---------------------------------- */
 
 /*
- * Trilho grosso que enche de tinta até o valor. O alvo é a barra inteira (56 px de altura): toque em
- * qualquer ponto. O range nativo fica por cima, invisível e sem ponteiro, só para teclado e leitor.
+ * Régua grossa que enche de tinta até o valor. O alvo é a barra inteira (64 px): toque em qualquer
+ * ponto. O range nativo fica por cima, invisível e sem ponteiro, só para teclado e leitor.
  */
 .bar {
-  --nub: 1.5rem;
   position: relative;
-  height: 3.5rem;
-  border-radius: 1rem;
+  height: 4rem;
   background: var(--surface-sunken);
-  box-shadow: inset 0 0 0 1px var(--control-border);
   cursor: pointer;
   touch-action: pan-y;
   -webkit-user-select: none;
@@ -45,76 +43,75 @@
 
 .bar-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 
-/* um risco por degrau: a barra anda de degrau em degrau */
+/* um risco por degrau, na base da régua */
 .bar-ticks {
   position: absolute;
-  inset: 0 calc(var(--nub) / 2);
-  background-image: linear-gradient(to right, var(--control-border) 1px, transparent 1px);
-  background-size: calc((100% - 1px) / var(--steps)) 0.625rem;
-  background-position: left center;
+  inset: auto 0 0 0;
+  height: 0.75rem;
+  background-image: linear-gradient(to right, var(--control-border) 1px, transparent 1px); /* taste-skill-ignore: riscos dos degraus do controle, não é preenchimento */
+  background-size: calc((100% - 1px) / var(--steps)) 100%;
   background-repeat: repeat-x;
-  opacity: 0.7;
 }
 
 .bar-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  width: calc(var(--nub) + (100% - var(--nub)) * var(--p));
-  border-radius: inherit;
+  width: calc(0.625rem + (100% - 0.625rem) * var(--p));
   background: var(--text);
   transition: width 140ms var(--ease-out);
 }
 
-/* a pega: um risco claro na ponta da tinta */
+/* a pega: um bloco laranja na ponta da tinta, que engrossa ao segurar */
 .bar-fill::after {
   content: "";
   position: absolute;
-  top: 50%;
-  right: 0.625rem;
-  width: 0.1875rem;
-  height: 1.5rem;
-  border-radius: 999px;
-  background: var(--surface-raised);
-  translate: 0 -50%;
-  transition: scale 140ms var(--ease-out);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 0.625rem;
+  background: var(--color-accent);
+  transform-origin: right center;
+  transition: transform 140ms var(--ease-out);
 }
 
-.bar:active .bar-fill::after { scale: 1 1.25; }
+.bar:active .bar-fill::after { transform: scaleX(1.6); }
 
 .bar:has(.bar-input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .bar:hover { box-shadow: inset 0 0 0 1px var(--text); }
+  .bar:hover .bar-fill::after { transform: scaleX(1.3); }
 }
+
+.bar-scale { display: flex; justify-content: space-between; gap: 1rem; color: var(--text-subtle); font-size: var(--fs-tiny); font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------- tarefas -------------------------------- */
 
-.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 
 .choice { position: relative; display: inline-flex; }
 
-/* o rádio nativo cobre o chip inteiro: recebe o toque e o foco, e fica invisível */
+/* o rádio nativo cobre o ladrilho inteiro: recebe o toque e o foco, e fica invisível */
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
-.choice span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--control-border); border-radius: 999px; background: transparent; color: var(--text); font-size: var(--fs-small); font-weight: 500; transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease, transform 160ms var(--ease-out); }
+.choice span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; background: var(--surface-sunken); color: var(--text); font-size: var(--fs-small); font-weight: 600; transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, transform 160ms var(--ease-out); }
 
-/* a tarefa é a primeira escolha: botões grandes, todos da mesma largura (2 por linha no celular) */
+/* a tarefa é a primeira escolha: ladrilhos grandes de mesma largura, nome condensado */
 .task .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.task .choice span { justify-content: center; width: 100%; min-height: 3rem; padding: 0 0.5rem; font-size: var(--fs-small); text-align: center; }
+.task .choice span { justify-content: flex-start; width: 100%; min-height: 3.75rem; padding: 0 1rem; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: 1.1875rem; line-height: 1.05; text-align: left; }
 
 @media (min-width: 480px) {
   .task .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .task .choice span { font-size: var(--fs-body); }
+  .task .choice span { font-size: 1.3125rem; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .choice:hover input:not(:checked) + span { background: var(--surface-sunken); }
+  .choice:hover input:not(:checked) + span { background: color-mix(in oklab, var(--text) 12%, var(--surface-sunken)); }
 }
 
-/* marcado: tom invertido, para não depender só da cor */
-.choice input:checked + span { border-color: var(--btn-bg); background: var(--btn-bg); color: var(--btn-fg); }
+/* marcado: tom invertido e a faixa laranja na borda (não depende só da cor) */
+.choice input:checked + span { background: var(--btn-bg); color: var(--btn-fg); box-shadow: inset 0.375rem 0 0 var(--color-accent); } /* taste-skill-ignore: faixa de seleção, não é sombra */
 
-.choice input:active + span { transform: scale(0.97); }
+.choice input:active + span { transform: scale(0.98); }
 
 .choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
@@ -122,28 +119,29 @@
 
 .routines { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
 
-.routine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; min-width: 0; }
+.routine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; min-width: 0; }
 
-.routine-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--control-border); border-radius: 1rem; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
+.routine-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem; border: 0; background: var(--surface-sunken); color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
 
 .routine-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .routine-edit { flex: none; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
 
-.text-btn { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.text-btn { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent-text); text-underline-offset: 0.35em; cursor: pointer; }
 
 .btn-ghost { min-height: 2.75rem; padding-block: 0.5rem; border-color: var(--control-border); background: transparent; color: var(--text); }
 
 @media (hover: hover) and (pointer: fine) {
-  .routine-row:hover, .btn-ghost:hover { background: var(--surface-sunken); }
-  .text-btn:hover, .more summary:hover { color: var(--text); }
+  .routine-row:hover { background: color-mix(in oklab, var(--text) 10%, var(--surface-sunken)); }
+  .btn-ghost:hover { background: var(--surface-sunken); }
+  .text-btn:hover, .more summary:hover { color: var(--accent-text); }
 }
 
 .routine-row:focus-visible, .btn-ghost:focus-visible, .text-btn:focus-visible, .more summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* ---------------------------------- quem faz ------------------------------- */
 
-.who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; padding-top: 2rem; border-top: 1px solid var(--border); }
+.who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; padding-top: 1rem; }
 
 .more summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text-muted); font-size: var(--fs-small); text-decoration: underline; text-underline-offset: 3px; list-style: none; cursor: pointer; }
 
@@ -151,43 +149,53 @@
 
 .more-body { display: grid; gap: 1.25rem; padding-top: 0.75rem; }
 
-/* ---------------------------------- resultado ------------------------------ */
+/* ---------------------------------- leitura -------------------------------- */
 
-.out { display: flex; flex-direction: column; gap: 1.75rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 2.75rem); }
+.out { display: flex; flex-direction: column; gap: 2rem; min-width: 0; padding: clamp(1.25rem, 3.2vw, 3rem); }
 
-.out-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem; min-width: 0; }
+.out-figure { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; min-width: 0; }
 
-.out-label { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+.out-label { margin: 0; color: var(--text-muted); font-size: var(--fs-small); font-weight: 600; }
 
 .out-big-wrap { container-type: inline-size; min-width: 0; }
 
 .out-big-line { display: block; }
 
-.out-big-a { color: var(--text-muted); font-size: 0.5em; letter-spacing: 0; vertical-align: 0.35em; }
+.out-big-a { color: var(--text-muted); font-size: 0.42em; letter-spacing: 0; vertical-align: 0.5em; margin-right: 0.15em; }
 
-.out-big { margin: 0; color: var(--text); font-family: var(--font-display); font-weight: 340; font-size: clamp(1.75rem, calc(150cqw / var(--chars, 9)), 7rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.out-big { margin: 0; color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: clamp(2.5rem, calc(190cqw / var(--chars, 9)), 8.5rem); line-height: 0.92; letter-spacing: -0.02em; white-space: nowrap; }
 
-.out-salaries { margin: 0.75rem 0 0; color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.3; }
+/* a segunda linha (o teto) em laranja: é o número que fica na cabeça */
+.out-big-line:last-child { color: var(--color-accent); }
 
-.out-salaries b { display: block; color: var(--accent-text); font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
+/* salários: a frase e os blocos */
+.out-salaries { display: grid; gap: 0.875rem; }
+.out-salaries-text { margin: 0; color: var(--text-muted); font-size: var(--fs-lead); line-height: 1.25; }
+.out-salaries-text b { color: var(--text); font-weight: 700; }
 
-/* de onde vem: duas linhas de recibo, rótulo à esquerda e valor à direita */
-.out-facts { display: grid; margin: 0; border-top: 1px solid var(--border); }
+.out-blocks { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.375rem; }
+.out-block { position: relative; width: clamp(1.75rem, 3.2vw, 2.5rem); height: clamp(3rem, 5.4vw, 4.25rem); background: var(--color-ink-800); overflow: hidden; }
+.out-block i { position: absolute; inset: 0; display: block; transform-origin: bottom; transition: transform 420ms var(--ease-out); }
+/* até o teto: tom do papel bem apagado; até o prudente: laranja cheio */
+.out-block-high { background: color-mix(in oklab, var(--color-accent) 30%, var(--color-ink-800)); transform: scaleY(var(--high)); }
+.out-block-low { background: var(--color-accent); transform: scaleY(var(--low)); }
+.out-blocks-more { align-self: center; color: var(--color-accent); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: 2rem; line-height: 1; }
 
-.out-facts div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
+/* de onde vem: dois blocos de fato, lado a lado, num degrau de tom */
+.out-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; margin: 0; }
+.out-facts div { display: grid; align-content: start; gap: 0.375rem; padding: 1rem 1.125rem 1.125rem; background: var(--color-ink-850); }
+.out-facts dt { color: var(--text-muted); font-size: var(--fs-small); font-weight: 600; }
+.out-facts dd { margin: 0; color: var(--text-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+.out-facts dd b { display: block; color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1; letter-spacing: -0.01em; }
 
-.out-facts dt { color: var(--text-muted); font-size: var(--fs-body); }
-
-.out-facts dd { margin: 0; color: var(--text); font-size: var(--fs-body); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-.out-report { display: grid; gap: 1.25rem; margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.out-report { display: grid; gap: 1.25rem; margin-top: auto; padding-top: 0.5rem; }
 
 .out-list { display: grid; gap: 0.625rem; margin: 0; padding: 0; list-style: none; }
 
-/* o valor que só o relatório mostra: um traço no lugar do número */
+/* o valor que só o relatório mostra: um bloco no lugar do número */
 .out-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--text); font-size: var(--fs-small); }
 
-.out-list li::after { content: ""; flex: none; width: 4.5rem; height: 0.625rem; border-radius: 999px; background: var(--border-strong); }
+.out-list li::after { content: ""; flex: none; width: 5rem; height: 0.875rem; background: var(--color-ink-700); }
 
 .out-sent { margin: 0; color: var(--text); font-size: var(--fs-small); overflow-wrap: anywhere; }
 
@@ -195,6 +203,11 @@
 
 .out-action { width: 100%; }
 
+/* o botão do relatório é o laranja: a única ação cheia da seção */
+.out .btn-primary { background: var(--color-accent); color: var(--color-ink-950); }
+@media (hover: hover) and (pointer: fine) {
+  .out .btn-primary:hover { background: #ff7a2a; }
+}
 .out .btn-ghost { border-color: var(--control-border); color: var(--text); }
 
 
@@ -214,49 +227,48 @@
 
 .dock {
   position: fixed;
-  inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
+  inset: auto 0 0 0;
   z-index: 40;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "money go" "sub go";
   align-items: center;
   column-gap: 1rem;
-  padding: 0.625rem 0.625rem 0.625rem 1.125rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 1.25rem;
+  padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) 1.25rem;
+  border: 0;
   background: var(--surface);
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
   opacity: 0;
-  translate: 0 calc(100% + 1.5rem);
+  translate: 0 100%;
   pointer-events: none;
   transition: translate 280ms var(--ease-out), opacity 200ms ease;
 }
 
 .dock[data-on] { opacity: 1; translate: 0 0; pointer-events: auto; }
 
-.dock-money { grid-area: money; font-family: var(--font-display); font-size: 1.5rem; font-weight: 350; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.dock-money { grid-area: money; color: var(--color-accent); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: 1.625rem; line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
 
 .dock-sub { grid-area: sub; color: var(--text-muted); font-size: var(--fs-tiny); }
 
-.dock-go { grid-area: go; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-small); font-weight: 600; }
+.dock-go { grid-area: go; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.125rem; background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-small); font-weight: 600; }
 
-.dock:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.dock:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; }
 
 /* ---------------------------------- diálogo -------------------------------- */
 
-.sheet { margin: auto; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.5rem; background: var(--surface); color: var(--text); overflow: auto; overscroll-behavior: contain; }
-.sheet::backdrop { background: color-mix(in oklab, var(--color-ink-950) 72%, transparent); }
+.sheet { margin: auto; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; background: var(--surface); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.sheet::backdrop { background: color-mix(in oklab, var(--color-ink-950) 78%, transparent); }
 .sheet-body { display: grid; gap: 1.25rem; padding: 1.75rem 1.5rem 1.5rem; }
-.sheet-title { margin: 0; font-family: var(--font-display); font-weight: 350; font-size: var(--fs-h3); line-height: 1.1; }
+.sheet-title { margin: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: 1; }
 .sheet-report { display: grid; gap: 1rem; }
 .sheet-list { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
 .sheet-send { width: 100%; }
 .sheet-fine { margin: 0; color: var(--text-muted); font-size: var(--fs-tiny); line-height: 1.5; }
 .sheet-fine a, .field-error a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.text-input { width: 100%; min-height: 2.75rem; padding: 0 0.875rem; border: 1px solid var(--control-border); border-radius: 0.75rem; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-body); }
+.text-input { width: 100%; min-height: 3rem; padding: 0 0.875rem; border: 1px solid var(--control-border); border-radius: 0; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-body); }
 .text-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .text-input[aria-invalid="true"] { border-color: var(--danger-text); }
 .field-error { margin: 0.25rem 0 0; color: var(--danger-text); font-size: var(--fs-small); }
@@ -265,7 +277,7 @@
 .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 /* armadilha para robô: fora da tela, sem tomar espaço */
-.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* taste-skill-ignore: armadilha invisível para robô */
 
 /* --------------------------------- larguras -------------------------------- */
 
@@ -274,11 +286,15 @@
 }
 
 @media (min-width: 960px) {
-  .calc { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); border-radius: 1.75rem; }
+  .calc { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .dock { display: none; }
 }
 
+@media (max-width: 479px) {
+  .out-facts { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .choice span, .odo-col::before, .bar-fill, .bar-fill::after, .year-day { transition: none; }
+  .choice span, .odo-col::before, .bar-fill, .bar-fill::after, .out-block i { transition: none; }
   .dock { translate: 0 0; transition: opacity 200ms ease; }
 }

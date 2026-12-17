@@ -3,14 +3,6 @@
   "notes": "Official artwork, preserved in original colors and proportions. Display copies are local WebP files. No AI generation, recoloring, redrawing, or upscaling.",
   "clients": [
     {
-      "name": "Di Bracco Enopizzeria",
-      "institutionalPage": "https://linktr.ee/DiBraccoEnopizzeria",
-      "assetUrl": "https://ugc.production.linktr.ee/6xXq3ayhRmmndzz7iko1_BzLNqmvSe8icl32A?io=true&size=avatar-v3_0",
-      "original": "di-bracco-original.jpg",
-      "display": "di-bracco.webp",
-      "processing": "400 × 400 JPEG converted to WebP at quality 95. Original framing and artwork preserved."
-    },
-    {
       "name": "Roselar Móveis",
       "institutionalPage": "https://roselar.com.br/",
       "assetUrl": "https://roselar.com.br/wp-content/uploads/2023/08/novo-logo-roselar-moveis.png.webp",
@@ -67,6 +59,60 @@
       "display": "flores-tintas.webp",
       "retrieved": "2026-10-30",
       "processing": "Vector logo (viewBox 193.9 × 48.7, Illustrator export, no scripts or external references) rasterized to 800 × 201 lossless WebP, transparency and colors preserved. Not redrawn. Business identified from the site as FloresTintas, paint retailer; the client name was given by the project owner."
+    },
+    {
+      "name": "Cia do Letreiro",
+      "institutionalPage": "https://www.ciadoletreiro.com.br",
+      "assetUrl": "https://www.ciadoletreiro.com.br/images/ciadoletreiro.png",
+      "original": "cia-do-letreiro-original.png",
+      "display": "cia-do-letreiro.webp",
+      "processing": "286 × 169 PNG, transparent padding cropped, lossless WebP. Colors preserved; shown in grayscale by CSS.",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Conasser Contabilidade e Assessoria",
+      "institutionalPage": "https://conassercontabilidade.com.br",
+      "assetUrl": "https://conassercontabilidade.com.br/wp-content/uploads/2025/08/Conasser-Contabilidade-e-Assessoria-1999.png",
+      "original": "conasser-original.png",
+      "display": "conasser.webp",
+      "processing": "500 × 200 PNG on opaque white: white made transparent (knock-out), cropped to 492 × 177, lossless WebP. Artwork not redrawn.",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Estação da Ração",
+      "institutionalPage": "https://www.estacaodaracao.com.br",
+      "assetUrl": "https://images.tcdn.com.br/files/1309327/themes/7/img/settings/LOGO.PNG.png",
+      "original": "estacao-da-racao-original.png",
+      "display": "estacao-da-racao.webp",
+      "processing": "500 × 500 PNG on opaque white: white made transparent (knock-out), cropped to 458 × 436, lossless WebP. Artwork not redrawn.",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Cobalchini Contabilidade",
+      "institutionalPage": "https://www.cobalchini.com.br",
+      "assetUrl": "https://www.cobalchini.com.br/logo.png",
+      "original": "cobalchini-original.png",
+      "display": "cobalchini.webp",
+      "processing": "324 × 120 white-on-transparent PNG, cropped to 280 × 75, lossless WebP. Shown as dark silhouette by CSS.",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Contad Contabilidade",
+      "institutionalPage": "https://escritoriocontad.com.br",
+      "assetUrl": "https://escritoriocontad.com.br/wp-content/themes/contad/assets/image/icons/logo-header.svg",
+      "original": "contad.svg",
+      "display": "contad.svg",
+      "processing": "Official SVG served as is (checked: fills only, no scripts or external references).",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Spadetto Contabilidade",
+      "institutionalPage": "https://www.spadetto.com.br",
+      "assetUrl": "https://static.wixstatic.com/media/7376e5_24297b161fc9489c9a8d8e44d0b6724b~mv2.png",
+      "original": "spadetto-original.png",
+      "display": "spadetto.webp",
+      "processing": "4134 × 2682 PNG: white outline and soft drop shadow removed, cropped and reduced to 800 × 518, lossless WebP. Letterforms not redrawn.",
+      "retrieved": "2026-12-17"
     }
   ]
 }

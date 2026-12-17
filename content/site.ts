@@ -62,16 +62,16 @@ export const site = {
   domain: "https://www.procemiza.com.br",
   tagline: "Inteligência para a operação. Margem para o negócio.",
   description:
-    "Empresa de software em Caxias do Sul: automatizamos rotinas, integramos sistemas e criamos sistemas sob medida. Calcule quanto tempo sua rotina devolve.",
+    "Empresa de tecnologia em Caxias do Sul: automação de processos, desenvolvimento de software, criação de sites, SEO e marketing digital num time só.",
   contactUrl: "https://wa.me/555494898181",
 } as const;
 
 /** Mesma ordem da página. */
 export const nav = [
-  { label: "Calculadora", href: "/#calculadora" },
-  { label: "Soluções", href: "/#solucoes" },
-  { label: "ChatNota", href: "/#chatnota" },
+  { label: "Serviços", href: "/#servicos" },
   { label: "Clientes", href: "/#clientes" },
+  { label: "Calculadora", href: "/#calculadora" },
+  { label: "ChatNota", href: "/#chatnota" },
 ] as const;
 
 export const cta = {
@@ -82,8 +82,8 @@ export const cta = {
 } as const;
 
 export const hero = {
-  title: "Automatizamos o trabalho repetido da sua empresa.",
-  support: "Transforme processo em margem.",
+  title: "Sua empresa de tecnologia em Caxias do Sul.",
+  support: "O braço tecnológico do seu negócio: automação, software, sites, SEO e marketing digital.",
 } as const;
 
 export const calculator = {
@@ -92,8 +92,8 @@ export const calculator = {
 
 /** O fecho da página: a ideia do hero volta como cartaz e um convite. */
 export const pilot = {
-  title: "Menos repetição. Mais margem.",
-  lead: "Comece pela rotina que mais custa.",
+  title: "Tecnologia é com a gente.",
+  lead: "Comece pelo que mais trava hoje.",
 } as const;
 
 /**

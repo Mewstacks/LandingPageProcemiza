@@ -1,6 +1,6 @@
 # Procemiza
 
-> Empresa de software em Caxias do Sul, RS. Automatizamos rotinas, integramos sistemas e criamos sistemas sob medida para empresas da Serra Gaúcha e de todo o Brasil. Site em português do Brasil.
+> Empresa de tecnologia em Caxias do Sul, RS: o braço tecnológico de empresas da Serra Gaúcha e de todo o Brasil. Automação de processos, integração de sistemas, desenvolvimento de software sob medida, criação de sites, SEO e marketing digital. Site em português do Brasil.
 
 ## Páginas
 
@@ -9,7 +9,9 @@
 - [Calculadora de ganho com automação](https://www.procemiza.com.br/calculadora): responda poucas perguntas sobre a tarefa e veja a faixa de horas e reais devolvidos por mês, com a conta e as fontes abertas.
 - [Automação de processos](https://www.procemiza.com.br/automacao-de-processos): tarefas que se repetem viram fluxos com critérios claros.
 - [Integração de sistemas](https://www.procemiza.com.br/integracao-de-sistemas): conecta as ferramentas que a empresa já usa.
-- [Sistemas sob medida](https://www.procemiza.com.br/sistemas-sob-medida): ferramenta construída em torno do jeito de trabalhar da operação.
+- [Desenvolvimento de software](https://www.procemiza.com.br/sistemas-sob-medida): sistemas internos, painéis, relatórios e aplicativos construídos em torno do jeito de trabalhar da operação.
+- [Criação de sites e SEO](https://www.procemiza.com.br/criacao-de-sites-e-seo): site da empresa, SEO local e Perfil da Empresa no Google e no Maps.
+- [Marketing digital](https://www.procemiza.com.br/marketing-digital): campanhas no WhatsApp, e-mail e redes, tráfego pago e CRM.
 - [Privacidade](https://www.procemiza.com.br/privacidade)
 
 ## Produtos

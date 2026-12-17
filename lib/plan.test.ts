@@ -74,9 +74,11 @@ describe("toda combinação de tipo, período e degrau dá resultado finito com 
       }
     }
   });
-  it("evidência: prudente ≤ teto em todo tipo e Analisar não tem prudente", () => {
-    for (const k of KINDS) expect(k.prudent).toBeLessThanOrEqual(k.ceiling);
-    expect(KINDS.find((k) => k.id === "decidir")?.prudent).toBe(0);
+  it("evidência: 0 < prudente ≤ teto em todo tipo (a faixa nunca começa em R$ 0)", () => {
+    for (const k of KINDS) {
+      expect(k.prudent).toBeGreaterThan(0);
+      expect(k.prudent).toBeLessThanOrEqual(k.ceiling);
+    }
   });
 });
 

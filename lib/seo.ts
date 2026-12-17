@@ -104,7 +104,11 @@ export function organizationNodes(): Json[] {
     knowsAbout: [
       "Automação de processos",
       "Integração de sistemas",
-      "Desenvolvimento de sistemas sob medida",
+      "Desenvolvimento de software sob medida",
+      "Criação de sites",
+      "SEO local",
+      "Marketing digital",
+      "Tráfego pago",
     ],
   });
   const web = {

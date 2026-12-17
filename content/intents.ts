@@ -1,4 +1,4 @@
-import { solutions } from "./solutions";
+import { examples } from "./solutions";
 
 /**
  * Rascunho curto: só fatos já presentes no site e a regra da calculadora.
@@ -27,7 +27,7 @@ export const automacao: IntentContent = {
     "A tarefa só anda quando alguém lembra.",
   ],
   exampleTitle: "Exemplo",
-  example: solutions[0].example,
+  example: examples.automacao,
   serviceType: "Automação de processos",
 };
 
@@ -42,12 +42,12 @@ export const integracao: IntentContent = {
     "Mensagens, documentos e planilhas guardam partes da mesma história.",
   ],
   exampleTitle: "Exemplo",
-  example: solutions[1].example,
+  example: examples.integracao,
   serviceType: "Integração de sistemas",
 };
 
 export const sobMedida: IntentContent = {
-  h1: "Sistemas sob medida",
+  h1: "Desenvolvimento de software sob medida",
   answer:
     "Construímos a ferramenta em torno do seu jeito de trabalhar: regras, permissões e etapas da sua operação.",
   whenTitle: "Quando faz sentido",
@@ -57,8 +57,40 @@ export const sobMedida: IntentContent = {
     "A equipe precisa ver o trabalho em andamento.",
   ],
   exampleTitle: "Exemplo",
-  example: solutions[2].example,
-  serviceType: "Desenvolvimento de sistemas sob medida",
+  example: examples.sobMedida,
+  serviceType: "Desenvolvimento de software sob medida",
+};
+
+export const sitesSeo: IntentContent = {
+  h1: "Criação de sites e SEO",
+  answer:
+    "Fazemos o site da empresa e cuidamos para ele aparecer no Google e no Maps quando alguém procura o que você vende na sua cidade.",
+  whenTitle: "Quando faz sentido",
+  when: [
+    "O cliente procura no Google e acha o concorrente.",
+    "O site demora ou quebra no celular.",
+    "O Perfil da Empresa no Google está incompleto.",
+    "Ninguém sabe de onde vêm os contatos.",
+  ],
+  exampleTitle: "Exemplo",
+  example: "Endereço, horário e serviços marcados para o Google, Perfil da Empresa verificado e uma página para cada cidade atendida.",
+  serviceType: "Criação de sites e SEO",
+};
+
+export const marketing: IntentContent = {
+  h1: "Marketing digital",
+  answer:
+    "Campanhas no WhatsApp, e-mail e redes, tráfego pago e CRM para atrair cliente novo e trazer de volta quem já comprou.",
+  whenTitle: "Quando faz sentido",
+  when: [
+    "A lista de clientes está parada numa planilha.",
+    "A empresa só aparece quando alguém lembra de postar.",
+    "O anúncio roda e ninguém sabe o que voltou.",
+    "O cliente compra uma vez e some.",
+  ],
+  exampleTitle: "Exemplo",
+  example: "Quem comprou há 90 dias recebe no WhatsApp a oferta certa, e a resposta cai no CRM para o vendedor seguir.",
+  serviceType: "Marketing digital",
 };
 
 export const calculadoraPage = {

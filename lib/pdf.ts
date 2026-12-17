@@ -8,8 +8,8 @@ import type { ReportModel } from "./report";
  * da conta, fontes e limites. Escrito com createElement (sem JSX) para rodar igual no Next e no
  * vitest. Fontes embutidas do próprio react-pdf (Times e Helvetica): sem download em tempo de execução.
  */
-const INK = "#0c0b0a";
-const PAPER = "#f4f3f0";
+const INK = "#0e0f11";
+const PAPER = "#efefed";
 const MUTED = "#4a463f";
 const LINE = "#d9d5cc";
 const RUST = "#b83c12";

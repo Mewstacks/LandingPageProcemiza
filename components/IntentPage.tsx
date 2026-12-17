@@ -10,13 +10,16 @@ import { breadcrumbNode, graph, serviceNode, webPageNode } from "@/lib/seo";
  * Página de solução em três capítulos de cor: título em cartaz (tinta), quando faz sentido (papel)
  * e o exemplo com os outros caminhos (laranja), fechando no convite. Só o que ajuda a decidir.
  */
+/** Páginas cujo ganho a calculadora mede: lá a calculadora é a ação principal; nas outras, o WhatsApp. */
+const NO_CALCULATOR: readonly PageKey[] = ["sobMedida", "sitesSeo", "marketing"];
+
 export function IntentPage({ pageKey, content, extra }: { pageKey: PageKey; content: IntentContent; extra?: ReactNode }) {
   const page = pages[pageKey];
 
   return (
     <main id="conteudo">
       <JsonLd data={graph(webPageNode(page), breadcrumbNode(page), serviceNode(page, content.serviceType))} />
-      <PageHero page={pageKey} h1={content.h1} answer={content.answer} />
+      <PageHero page={pageKey} h1={content.h1} answer={content.answer} primary={NO_CALCULATOR.includes(pageKey) ? null : "calculadora"} />
 
       <section className="page-when theme-light" aria-labelledby="quando-title">
         <div className="wrap">
