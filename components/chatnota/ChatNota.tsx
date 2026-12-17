@@ -26,7 +26,7 @@ function Mark({ size = 40 }: { size?: number }) {
  */
 export function ChatNota() {
   return (
-    <section id="chatnota" className={`cn theme-light ${lexend.variable}`} aria-labelledby="chatnota-title">
+    <section id="chatnota" className={`cn theme-dark ${lexend.variable}`} aria-labelledby="chatnota-title">
       <div className="wrap">
         <div className="cn-panel" data-reveal>
           <div className="cn-text">

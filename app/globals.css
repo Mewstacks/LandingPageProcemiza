@@ -55,7 +55,7 @@
 
   /* ritmo: 48px no celular, 80px no desktop. Supabase usa 64 a 96px com visual de produto
      enchendo a seção (SectionContainer, Apache-2.0); aqui a seção é texto, então menos. */
-  --section-y: clamp(3rem, 5.5vw, 5rem);
+  --section-y: clamp(2.5rem, 4.5vw, 4rem);
   --maxw: 88rem;
 }
 
@@ -335,7 +335,7 @@ button { cursor: pointer; }
    tom acima do fundo, marca em silhueta clara; com o ponteiro em cima a faixa para, a placa vira papel
    e a marca aparece nas cores dela. Roda mesmo com movimento reduzido (decisão do dono, 17/12/2026);
    o ponteiro em cima ou o foco param a faixa. */
-.clients { padding-block: clamp(3.5rem, 7vw, 5.5rem); overflow: clip; }
+.clients { padding-block: var(--section-y); overflow: clip; }
 .clients-title { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); color: var(--text); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--fw-display); font-size: var(--fs-h3); line-height: 1.05; }
 .clients-strip { --tile-gap: 0.75rem; display: grid; gap: var(--tile-gap); overflow: clip; }
 .clients-track { display: flex; width: max-content; animation: clients-run 64s linear infinite; }
