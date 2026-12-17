@@ -98,10 +98,12 @@ section.cn { background: var(--cn-escuro); }
   font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
 }
 
-.cn-status { position: relative; display: flex; align-items: center; justify-content: space-between; height: 2.75rem; padding: 0 1.5rem 0 1.75rem; background: var(--cn-wa-head); color: #000000; }
-.cn-clock { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
-.cn-island { position: absolute; left: 50%; top: 0.55rem; width: 5.75rem; height: 1.6rem; translate: -50% 0; border-radius: 1rem; background: #000000; }
-.cn-sys { display: inline-flex; align-items: center; gap: 0.3rem; }
+/* hora centrada no espaço à esquerda da ilha, ícones centrados no da direita, tudo na linha do meio da ilha */
+.cn-status { display: grid; grid-template-columns: minmax(0, 1fr) 4.9rem minmax(0, 1fr); align-items: center; height: 2.35rem; padding: 0.15rem 0.25rem 0; background: var(--cn-wa-head); color: #000000; }
+.cn-clock { justify-self: center; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; }
+.cn-island { height: 1.45rem; border-radius: 1rem; background: #000000; }
+.cn-sys { justify-self: center; display: inline-flex; align-items: center; gap: 0.25rem; }
+.cn-sys svg:last-child { width: 1.4rem; height: auto; }
 .cn-sys svg { fill: currentColor; }
 
 .cn-phone-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.875rem 0.5rem 0.625rem; border-bottom: 1px solid var(--cn-wa-line); background: var(--cn-wa-head); color: var(--cn-wa-icon); }
