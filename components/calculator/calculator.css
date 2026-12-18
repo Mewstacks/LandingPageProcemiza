@@ -344,6 +344,11 @@
   .out-actions { gap: 0.375rem; }
   .out-action { min-height: 3rem; }
 }
+/* abaixo de 430px (Galaxy A, Moto G, iPhone comum) três colunas quebram uns rótulos e outros não:
+   duas colunas deixam todos em uma linha e a grade no esquadro */
+@media (max-width: 429px) {
+  .task .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .choice span, .odo-col::before, .bar-fill, .bar-fill::after, .out-block i { transition: none; }

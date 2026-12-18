@@ -45,8 +45,12 @@ export function Footer() {
         <div className="footer-base">
         {entity.address ? (
           <address className="footer-address">
-            {[entity.address.street, entity.address.neighborhood, `${entity.address.locality}, ${entity.address.region}`, `CEP ${entity.address.postalCode}`].join(" · ")}
-            {" · "}
+            {/* cada dado inteiro numa linha: "CEP" nunca fica longe do número */}
+            {[entity.address.street, entity.address.neighborhood, `${entity.address.locality}, ${entity.address.region}`, `CEP ${entity.address.postalCode}`].map((d) => (
+              <Fragment key={d}>
+                <span className="footer-detail">{d} ·</span>{" "}
+              </Fragment>
+            ))}
             <a href={`tel:+${site.contactUrl.replace(/\D/g, "")}`}>{formatPhone(site.contactUrl)}</a>
           </address>
         ) : null}

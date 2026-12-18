@@ -293,8 +293,10 @@ button { cursor: pointer; }
   .mobile-menu-trigger { position: relative; z-index: 51; width: 2.75rem; height: 2.75rem; padding: 0.75rem 0.55rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 0.45rem; cursor: pointer; list-style: none; border-radius: 0; background: var(--color-ink-800); }
   .mobile-menu-trigger::-webkit-details-marker { display: none; }
   .menu-line { display: block; width: 1.5rem; height: 2px; background: var(--color-paper); transition: transform 360ms var(--ease-out); }
-  .mobile-menu[open] .menu-line:first-of-type { transform: translateY(0.3rem) rotate(45deg); }
-  .mobile-menu[open] .menu-line:last-of-type { transform: translateY(-0.3rem) rotate(-45deg); }
+  /* o primeiro <span> do summary é o texto do leitor de tela: os traços são o 2º e o último filho.
+     Cada traço anda metade do vão (0,45rem + 2px) para os dois se cruzarem no meio. */
+  .mobile-menu[open] .menu-line:nth-child(2) { transform: translateY(calc(0.225rem + 1px)) rotate(45deg); }
+  .mobile-menu[open] .menu-line:last-child { transform: translateY(calc(-0.225rem - 1px)) rotate(-45deg); }
   /* fechado, o painel nem entra na árvore de renderização */
   .mobile-menu:not([open]) .mobile-menu-panel { display: none; }
   .mobile-menu-panel { position: fixed; z-index: 49; inset: 0; padding: 6rem max(1.25rem, calc((100vw - var(--maxw)) / 2 + 3rem)) 2rem; background: var(--color-ink-950); overflow-y: auto; }
@@ -438,9 +440,16 @@ button { cursor: pointer; }
   .client-mark img { height: var(--mark-h-sm); }
   .client-mark--name span { font-size: 1.25rem; }
   /* celular: páginas e serviços lado a lado, setores e contato embaixo */
-  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1.5rem; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
+  /* setores em duas colunas, na largura toda: nenhuma coluna fica sobrando embaixo da outra */
+  .footer-sectors { grid-column: 1 / -1; }
+  .footer-main .footer-sectors ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
   .footer-contact { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; column-gap: 1.5rem; }
-  .footer-main a { min-height: 2.5rem; }
+  /* link que quebra em duas linhas ganha respiro em cima e embaixo, sem colar no vizinho */
+  .footer-main a { align-items: flex-start; min-height: 2.75rem; padding-block: 0.625rem; line-height: 1.25; }
+  .footer-base { margin-top: 1.25rem; }
+  .footer-base .footer-address a { padding-block: 0; }
+  .footer-base .footer-email a { align-items: center; min-height: 2.75rem; padding-block: 0; }
 }
 @media (max-width: 359px) {
   .header-cta { display: none; }
