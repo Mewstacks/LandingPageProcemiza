@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { Brand } from "@/components/brand/Brand";
 import { entity, nav, site } from "@/content/site";
 import { formatPhone } from "@/lib/whatsapp";
 import { pages, sectorKeys, serviceKeys } from "@/content/pages";
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer" aria-label="Rodapé">
       <div className="wrap footer-main">
         <div className="footer-brand">
-          <Image src="/media/procemiza/brand/logo-header.png" alt="Procemiza" width={2112} height={412} sizes="168px" />
+          <Brand />
         </div>
         <nav className="footer-nav" aria-label="Navegação do rodapé">
           <ul>

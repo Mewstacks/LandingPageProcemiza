@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { Brand } from "@/components/brand/Brand";
 import { useEffect, useRef, useState } from "react";
 import { cta, nav, site } from "@/content/site";
 
@@ -109,25 +109,7 @@ export function Header() {
       <header className="site-header" data-compact={compact ? "true" : "false"}>
         <div className="wrap header-frame">
           <Link href="/" className="header-brand" aria-label="Procemiza — página inicial">
-            <span className="header-brand-lockup">
-              <Image
-                src="/media/procemiza/brand/logo-header.png"
-                alt="Procemiza"
-                width={2112}
-                height={412}
-                priority
-                sizes="168px"
-                className="header-wordmark"
-              />
-              <Image
-                src="/media/procemiza/brand/icon-512.png"
-                alt=""
-                width={512}
-                height={512}
-                sizes="32px"
-                className="header-symbol"
-              />
-            </span>
+            <Brand priority />
           </Link>
 
           <nav className="desktop-nav" aria-label="Navegação principal">
